@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Srijan Tiwari</title>
+<meta name="description" content="Srijan Tiwari, undergraduate researcher at IIT Roorkee working on prior-fitted networks, tabular foundation models and Bayesian in-context learning.">
+<meta property="og:title" content="Srijan Tiwari">
+<meta property="og:description" content="Prior-fitted networks, tabular foundation models and Bayesian in-context learning.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cg fill='%23c9988c'%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='9'/%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='9' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='9' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='9' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='9' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='4' fill='%23b9995a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f5f1e8;
+    --ink: #2b2824;
+    --muted: #716a60;
+    --faint: #a39a8c;
+    --rule: #ddd4c4;
+    --accent: #9a6356;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Newsreader", Georgia, "Times New Roman", serif;
+    font-optical-sizing: auto;
+    font-size: 19px;
+    line-height: 1.45;
+    font-variant-numeric: oldstyle-nums proportional-nums;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 37rem;
+    margin: 0 auto;
+    padding: 5.5rem 1.5rem 4rem;
+  }
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    transition: text-decoration-color 0.15s ease, color 0.15s ease;
+  }
+  a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  a:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+
+  /* Header */
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    column-gap: 1.5rem;
+    margin-bottom: 2.2rem;
+  }
+  h1 {
+    font-size: 2.7rem;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.012em;
+    margin: 0 0 0.45rem;
+  }
+  .affil { margin: 0; color: var(--muted); font-style: italic; }
+  .flower { width: 104px; height: auto; display: block; margin-bottom: -0.3rem; }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.3rem;
+    margin: 1.2rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+    letter-spacing: 0.01em;
+  }
+
+  p { margin: 0 0 1rem; }
+  .lede p { hyphens: auto; }
+  .note { color: var(--muted); }
+
+  /* Section labels */
+  h2 {
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--faint);
+    margin: 3rem 0 1.3rem;
+  }
+  h3 {
+    font-size: 1rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--muted);
+    margin: 0 0 1rem;
+  }
+
+  /* Papers */
+  .papers { list-style: none; margin: 0 0 2rem; padding: 0; }
+  .paper { margin: 0 0 1.75rem; }
+  .paper .title { font-weight: 500; display: block; line-height: 1.3; margin-bottom: 0.2rem; }
+  .paper .authors { font-size: 0.9rem; color: var(--muted); display: block; }
+  .paper .authors .me { color: var(--ink); font-weight: 500; }
+  .paper .venue { font-size: 0.9rem; font-style: italic; color: var(--muted); display: block; margin-bottom: 0.35rem; }
+  .paper .finding { margin: 0; font-size: 0.97rem; }
+  .paper .plinks { font-size: 0.86rem; margin-top: 0.3rem; display: block; }
+  .paper .plinks a + a { margin-left: 0.9rem; }
+  .footnote { font-size: 0.82rem; color: var(--faint); margin-top: -0.6rem; }
+
+  .plain { list-style: none; margin: 0; padding: 0; font-size: 0.97rem; }
+  .plain li { margin: 0 0 0.4rem; }
+
+  footer {
+    margin-top: 3.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.8rem;
+    color: var(--faint);
+  }
+
+  @media (max-width: 560px) {
+    body { font-size: 17.5px; }
+    main { padding-top: 3rem; }
+    h1 { font-size: 2.2rem; }
+    .flower { width: 72px; }
+  }
+  @media print {
+    body { background: #fff; font-size: 11pt; }
+    .flower { display: none; }
+    main { padding: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div>
+    <h1>Srijan Tiwari</h1>
+    <p class="affil">Electrical Engineering, IIT Roorkee</p>
+  </div>
+
+  <!-- Hand-drawn flower: one bloom, one bud, two leaves, muted palette -->
+  <svg class="flower" viewBox="0 0 120 210" role="img" aria-label="A drawing of a flower">
+    <defs>
+      <path id="petal" d="M0 0 C -11 -9 -13 -29 -2 -39 C 1 -41 3 -40 5 -37 C 13 -27 11 -9 0 0 Z"/>
+      <path id="leaf"  d="M0 0 C 9 -9 27 -10 38 -2 C 27 6 10 7 0 0 Z"/>
+    </defs>
+
+    <!-- stems -->
+    <g fill="none" stroke="#8d977c" stroke-width="1.6" stroke-linecap="round">
+      <path d="M62 208 C 60 170, 66 130, 61 96 C 58 80, 59 72, 60 66"/>
+      <path d="M62 150 C 72 132, 86 118, 94 98"/>
+    </g>
+
+    <!-- leaves -->
+    <g fill="#a9b297" stroke="#869173" stroke-width="0.9" stroke-linejoin="round">
+      <use href="#leaf" transform="translate(62 176) rotate(-28)"/>
+      <use href="#leaf" transform="translate(61 128) rotate(208) scale(0.85)"/>
+    </g>
+    <g fill="none" stroke="#869173" stroke-width="0.7" stroke-linecap="round" opacity="0.8">
+      <path d="M62 176 L 92 160"/>
+      <path d="M61 128 L 34 142"/>
+    </g>
+
+    <!-- bud -->
+    <g transform="translate(95 97) rotate(20)">
+      <path d="M0 0 C -6 -5 -6 -15 0 -21 C 6 -15 6 -5 0 0 Z" fill="#d2a99e" stroke="#b78b80" stroke-width="0.8"/>
+      <path d="M0 0 C -5 -2 -7 -7 -6 -11 M0 0 C 5 -2 7 -7 6 -11" fill="none" stroke="#869173" stroke-width="1"/>
+    </g>
+
+    <!-- bloom -->
+    <g transform="translate(60 62)">
+      <g fill="#d9b2a7" stroke="#b98d82" stroke-width="0.9" stroke-linejoin="round" opacity="0.96">
+        <use href="#petal" transform="rotate(-8)"/>
+        <use href="#petal" transform="rotate(58)"/>
+        <use href="#petal" transform="rotate(126)"/>
+        <use href="#petal" transform="rotate(190)"/>
+        <use href="#petal" transform="rotate(254)"/>
+      </g>
+      <g fill="none" stroke="#c09489" stroke-width="0.6" stroke-linecap="round" opacity="0.7">
+        <path d="M0 -6 L 0 -28" transform="rotate(-8)"/>
+        <path d="M0 -6 L 0 -28" transform="rotate(58)"/>
+        <path d="M0 -6 L 0 -28" transform="rotate(126)"/>
+        <path d="M0 -6 L 0 -28" transform="rotate(190)"/>
+        <path d="M0 -6 L 0 -28" transform="rotate(254)"/>
+      </g>
+      <circle r="7" fill="#c3a466" stroke="#a88b4f" stroke-width="0.8"/>
+      <g fill="#8f7440">
+        <circle cx="-2.5" cy="-2" r="0.9"/><circle cx="2" cy="-2.6" r="0.9"/>
+        <circle cx="3" cy="1.6" r="0.9"/><circle cx="-1" cy="2.8" r="0.9"/>
+        <circle cx="-3.4" cy="1" r="0.9"/><circle cx="0.4" cy="0" r="0.9"/>
+      </g>
+    </g>
+  </svg>
+</header>
+
+<section class="lede">
+  <p>I am a third-year undergraduate in Electrical Engineering at IIT Roorkee, working with
+  <a href="https://psquare-lab.github.io/">Prof. Parikshit Pareek</a> in the P-square Lab.</p>
+
+  <p>I study prior-fitted networks and tabular foundation models: transformers trained on synthetic
+  datasets so that, ideally, they return the Bayesian posterior predictive in a single forward pass.
+  My work asks whether they actually do. I derive conditions that any Bayesian posterior must satisfy
+  and test released models against them, and I open the networks up to see what they compute and
+  when their inputs have left their training prior.</p>
+
+  <p>Separately, I work on training dynamics, in particular why networks memorise algorithmic data
+  long before they generalise.</p>
+
+  <p class="note">I am looking for a research internship for summer 2027.</p>
+
+  <ul class="links">
+    <li><a id="email" href="#">Email</a><noscript>srijan_t [at] ee.iitr.ac.in</noscript></li>
+    <li><a href="cv.pdf">CV</a></li>
+    <li><a href="https://scholar.google.com/citations?user=JLKuOywAAAAJ">Google Scholar</a></li>
+    <li><a href="https://github.com/frisco137">GitHub</a></li>
+    <li><a href="https://linkedin.com/in/srijan137">LinkedIn</a></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Research</h2>
+
+  <h3>Prior-fitted networks and Bayesian inference</h3>
+  <ul class="papers">
+    <li class="paper">
+      <span class="title">Are Tabular Foundation Models Bayesian In-Context Learners?</span>
+      <span class="authors"><span class="me">Srijan Tiwari</span>, Parikshit Pareek</span>
+      <span class="venue">Manuscript, 2026</span>
+      <p class="finding">If a model&rsquo;s predictions are a Bayesian posterior mean, their Jacobian with
+      respect to the context labels must be symmetric and positive semidefinite. Released TabPFN and
+      TabICL models fail this test by about as much as a <i>k</i>-nearest-neighbour smoother, while
+      their predictive intervals stay well calibrated.</p>
+    </li>
+
+    <li class="paper">
+      <span class="title">Prior-Fitted Networks Know When a Dataset Is Out-of-Prior</span>
+      <span class="authors"><span class="me">Srijan Tiwari</span>, Tanishq Ahuja, Parikshit Pareek</span>
+      <span class="venue">AAAI-27 Student Abstract Program (accepted)</span>
+      <p class="finding">A training-free score on a network&rsquo;s own hidden states detects datasets
+      that lie outside its training prior, with AUROC 0.88&ndash;1.00 across trained models; copies
+      with random weights score 0.19&ndash;0.50.</p>
+    </li>
+
+    <li class="paper">
+      <span class="title">Mechanistic Evidence for Spectral Structures in Prior-Data Fitted Networks</span>
+      <span class="authors">Kaustubh Sharma*, <span class="me">Srijan Tiwari</span>*, Ojasva Nema, Parikshit Pareek</span>
+      <span class="venue">ICML 2026 Mechanistic Interpretability Workshop; under review at ICLR 2027</span>
+      <p class="finding">Prior-fitted networks, including TabPFN, encode the spectral content of their
+      context and use it causally. Their latents can be decoded into stationary kernels, giving
+      Gaussian-process regression from a single forward pass.</p>
+      <span class="plinks"><a href="https://arxiv.org/abs/2601.21731">arXiv</a></span>
+    </li>
+  </ul>
+
+  <h3>Training dynamics</h3>
+  <ul class="papers">
+    <li class="paper">
+      <span class="title">Radial Suppression Accelerates Algorithmic Generalization: A Geometric Analysis of Delayed Generalization</span>
+      <span class="authors"><span class="me">Srijan Tiwari</span>, Aditya Chauhan*, Manjot Singh*</span>
+      <span class="venue">ICML 2026 Workshop on High-dimensional Learning Dynamics</span>
+      <p class="finding">The delay before grokking is driven by radial inflation of hidden
+      representations. A penalty with one hyperparameter that suppresses it speeds up grokking by up
+      to 6&times; on modular arithmetic.</p>
+      <span class="plinks"><a href="https://arxiv.org/abs/2606.32000">arXiv</a></span>
+    </li>
+  </ul>
+  <p class="footnote">* Equal contribution.</p>
+</section>
+
+<section>
+  <h2>Elsewhere</h2>
+  <ul class="plain">
+    <li>Member, Data Science Group, IIT Roorkee.</li>
+    <li>Editor, <i>Geek Gazette</i> and <i>Watch Out!</i>, student publications of IIT Roorkee.</li>
+    <li>Volunteer teacher, science and mathematics for grades 6&ndash;8, The Potter&rsquo;s Clay School, Roorkee.</li>
+  </ul>
+</section>
+
+<footer>Last updated December 2026.</footer>
+
+</main>
+<script>
+  (function () {
+    var a = document.getElementById("email");
+    if (a) a.href = "mailto:" + ["srijan_t", "ee.iitr.ac.in"].join("@");
+  })();
+</script>
+</body>
+</html>
