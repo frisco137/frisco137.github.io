@@ -8,131 +8,164 @@
 <meta property="og:title" content="Srijan Tiwari">
 <meta property="og:description" content="Prior-fitted networks, tabular foundation models and Bayesian in-context learning.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cg fill='%23c9988c'%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='9'/%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='9' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='9' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='9' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='9' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='4' fill='%23b9995a'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cg fill='%23dcaaa0'%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='9'/%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='9' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='9' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='9' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='9' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='4' fill='%23c4a15a'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/et-book/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
 <style>
+  /* ET Book (MIT licence, see fonts/et-book/LICENSE) */
+  @font-face {
+    font-family: "et-book";
+    src: url("fonts/et-book/et-book-roman-line-figures.woff") format("woff");
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: "et-book";
+    src: url("fonts/et-book/et-book-display-italic-old-style-figures.woff") format("woff");
+    font-weight: 400; font-style: italic; font-display: swap;
+  }
+  @font-face {
+    font-family: "et-book";
+    src: url("fonts/et-book/et-book-semi-bold-old-style-figures.woff") format("woff");
+    font-weight: 600; font-style: normal; font-display: swap;
+  }
+
   :root {
-    --paper: #f5f1e8;
-    --ink: #2b2824;
-    --muted: #716a60;
-    --faint: #a39a8c;
-    --rule: #ddd4c4;
-    --accent: #9a6356;
+    --paper: #fffff8;
+    --ink: #111;
+    --soft: #4a4a46;
+    --muted: #6e6b64;
+    --rule: #c9c4b8;
+    --accent: #9a5f55;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { font-size: 15px; -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font-family: "Newsreader", Georgia, "Times New Roman", serif;
-    font-optical-sizing: auto;
-    font-size: 19px;
-    line-height: 1.45;
-    font-variant-numeric: oldstyle-nums proportional-nums;
+    font-family: "et-book", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    font-size: 1.4rem;          /* 21px */
+    line-height: 1.5;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
   main {
-    max-width: 37rem;
+    max-width: 40rem;           /* ~ 65 characters per line */
     margin: 0 auto;
-    padding: 5.5rem 1.5rem 4rem;
+    padding: 4.5rem 1.6rem 3rem;
   }
+
   a {
     color: inherit;
     text-decoration: underline;
     text-decoration-color: var(--rule);
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
-    transition: text-decoration-color 0.15s ease, color 0.15s ease;
+    text-underline-offset: 0.16em;
+    transition: color .15s ease, text-decoration-color .15s ease;
   }
   a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   a:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
 
   /* Header */
   header {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: end;
-    column-gap: 1.5rem;
-    margin-bottom: 2.2rem;
+    position: relative;
+    min-height: 15.5rem;
+    padding-right: 9rem;
+    margin-bottom: 1.2rem;
+  }
+  .sprig {
+    position: absolute;
+    top: -1.6rem;
+    right: -1.2rem;
+    width: 9.5rem;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
   }
   h1 {
-    font-size: 2.7rem;
+    font-size: 3.3rem;
     font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: -0.012em;
-    margin: 0 0 0.45rem;
+    line-height: 1;
+    letter-spacing: -0.005em;
+    margin: 3.2rem 0 0.7rem;
   }
-  .affil { margin: 0; color: var(--muted); font-style: italic; }
-  .flower { width: 104px; height: auto; display: block; margin-bottom: -0.3rem; }
-
+  .affil {
+    margin: 0;
+    font-variant: small-caps;
+    letter-spacing: 0.04em;
+    color: var(--soft);
+    font-size: 1.05em;
+  }
   .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 1.3rem;
-    margin: 1.2rem 0 0;
+    gap: 0.1rem 1.15rem;
+    margin: 1.1rem 0 0;
     padding: 0;
     list-style: none;
-    font-size: 0.9rem;
-    letter-spacing: 0.01em;
+    font-size: 0.86em;
   }
 
-  p { margin: 0 0 1rem; }
-  .lede p { hyphens: auto; }
-  .note { color: var(--muted); }
+  p { margin: 0 0 1.05rem; }
+  .lede p { hyphens: manual; }
+  .note { font-style: italic; color: var(--soft); }
 
-  /* Section labels */
   h2 {
-    font-size: 0.72rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
-    color: var(--faint);
-    margin: 3rem 0 1.3rem;
-  }
-  h3 {
-    font-size: 1rem;
+    font-size: 1.55em;
     font-weight: 400;
     font-style: italic;
+    line-height: 1.2;
+    margin: 3.2rem 0 1.4rem;
+  }
+  h3 {
+    font-size: 0.86em;
+    font-weight: 400;
+    font-variant: small-caps;
+    letter-spacing: 0.06em;
     color: var(--muted);
-    margin: 0 0 1rem;
+    margin: 0 0 1.1rem;
   }
 
   /* Papers */
-  .papers { list-style: none; margin: 0 0 2rem; padding: 0; }
-  .paper { margin: 0 0 1.75rem; }
-  .paper .title { font-weight: 500; display: block; line-height: 1.3; margin-bottom: 0.2rem; }
-  .paper .authors { font-size: 0.9rem; color: var(--muted); display: block; }
-  .paper .authors .me { color: var(--ink); font-weight: 500; }
-  .paper .venue { font-size: 0.9rem; font-style: italic; color: var(--muted); display: block; margin-bottom: 0.35rem; }
-  .paper .finding { margin: 0; font-size: 0.97rem; }
-  .paper .plinks { font-size: 0.86rem; margin-top: 0.3rem; display: block; }
-  .paper .plinks a + a { margin-left: 0.9rem; }
-  .footnote { font-size: 0.82rem; color: var(--faint); margin-top: -0.6rem; }
+  .papers { list-style: none; margin: 0 0 2.2rem; padding: 0; }
+  .paper { margin: 0 0 1.9rem; }
+  .paper .title { display: block; font-size: 1.05em; line-height: 1.3; margin-bottom: 0.2rem; }
+  .paper .authors { display: block; font-size: 0.82em; color: var(--soft); }
+  .paper .authors .me { font-weight: 600; color: var(--ink); }
+  .paper .venue { display: block; font-size: 0.82em; font-style: italic; color: var(--muted); margin-bottom: 0.4rem; }
+  .paper .finding { margin: 0; font-size: 0.9em; line-height: 1.5; color: #222; }
+  .paper .plinks { display: block; font-size: 0.82em; margin-top: 0.3rem; }
+  .footnote { font-size: 0.78em; color: var(--muted); margin-top: -0.9rem; }
 
-  .plain { list-style: none; margin: 0; padding: 0; font-size: 0.97rem; }
-  .plain li { margin: 0 0 0.4rem; }
+  .plain { list-style: none; margin: 0; padding: 0; font-size: 0.9em; }
+  .plain li { margin: 0 0 0.45rem; }
 
   footer {
-    margin-top: 3.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--rule);
-    font-size: 0.8rem;
-    color: var(--faint);
+    margin-top: 3.6rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    font-size: 0.75em;
+    color: var(--muted);
   }
+  footer img { width: 4.6rem; height: auto; margin-bottom: -0.4rem; }
 
-  @media (max-width: 560px) {
-    body { font-size: 17.5px; }
-    main { padding-top: 3rem; }
-    h1 { font-size: 2.2rem; }
-    .flower { width: 72px; }
+  /* Wide screens: the sprig sits in the right margin, beside the name */
+  @media (min-width: 1080px) {
+    header { min-height: 0; padding-right: 0; margin-bottom: 2.6rem; }
+    h1 { margin-top: 1.2rem; }
+    .sprig { top: -2.2rem; right: -14.5rem; width: 13rem; }
+  }
+  /* Phones: the sprig sits above the name, at the right */
+  @media (max-width: 600px) {
+    html { font-size: 14px; }
+    main { padding-top: 1.4rem; }
+    header { min-height: 0; padding-right: 0; }
+    .sprig { position: static; display: block; width: 6rem; margin: 0 -0.4rem -1.6rem auto; }
+    h1 { font-size: 2.6rem; margin-top: 0; }
   }
   @media print {
     body { background: #fff; font-size: 11pt; }
-    .flower { display: none; }
+    .sprig, footer img { display: none; }
     main { padding: 0; }
   }
 </style>
@@ -141,64 +174,16 @@
 <main>
 
 <header>
-  <div>
-    <h1>Srijan Tiwari</h1>
-    <p class="affil">Electrical Engineering, IIT Roorkee</p>
-  </div>
-
-  <!-- Hand-drawn flower: one bloom, one bud, two leaves, muted palette -->
-  <svg class="flower" viewBox="0 0 120 210" role="img" aria-label="A drawing of a flower">
-    <defs>
-      <path id="petal" d="M0 0 C -11 -9 -13 -29 -2 -39 C 1 -41 3 -40 5 -37 C 13 -27 11 -9 0 0 Z"/>
-      <path id="leaf"  d="M0 0 C 9 -9 27 -10 38 -2 C 27 6 10 7 0 0 Z"/>
-    </defs>
-
-    <!-- stems -->
-    <g fill="none" stroke="#8d977c" stroke-width="1.6" stroke-linecap="round">
-      <path d="M62 208 C 60 170, 66 130, 61 96 C 58 80, 59 72, 60 66"/>
-      <path d="M62 150 C 72 132, 86 118, 94 98"/>
-    </g>
-
-    <!-- leaves -->
-    <g fill="#a9b297" stroke="#869173" stroke-width="0.9" stroke-linejoin="round">
-      <use href="#leaf" transform="translate(62 176) rotate(-28)"/>
-      <use href="#leaf" transform="translate(61 128) rotate(208) scale(0.85)"/>
-    </g>
-    <g fill="none" stroke="#869173" stroke-width="0.7" stroke-linecap="round" opacity="0.8">
-      <path d="M62 176 L 92 160"/>
-      <path d="M61 128 L 34 142"/>
-    </g>
-
-    <!-- bud -->
-    <g transform="translate(95 97) rotate(20)">
-      <path d="M0 0 C -6 -5 -6 -15 0 -21 C 6 -15 6 -5 0 0 Z" fill="#d2a99e" stroke="#b78b80" stroke-width="0.8"/>
-      <path d="M0 0 C -5 -2 -7 -7 -6 -11 M0 0 C 5 -2 7 -7 6 -11" fill="none" stroke="#869173" stroke-width="1"/>
-    </g>
-
-    <!-- bloom -->
-    <g transform="translate(60 62)">
-      <g fill="#d9b2a7" stroke="#b98d82" stroke-width="0.9" stroke-linejoin="round" opacity="0.96">
-        <use href="#petal" transform="rotate(-8)"/>
-        <use href="#petal" transform="rotate(58)"/>
-        <use href="#petal" transform="rotate(126)"/>
-        <use href="#petal" transform="rotate(190)"/>
-        <use href="#petal" transform="rotate(254)"/>
-      </g>
-      <g fill="none" stroke="#c09489" stroke-width="0.6" stroke-linecap="round" opacity="0.7">
-        <path d="M0 -6 L 0 -28" transform="rotate(-8)"/>
-        <path d="M0 -6 L 0 -28" transform="rotate(58)"/>
-        <path d="M0 -6 L 0 -28" transform="rotate(126)"/>
-        <path d="M0 -6 L 0 -28" transform="rotate(190)"/>
-        <path d="M0 -6 L 0 -28" transform="rotate(254)"/>
-      </g>
-      <circle r="7" fill="#c3a466" stroke="#a88b4f" stroke-width="0.8"/>
-      <g fill="#8f7440">
-        <circle cx="-2.5" cy="-2" r="0.9"/><circle cx="2" cy="-2.6" r="0.9"/>
-        <circle cx="3" cy="1.6" r="0.9"/><circle cx="-1" cy="2.8" r="0.9"/>
-        <circle cx="-3.4" cy="1" r="0.9"/><circle cx="0.4" cy="0" r="0.9"/>
-      </g>
-    </g>
-  </svg>
+  <img class="sprig" src="images/sprig.svg" alt="" width="170" height="260">
+  <h1>Srijan Tiwari</h1>
+  <p class="affil">Electrical Engineering, IIT Roorkee</p>
+  <ul class="links">
+    <li><a id="email" href="#">Email</a><noscript>srijan_t [at] ee.iitr.ac.in</noscript></li>
+    <li><a href="cv.pdf">CV</a></li>
+    <li><a href="https://scholar.google.com/citations?user=JLKuOywAAAAJ">Google Scholar</a></li>
+    <li><a href="https://github.com/frisco137">GitHub</a></li>
+    <li><a href="https://linkedin.com/in/srijan137">LinkedIn</a></li>
+  </ul>
 </header>
 
 <section class="lede">
@@ -215,14 +200,6 @@
   long before they generalise.</p>
 
   <p class="note">I am looking for a research internship for summer 2027.</p>
-
-  <ul class="links">
-    <li><a id="email" href="#">Email</a><noscript>srijan_t [at] ee.iitr.ac.in</noscript></li>
-    <li><a href="cv.pdf">CV</a></li>
-    <li><a href="https://scholar.google.com/citations?user=JLKuOywAAAAJ">Google Scholar</a></li>
-    <li><a href="https://github.com/frisco137">GitHub</a></li>
-    <li><a href="https://linkedin.com/in/srijan137">LinkedIn</a></li>
-  </ul>
 </section>
 
 <section>
@@ -284,7 +261,10 @@
   </ul>
 </section>
 
-<footer>Last updated December 2026.</footer>
+<footer>
+  <span>Last updated December 2026.</span>
+  <img src="images/sprig-small.svg" alt="" width="170" height="260">
+</footer>
 
 </main>
 <script>
