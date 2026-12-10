@@ -9,49 +9,61 @@
 <meta property="og:description" content="Prior-fitted networks, tabular foundation models and Bayesian in-context learning.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cg fill='%23dcaaa0'%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='9'/%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='9' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='9' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='9' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='9' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='4' fill='%23c4a15a'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/et-book/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/eb-garamond/eb-garamond-roman.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  /* ET Book (MIT licence, see fonts/et-book/LICENSE) */
+  /* EB Garamond, SIL Open Font License (fonts/eb-garamond/OFL.txt) */
   @font-face {
-    font-family: "et-book";
-    src: url("fonts/et-book/et-book-roman-line-figures.woff") format("woff");
-    font-weight: 400; font-style: normal; font-display: swap;
+    font-family: "EB Garamond";
+    src: url("fonts/eb-garamond/eb-garamond-roman.woff2") format("woff2");
+    font-weight: 400 600; font-style: normal; font-display: swap;
   }
   @font-face {
-    font-family: "et-book";
-    src: url("fonts/et-book/et-book-display-italic-old-style-figures.woff") format("woff");
-    font-weight: 400; font-style: italic; font-display: swap;
-  }
-  @font-face {
-    font-family: "et-book";
-    src: url("fonts/et-book/et-book-semi-bold-old-style-figures.woff") format("woff");
-    font-weight: 600; font-style: normal; font-display: swap;
+    font-family: "EB Garamond";
+    src: url("fonts/eb-garamond/eb-garamond-italic.woff2") format("woff2");
+    font-weight: 400 600; font-style: italic; font-display: swap;
   }
 
   :root {
-    --paper: #fffff8;
-    --ink: #111;
-    --soft: #4a4a46;
-    --muted: #6e6b64;
-    --rule: #c9c4b8;
+    --paper: #f5f0e6;
+    --ink: #2b2620;
+    --soft: #5a5248;
+    --muted: #857b6e;
+    --rule: #cdc3b2;
     --accent: #9a5f55;
   }
   * { box-sizing: border-box; }
-  html { font-size: 15px; -webkit-text-size-adjust: 100%; }
+  html {
+    font-size: 15px;
+    background: var(--paper);
+    -webkit-text-size-adjust: 100%;
+  }
+  /* Paper grain: fine fractal noise, fixed behind the text */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.42;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42  0 0 0 0 .36  0 0 0 0 .27  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .47  0 0 0 0 .33  0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  }
   body {
     margin: 0;
-    background: var(--paper);
     color: var(--ink);
-    font-family: "et-book", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
-    font-size: 1.4rem;          /* 21px */
+    font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+    font-size: 1.42rem;               /* ~21px */
     line-height: 1.5;
+    font-variant-numeric: oldstyle-nums proportional-nums;
+    font-kerning: normal;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
   main {
-    max-width: 40rem;           /* ~ 65 characters per line */
+    position: relative;
+    max-width: 38rem;                 /* ~ 66 characters per line */
     margin: 0 auto;
-    padding: 4.5rem 1.6rem 3rem;
+    padding: 5.5rem 1.6rem 3rem;
   }
 
   a {
@@ -59,113 +71,101 @@
     text-decoration: underline;
     text-decoration-color: var(--rule);
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.16em;
+    text-underline-offset: 0.17em;
     transition: color .15s ease, text-decoration-color .15s ease;
   }
   a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   a:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
 
+  .sc { font-variant-caps: all-small-caps; letter-spacing: 0.05em; }
+
   /* Header */
-  header {
-    position: relative;
-    min-height: 15.5rem;
-    padding-right: 9rem;
-    margin-bottom: 1.2rem;
-  }
+  header { position: relative; margin-bottom: 2.6rem; }
   .sprig {
     position: absolute;
-    top: -1.6rem;
-    right: -1.2rem;
-    width: 9.5rem;
+    top: -3.4rem;
+    right: -14.5rem;
+    width: 13rem;
     height: auto;
     pointer-events: none;
     user-select: none;
   }
   h1 {
-    font-size: 3.3rem;
+    font-size: 3.2rem;
     font-weight: 400;
     line-height: 1;
     letter-spacing: -0.005em;
-    margin: 3.2rem 0 0.7rem;
+    margin: 0 0 0.55rem;
   }
-  .affil {
-    margin: 0;
-    font-variant: small-caps;
-    letter-spacing: 0.04em;
-    color: var(--soft);
-    font-size: 1.05em;
-  }
+  .affil { margin: 0; color: var(--soft); }
   .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.1rem 1.15rem;
-    margin: 1.1rem 0 0;
+    gap: 0.1rem 1.2rem;
+    margin: 1rem 0 0;
     padding: 0;
     list-style: none;
-    font-size: 0.86em;
   }
 
-  p { margin: 0 0 1.05rem; }
-  .lede p { hyphens: manual; }
+  p { margin: 0 0 1rem; }
   .note { font-style: italic; color: var(--soft); }
 
   h2 {
-    font-size: 1.55em;
+    font-size: 1em;
     font-weight: 400;
-    font-style: italic;
-    line-height: 1.2;
-    margin: 3.2rem 0 1.4rem;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.12em;
+    color: var(--soft);
+    margin: 3.4rem 0 1.5rem;
   }
   h3 {
-    font-size: 0.86em;
+    font-size: 0.92em;
     font-weight: 400;
-    font-variant: small-caps;
-    letter-spacing: 0.06em;
+    font-style: italic;
     color: var(--muted);
-    margin: 0 0 1.1rem;
+    margin: 0 0 1rem;
   }
 
   /* Papers */
-  .papers { list-style: none; margin: 0 0 2.2rem; padding: 0; }
-  .paper { margin: 0 0 1.9rem; }
-  .paper .title { display: block; font-size: 1.05em; line-height: 1.3; margin-bottom: 0.2rem; }
-  .paper .authors { display: block; font-size: 0.82em; color: var(--soft); }
-  .paper .authors .me { font-weight: 600; color: var(--ink); }
-  .paper .venue { display: block; font-size: 0.82em; font-style: italic; color: var(--muted); margin-bottom: 0.4rem; }
-  .paper .finding { margin: 0; font-size: 0.9em; line-height: 1.5; color: #222; }
-  .paper .plinks { display: block; font-size: 0.82em; margin-top: 0.3rem; }
-  .footnote { font-size: 0.78em; color: var(--muted); margin-top: -0.9rem; }
+  .papers { list-style: none; margin: 0 0 2.4rem; padding: 0; }
+  .paper { margin: 0 0 1.6rem; }
+  .paper .title { display: block; font-size: 1.04em; line-height: 1.3; }
+  .paper .meta { display: block; font-size: 0.84em; color: var(--muted); margin: 0.15rem 0 0.25rem; }
+  .paper .meta .me { color: var(--ink); }
+  .paper .meta a { margin-left: 0.15rem; }
+  .paper .finding { margin: 0; font-size: 0.92em; color: var(--soft); }
+  .footnote { font-size: 0.78em; color: var(--muted); margin-top: -1rem; }
 
-  .plain { list-style: none; margin: 0; padding: 0; font-size: 0.9em; }
-  .plain li { margin: 0 0 0.45rem; }
+  .plain { list-style: none; margin: 0; padding: 0; font-size: 0.92em; color: var(--soft); }
+  .plain li { margin: 0 0 0.35rem; }
 
   footer {
-    margin-top: 3.6rem;
+    margin-top: 4rem;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    font-size: 0.75em;
+    font-size: 0.78em;
     color: var(--muted);
   }
-  footer img { width: 4.6rem; height: auto; margin-bottom: -0.4rem; }
+  footer img { width: 4.6rem; height: auto; margin-bottom: -0.3rem; }
 
-  /* Wide screens: the sprig sits in the right margin, beside the name */
-  @media (min-width: 1080px) {
-    header { min-height: 0; padding-right: 0; margin-bottom: 2.6rem; }
-    h1 { margin-top: 1.2rem; }
-    .sprig { top: -2.2rem; right: -14.5rem; width: 13rem; }
+  /* Medium screens: no margin to spare, so the sprig sits inside the header */
+  @media (max-width: 1080px) {
+    header { padding-right: 9rem; min-height: 12rem; }
+    .sprig { top: -3.4rem; right: -1.2rem; width: 9.5rem; }
   }
   /* Phones: the sprig sits above the name, at the right */
   @media (max-width: 600px) {
     html { font-size: 14px; }
     main { padding-top: 1.4rem; }
-    header { min-height: 0; padding-right: 0; }
-    .sprig { position: static; display: block; width: 6rem; margin: 0 -0.4rem -1.6rem auto; }
-    h1 { font-size: 2.6rem; margin-top: 0; }
+    header { padding-right: 0; min-height: 0; margin-bottom: 2rem; }
+    .sprig { position: static; display: block; width: 6rem; margin: 0 -0.4rem -1.4rem auto; }
+    h1 { font-size: 2.6rem; }
   }
   @media print {
-    body { background: #fff; font-size: 11pt; }
-    .sprig, footer img { display: none; }
+    html { background: #fff; }
+    body::before, .sprig, footer img { display: none; }
+    body { font-size: 11pt; }
     main { padding: 0; }
   }
 </style>
@@ -176,30 +176,26 @@
 <header>
   <img class="sprig" src="images/sprig.svg" alt="" width="170" height="260">
   <h1>Srijan Tiwari</h1>
-  <p class="affil">Electrical Engineering, IIT Roorkee</p>
-  <ul class="links">
-    <li><a id="email" href="#">Email</a><noscript>srijan_t [at] ee.iitr.ac.in</noscript></li>
-    <li><a href="cv.pdf">CV</a></li>
-    <li><a href="https://scholar.google.com/citations?user=JLKuOywAAAAJ">Google Scholar</a></li>
-    <li><a href="https://github.com/frisco137">GitHub</a></li>
-    <li><a href="https://linkedin.com/in/srijan137">LinkedIn</a></li>
+  <p class="affil sc">Electrical Engineering &middot; IIT Roorkee</p>
+  <ul class="links sc">
+    <li><a id="email" href="#">email</a><noscript> srijan_t [at] ee.iitr.ac.in</noscript></li>
+    <li><a href="cv.pdf">cv</a></li>
+    <li><a href="https://scholar.google.com/citations?user=JLKuOywAAAAJ">scholar</a></li>
+    <li><a href="https://github.com/frisco137">github</a></li>
+    <li><a href="https://linkedin.com/in/srijan137">linkedin</a></li>
   </ul>
 </header>
 
-<section class="lede">
+<section>
   <p>I am a third-year undergraduate in Electrical Engineering at IIT Roorkee, working with
-  <a href="https://psquare-lab.github.io/">Prof. Parikshit Pareek</a> in the P-square Lab.</p>
+  <a href="https://psquare-lab.github.io/">Prof. Parikshit Pareek</a>.</p>
 
-  <p>I study prior-fitted networks and tabular foundation models: transformers trained on synthetic
-  datasets so that, ideally, they return the Bayesian posterior predictive in a single forward pass.
-  My work asks whether they actually do. I derive conditions that any Bayesian posterior must satisfy
-  and test released models against them, and I open the networks up to see what they compute and
-  when their inputs have left their training prior.</p>
+  <p>I study prior-fitted networks and tabular foundation models: transformers trained to return
+  a Bayesian posterior in a single forward pass. I ask whether they really do. I derive conditions
+  that any posterior must satisfy, test released models against them, and look inside the networks
+  to see what they compute instead. I also work on training dynamics, in particular grokking.</p>
 
-  <p>Separately, I work on training dynamics, in particular why networks memorise algorithmic data
-  long before they generalise.</p>
-
-  <p class="note">I am looking for a research internship for summer 2027.</p>
+  <p class="note">Looking for a research internship for summer 2027.</p>
 </section>
 
 <section>
@@ -209,31 +205,23 @@
   <ul class="papers">
     <li class="paper">
       <span class="title">Are Tabular Foundation Models Bayesian In-Context Learners?</span>
-      <span class="authors"><span class="me">Srijan Tiwari</span>, Parikshit Pareek</span>
-      <span class="venue">Manuscript, 2026</span>
-      <p class="finding">If a model&rsquo;s predictions are a Bayesian posterior mean, their Jacobian with
-      respect to the context labels must be symmetric and positive semidefinite. Released TabPFN and
-      TabICL models fail this test by about as much as a <i>k</i>-nearest-neighbour smoother, while
-      their predictive intervals stay well calibrated.</p>
+      <span class="meta"><span class="me">Srijan Tiwari</span>, Parikshit Pareek &middot; <i>manuscript, 2026</i></span>
+      <p class="finding">Released TabPFN and TabICL models fail a necessary condition for being a
+      Bayesian posterior mean, while their predictive intervals stay well calibrated.</p>
     </li>
 
     <li class="paper">
       <span class="title">Prior-Fitted Networks Know When a Dataset Is Out-of-Prior</span>
-      <span class="authors"><span class="me">Srijan Tiwari</span>, Tanishq Ahuja, Parikshit Pareek</span>
-      <span class="venue">AAAI-27 Student Abstract Program (accepted)</span>
+      <span class="meta"><span class="me">Srijan Tiwari</span>, Tanishq Ahuja, Parikshit Pareek &middot; <i>AAAI-27 Student Abstract Program, accepted</i></span>
       <p class="finding">A training-free score on a network&rsquo;s own hidden states detects datasets
-      that lie outside its training prior, with AUROC 0.88&ndash;1.00 across trained models; copies
-      with random weights score 0.19&ndash;0.50.</p>
+      outside its training prior, with AUROC 0.88&ndash;1.00.</p>
     </li>
 
     <li class="paper">
       <span class="title">Mechanistic Evidence for Spectral Structures in Prior-Data Fitted Networks</span>
-      <span class="authors">Kaustubh Sharma*, <span class="me">Srijan Tiwari</span>*, Ojasva Nema, Parikshit Pareek</span>
-      <span class="venue">ICML 2026 Mechanistic Interpretability Workshop; under review at ICLR 2027</span>
-      <p class="finding">Prior-fitted networks, including TabPFN, encode the spectral content of their
-      context and use it causally. Their latents can be decoded into stationary kernels, giving
-      Gaussian-process regression from a single forward pass.</p>
-      <span class="plinks"><a href="https://arxiv.org/abs/2601.21731">arXiv</a></span>
+      <span class="meta">Kaustubh Sharma*, <span class="me">Srijan Tiwari</span>*, Ojasva Nema, Parikshit Pareek &middot; <i>ICML 2026 Mechanistic Interpretability Workshop; under review at ICLR 2027</i> &middot; <a class="sc" href="https://arxiv.org/abs/2601.21731">arxiv</a></span>
+      <p class="finding">Prior-fitted networks encode the spectral content of their context, use it
+      causally, and can be decoded into stationary kernels.</p>
     </li>
   </ul>
 
@@ -241,12 +229,9 @@
   <ul class="papers">
     <li class="paper">
       <span class="title">Radial Suppression Accelerates Algorithmic Generalization: A Geometric Analysis of Delayed Generalization</span>
-      <span class="authors"><span class="me">Srijan Tiwari</span>, Aditya Chauhan*, Manjot Singh*</span>
-      <span class="venue">ICML 2026 Workshop on High-dimensional Learning Dynamics</span>
-      <p class="finding">The delay before grokking is driven by radial inflation of hidden
-      representations. A penalty with one hyperparameter that suppresses it speeds up grokking by up
-      to 6&times; on modular arithmetic.</p>
-      <span class="plinks"><a href="https://arxiv.org/abs/2606.32000">arXiv</a></span>
+      <span class="meta"><span class="me">Srijan Tiwari</span>, Aditya Chauhan*, Manjot Singh* &middot; <i>ICML 2026 Workshop on High-dimensional Learning Dynamics</i> &middot; <a class="sc" href="https://arxiv.org/abs/2606.32000">arxiv</a></span>
+      <p class="finding">The delay before grokking comes from radial inflation of hidden
+      representations; suppressing it speeds grokking up by as much as 6&times;.</p>
     </li>
   </ul>
   <p class="footnote">* Equal contribution.</p>
@@ -262,7 +247,7 @@
 </section>
 
 <footer>
-  <span>Last updated December 2026.</span>
+  <span class="sc">last updated december 2026</span>
   <img src="images/sprig-small.svg" alt="" width="170" height="260">
 </footer>
 
