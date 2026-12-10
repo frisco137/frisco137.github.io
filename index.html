@@ -79,13 +79,17 @@
 
   .sc { font-variant-caps: all-small-caps; letter-spacing: 0.05em; }
 
-  /* Header */
-  header { position: relative; margin-bottom: 2.6rem; }
+  /* Plate: a tall branch beside the text on wide screens */
+  .plate { display: none; }
+  .plate img { pointer-events: none; user-select: none; }
+
+  /* Header (small sprig shown when there is no room for the plate) */
+  header { position: relative; margin-bottom: 2.6rem; padding-right: 9rem; min-height: 12rem; }
   .sprig {
     position: absolute;
     top: -3.4rem;
-    right: -14.5rem;
-    width: 13rem;
+    right: -1.2rem;
+    width: 9.5rem;
     height: auto;
     pointer-events: none;
     user-select: none;
@@ -149,10 +153,27 @@
   }
   footer img { width: 4.6rem; height: auto; margin-bottom: -0.3rem; }
 
-  /* Medium screens: no margin to spare, so the sprig sits inside the header */
-  @media (max-width: 1080px) {
-    header { padding-right: 9rem; min-height: 12rem; }
-    .sprig { top: -3.4rem; right: -1.2rem; width: 9.5rem; }
+  /* Wide screens: branch on the left, held in place while the text scrolls */
+  @media (min-width: 1100px) {
+    .page {
+      display: grid;
+      grid-template-columns: 24rem minmax(0, 40rem);
+      column-gap: 5rem;
+      justify-content: center;
+    }
+    .plate {
+      display: flex;
+      position: sticky;
+      top: 0;
+      align-self: start;
+      height: 100vh;
+      align-items: center;
+      justify-content: center;
+    }
+    .plate img { height: 88vh; max-height: 56rem; width: auto; max-width: 100%; }
+    main { margin: 0; max-width: 40rem; padding-top: 9rem; }
+    header { padding-right: 0; min-height: 0; }
+    .sprig, footer img { display: none; }
   }
   /* Phones: the sprig sits above the name, at the right */
   @media (max-width: 600px) {
@@ -164,13 +185,18 @@
   }
   @media print {
     html { background: #fff; }
-    body::before, .sprig, footer img { display: none; }
+    body::before, .sprig, .plate, footer img { display: none; }
+    .page { display: block; }
     body { font-size: 11pt; }
     main { padding: 0; }
   }
 </style>
 </head>
 <body>
+<div class="page">
+<aside class="plate" aria-hidden="true">
+  <img src="images/branch.svg" alt="" width="220" height="560">
+</aside>
 <main>
 
 <header>
@@ -252,6 +278,7 @@
 </footer>
 
 </main>
+</div>
 <script>
   (function () {
     var a = document.getElementById("email");

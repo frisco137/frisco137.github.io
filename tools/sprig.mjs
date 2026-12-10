@@ -105,26 +105,43 @@ class Sprig {
     if (tip) this.cluster(p2[0], p2[1], bezAngle(p0, p1, p2, 1), this.int(2, 4), this.uni(6, 7.2));
   }
 
-  build() {
-    const p0 = [40, 248], p1 = [52, 150], p2 = [128, 42];
-    const specs = [[.26, -1, 44], [.42, 1, 52], [.58, -1, 40], [.74, 1, 34], [.86, -1, 26]];
+  // Side branches off a stem, each ending in a cluster.
+  sideBranches(p0, p1, p2, specs, w) {
     for (const [t, side, length] of specs) {
       const [x, y] = bez(p0, p1, p2, t);
       const a = ((bezAngle(p0, p1, p2, t) + side * this.uni(34, 50)) * Math.PI) / 180;
       const ex = x + length * Math.cos(a), ey = y + length * Math.sin(a);
       const perp = a + (side * Math.PI) / 2;
       const cx = (x + ex) / 2 + 6 * Math.cos(perp), cy = (y + ey) / 2 + 6 * Math.sin(perp);
-      this.branch([x, y], [cx, cy], [ex, ey], .9, this.int(1, 2), true);
+      this.branch([x, y], [cx, cy], [ex, ey], w, this.int(1, 2), true);
     }
+  }
+
+  build(shape) {
+    if (shape === "long") {
+      // A tall branch for the plate layout: main stem, one secondary stem, many side twigs.
+      const p0 = [86, 556], p1 = [44, 320], p2 = [140, 44];
+      const q0 = bez(p0, p1, p2, .44), q1 = [150, 280], q2 = [192, 168];
+      this.sideBranches(q0, q1, q2, [[.4, -1, 34], [.7, 1, 28]], .8);
+      this.branch(q0, q1, q2, 1.1, 3, true);
+      this.sideBranches(p0, p1, p2, [
+        [.17, -1, 42], [.27, 1, 54], [.36, -1, 58], [.5, -1, 46], [.58, 1, 50],
+        [.67, -1, 44], [.75, 1, 40], [.83, -1, 32], [.91, 1, 24]], .9);
+      this.branch(p0, p1, p2, 1.7, 9, true);
+      return;
+    }
+    const p0 = [40, 248], p1 = [52, 150], p2 = [128, 42];
+    this.sideBranches(p0, p1, p2, [[.26, -1, 44], [.42, 1, 52], [.58, -1, 40], [.74, 1, 34], [.86, -1, 26]], .9);
     this.branch(p0, p1, p2, 1.5, 5, true);
   }
 }
 
-export function svg(seed, pal, mirror = false) {
+export function svg(seed, pal, mirror = false, shape = "short") {
   const s = new Sprig(seed, pal);
-  s.build();
-  const flip = mirror ? ' transform="translate(170 0) scale(-1 1)"' : "";
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 260" width="170" height="260">
+  s.build(shape);
+  const [W, H] = shape === "long" ? [220, 560] : [170, 260];
+  const flip = mirror ? ` transform="translate(${W} 0) scale(-1 1)"` : "";
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
 <defs>
   <filter id="paint" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="${seed}" result="warp"/>
@@ -143,5 +160,6 @@ export function svg(seed, pal, mirror = false) {
 `;
 }
 
-const [out, seed, pal, mirror] = process.argv.slice(2);
-if (out) writeFileSync(out, svg(Number(seed), pal, mirror === "mirror"));
+// Usage: node sprig.mjs OUT.svg SEED PALETTE [mirror|plain] [short|long]
+const [out, seed, pal, mirror, shape] = process.argv.slice(2);
+if (out) writeFileSync(out, svg(Number(seed), pal, mirror === "mirror", shape || "short"));
