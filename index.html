@@ -84,13 +84,13 @@
   .plate img { pointer-events: none; user-select: none; }
 
   /* Header (small sprig shown when there is no room for the plate) */
-  header { position: relative; margin-bottom: 2.6rem; padding-right: 9rem; min-height: 12rem; }
+  header { position: relative; margin-bottom: 2.6rem; padding-right: 6rem; min-height: 12rem; }
   .sprig {
     position: absolute;
-    top: -3.4rem;
-    right: -1.2rem;
-    width: 9.5rem;
-    height: auto;
+    top: -2.4rem;
+    right: 0;
+    height: 15rem;
+    width: auto;
     pointer-events: none;
     user-select: none;
   }
@@ -157,7 +157,7 @@
   @media (min-width: 1100px) {
     .page {
       display: grid;
-      grid-template-columns: 24rem minmax(0, 40rem);
+      grid-template-columns: 18rem minmax(0, 40rem);
       column-gap: 5rem;
       justify-content: center;
     }
@@ -173,14 +173,14 @@
     .plate img { height: 88vh; max-height: 56rem; width: auto; max-width: 100%; }
     main { margin: 0; max-width: 40rem; padding-top: 9rem; }
     header { padding-right: 0; min-height: 0; }
-    .sprig, footer img { display: none; }
+    .sprig { display: none; }
   }
   /* Phones: the sprig sits above the name, at the right */
   @media (max-width: 600px) {
     html { font-size: 14px; }
     main { padding-top: 1.4rem; }
-    header { padding-right: 0; min-height: 0; margin-bottom: 2rem; }
-    .sprig { position: static; display: block; width: 6rem; margin: 0 -0.4rem -1.4rem auto; }
+    header { padding-right: 3.8rem; min-height: 0; margin-bottom: 2rem; }
+    .sprig { top: -0.4rem; right: -0.4rem; height: 10rem; }
     h1 { font-size: 2.6rem; }
   }
   @media print {
@@ -195,12 +195,12 @@
 <body>
 <div class="page">
 <aside class="plate" aria-hidden="true">
-  <img src="images/branch.svg" alt="" width="220" height="560">
+  <img src="images/stems.svg" alt="" width="200" height="600">
 </aside>
 <main>
 
 <header>
-  <img class="sprig" src="images/sprig.svg" alt="" width="170" height="260">
+  <img class="sprig" src="images/stems.svg" alt="" width="200" height="600">
   <h1>Srijan Tiwari</h1>
   <p class="affil sc">Electrical Engineering &middot; IIT Roorkee</p>
   <ul class="links sc">
@@ -274,7 +274,6 @@
 
 <footer>
   <span class="sc">last updated december 2026</span>
-  <img src="images/sprig-small.svg" alt="" width="170" height="260">
 </footer>
 
 </main>
