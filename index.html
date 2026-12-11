@@ -105,7 +105,7 @@
      slightly uneven edge and a few starved specks, like the dept. posters. */
   h1 {
     font-size: 3.2rem;
-    font-weight: 560;
+    font-weight: 520;
     filter: url(#ink);
     line-height: 1;
     letter-spacing: -0.005em;
@@ -148,7 +148,10 @@
   /* Each paper reads title -> where it stands -> what it found. Authors stay
      quiet; the venue and status are the one thing in the meta line set in ink. */
   .paper { margin: 0 0 2rem; }
-  .paper .title { display: block; font-size: 1.04em; line-height: 1.3; font-weight: 500; }
+  /* Titles are the skeleton of the page: the heaviest text after the name, so
+     the eye can run down them and find its way. */
+  .paper .title { display: block; font-size: 1.06em; line-height: 1.28; font-weight: 600; letter-spacing: 0.003em; text-wrap: balance; }
+  .nobr { white-space: nowrap; }
   .paper .meta { display: block; font-size: 0.84em; color: var(--muted); margin: 0.2rem 0 0; }
   .paper .meta .me { color: var(--soft); }
   .paper .where { display: block; font-size: 0.84em; color: var(--muted); margin: 0 0 0.35rem; }
@@ -222,22 +225,22 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="ink" x="-2%" y="-10%" width="104%" height="120%">
     <!-- ink gain: soften, then re-threshold so edges round and swell a little -->
-    <feGaussianBlur in="SourceGraphic" stdDeviation="0.55" result="b"/>
-    <feComponentTransfer in="b" result="g"><feFuncA type="linear" slope="3.2" intercept="-0.9"/></feComponentTransfer>
+    <feGaussianBlur in="SourceGraphic" stdDeviation="0.45" result="b"/>
+    <feComponentTransfer in="b" result="g"><feFuncA type="linear" slope="2.6" intercept="-0.6"/></feComponentTransfer>
     <!-- uneven press: nudge the edge with fine noise -->
     <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="4" result="n"/>
-    <feDisplacementMap in="g" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feDisplacementMap in="g" in2="n" scale="0.8" xChannelSelector="R" yChannelSelector="G" result="d"/>
     <!-- starved ink: a few small specks where the paper shows through -->
     <feTurbulence type="fractalNoise" baseFrequency="0.42" numOctaves="2" seed="11" result="s"/>
-    <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -40 0 0 0 33.6" result="m"/>
+    <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -50 0 0 0 43.5" result="m"/>
     <feComposite in="d" in2="m" operator="in"/>
   </filter>
 </svg>
 <div class="page">
 <aside class="plate" aria-hidden="true">
-  <div class="specimen"><img src="images/plate-lavender.webp" alt="" width="718" height="1600"></div>
+  <div class="specimen"><img src="images/plate-cornflower.webp" alt="" width="1031" height="1600"></div>
   <div class="specimen"><img src="images/plate-love-in-a-mist.webp" alt="" width="775" height="1600" loading="lazy"></div>
-  <div class="specimen"><img src="images/plate-cornflower.webp" alt="" width="1031" height="1600" loading="lazy"></div>
+  <div class="specimen"><img src="images/plate-lavender.webp" alt="" width="718" height="1600" loading="lazy"></div>
   <div class="specimen"><img src="images/plate-scabious.webp" alt="" width="782" height="1600" loading="lazy"></div>
 </aside>
 <main>
@@ -273,7 +276,7 @@
   <h3>Prior-fitted networks and Bayesian inference</h3>
   <ul class="papers">
     <li class="paper">
-      <span class="title">Prior-Fitted Networks Know When a Dataset Is Out-of-Prior</span>
+      <span class="title">Prior-Fitted Networks Know When a Dataset Is <span class="nobr">Out-of-Prior</span></span>
       <span class="meta"><span class="me">Srijan Tiwari</span>, Tanishq Ahuja, Parikshit Pareek</span>
       <span class="where"><i class="venue">AAAI-27 Student Abstract Program, accepted</i></span>
       <p class="finding">A training-free score on a network&rsquo;s own hidden states detects datasets
@@ -321,7 +324,7 @@
 
 <footer>
   <span class="sc">last updated december 2026</span>
-  <span class="credit"><i>Lavender</i>, <i>Love-in-a-mist</i>, <i>Cornflower</i> and <i>Field scabious</i>, watercolours by Jacques Le Moyne de Morgues, c.&nbsp;1575. V&amp;A, London.</span>
+  <span class="credit"><i>Cornflower</i>, <i>Love-in-a-mist</i>, <i>Lavender</i> and <i>Field scabious</i>, watercolours by Jacques Le Moyne de Morgues, c.&nbsp;1575. V&amp;A, London.</span>
 </footer>
 
 </main>
