@@ -1,0 +1,46 @@
+// Local preview with live reload. No dependencies.
+//   node tools/serve.mjs        then open http://localhost:4000
+// Saving any file in the site reloads the open browser tab.
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const port = Number(process.env.PORT || 4000);
+const types = {
+  ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript",
+  ".mjs": "text/javascript", ".svg": "image/svg+xml", ".webp": "image/webp",
+  ".png": "image/png", ".jpg": "image/jpeg", ".pdf": "application/pdf",
+  ".woff2": "font/woff2", ".woff": "font/woff", ".txt": "text/plain; charset=utf-8",
+};
+const reloadScript =
+  '<script>new EventSource("/__reload").onmessage=()=>location.reload()</script>';
+const clients = new Set();
+
+http.createServer((req, res) => {
+  const url = decodeURIComponent(req.url.split("?")[0]);
+  if (url === "/__reload") {
+    res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-cache" });
+    res.write(": connected\n\n");
+    clients.add(res);
+    req.on("close", () => clients.delete(res));
+    return;
+  }
+  let file = path.join(root, url);
+  if (!file.startsWith(root)) { res.writeHead(403).end(); return; }
+  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
+  fs.readFile(file, (err, data) => {
+    if (err) { res.writeHead(404, { "Content-Type": "text/plain" }).end("404 " + url); return; }
+    const ext = path.extname(file).toLowerCase();
+    res.writeHead(200, { "Content-Type": types[ext] || "application/octet-stream", "Cache-Control": "no-store" });
+    res.end(ext === ".html" ? data.toString().replace("</body>", reloadScript + "</body>") : data);
+  });
+}).listen(port, "127.0.0.1", () => console.log(`preview: http://localhost:${port}  (Ctrl+C to stop)`));
+
+let timer;
+fs.watch(root, { recursive: true }, (_, name) => {
+  if (!name || name.startsWith(".git")) return;
+  clearTimeout(timer);
+  timer = setTimeout(() => { for (const c of clients) c.write("data: reload\n\n"); }, 80);
+});
