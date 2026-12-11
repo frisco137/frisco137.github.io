@@ -1,5 +1,6 @@
 // Local preview with live reload. No dependencies.
 //   node tools/serve.mjs        then open http://localhost:4000
+// PLAIN=1 PORT=4001 node tools/serve.mjs   serves the page exactly as published (no reload, no switch)
 // Saving any file in the site reloads the open browser tab.
 import http from "node:http";
 import fs from "node:fs";
@@ -64,7 +65,7 @@ http.createServer((req, res) => {
     if (err) { res.writeHead(404, { "Content-Type": "text/plain" }).end("404 " + url); return; }
     const ext = path.extname(file).toLowerCase();
     res.writeHead(200, { "Content-Type": types[ext] || "application/octet-stream", "Cache-Control": "no-store" });
-    res.end(ext === ".html" ? data.toString().replace("</body>", reloadScript + "</body>") : data);
+    res.end(ext === ".html" && !process.env.PLAIN ? data.toString().replace("</body>", reloadScript + "</body>") : data);
   });
 }).listen(port, "127.0.0.1", () => console.log(`preview: http://localhost:${port}  (Ctrl+C to stop)`));
 

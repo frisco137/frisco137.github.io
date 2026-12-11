@@ -11,6 +11,7 @@ using System.Runtime.InteropServices;
 // 4. write grey 128 +/- detail, for background-blend-mode: soft-light
 public static class PaperTile {
   public static double Mean = 0.985;
+  public static double WarmR = 0.75, WarmB = 1.35;
   static float[] Lum(Bitmap b, out int W, out int H) {
     W = b.Width; H = b.Height;
     Bitmap c = new Bitmap(W, H, PixelFormat.Format24bppRgb);
@@ -87,9 +88,9 @@ public static class PaperTile {
       double t = c * Math.Tanh(T[y * S + x] / c);
       // warm: blue varies most, red least, so fibres read as brown, not grey
       int k = y * od.Stride + x * 3;
-      q[k]     = (byte)Math.Max(0, Math.Min(255, Math.Round(255 * Mean * (1 + 1.35 * gain * t))));
+      q[k]     = (byte)Math.Max(0, Math.Min(255, Math.Round(255 * Mean * (1 + WarmB * gain * t))));
       q[k + 1] = (byte)Math.Max(0, Math.Min(255, Math.Round(255 * Mean * (1 + 1.00 * gain * t))));
-      q[k + 2] = (byte)Math.Max(0, Math.Min(255, Math.Round(255 * Mean * (1 + 0.75 * gain * t))));
+      q[k + 2] = (byte)Math.Max(0, Math.Min(255, Math.Round(255 * Mean * (1 + WarmR * gain * t))));
     }
     Marshal.Copy(q, 0, od.Scan0, q.Length); o.UnlockBits(od);
     o.Save(outPath, ImageFormat.Png); o.Dispose();

@@ -80,7 +80,7 @@
      The images have a white ground; multiply lays the paint onto our paper.
      (The blend sits on .plate, which forms its own layer, not on each img.) */
   .plate { display: none; mix-blend-mode: multiply; }
-  .plate img, .sprig {
+  .plate img, .plate canvas, .sprig {
     pointer-events: none;
     user-select: none;
     /* the painted stems run off the sheet; let them fade into the paper instead */
@@ -200,19 +200,14 @@
     .plate img { height: 100%; width: auto; max-width: 80%; object-fit: contain; }
     .specimen:nth-child(1) img { max-width: 100%; }
 
-    /* Growth: each plate appears from the root up, behind a soft, slightly
-       wavy edge, like water rising through paper. Only when JS has set
-       html.grow (so the plates are never hidden without it), and never for
-       readers who ask for reduced motion. */
-    .grow .specimen {
-      -webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 300' preserveAspectRatio='none'><filter id='b' x='-5%' y='-10%' width='110%' height='120%'><feGaussianBlur stdDeviation='1.5 7'/></filter><path filter='url(%23b)' d='M-5 305 V152 C 12 140, 26 160, 42 149 S 72 136, 88 151 S 100 146, 105 148 V305 Z'/></svg>");
-              mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 300' preserveAspectRatio='none'><filter id='b' x='-5%' y='-10%' width='110%' height='120%'><feGaussianBlur stdDeviation='1.5 7'/></filter><path filter='url(%23b)' d='M-5 305 V152 C 12 140, 26 160, 42 149 S 72 136, 88 151 S 100 146, 105 148 V305 Z'/></svg>");
-      -webkit-mask-size: 100% 300%; mask-size: 100% 300%;
-      -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-      -webkit-mask-position: 0 0%; mask-position: 0 0%;
-      transition: -webkit-mask-position 4.2s cubic-bezier(.42,.08,.3,1), mask-position 4.2s cubic-bezier(.42,.08,.3,1);
-    }
-    .grow .specimen.grown { -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+    /* Growth: water runs up from the roots through the paint, along the
+       stems first, then soaks into leaves and petals (see the script at the
+       end and images/grow-*.png, the arrival time of the water at each
+       pixel). The img stays hidden only while JS is drawing it. */
+    .specimen { position: relative; }
+    .grow .specimen img { visibility: hidden; }
+    .grow .specimen.grown img { visibility: visible; }
+    .plate canvas { position: absolute; pointer-events: none; }
     main { margin: 0; max-width: 40rem; padding-top: 9rem; }
     header { padding-right: 0; min-height: 0; }
     .sprig { display: none; }
@@ -348,19 +343,58 @@
 </main>
 </div>
 <script>
-  // let each plate grow when it comes into view (and its image is ready)
-  if (document.documentElement.classList.contains("grow")) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var el = e.target, img = el.querySelector("img");
-        var go = function () { setTimeout(function () { el.classList.add("grown"); }, 150); };
-        if (img.complete) go(); else img.addEventListener("load", go, { once: true });
-        io.unobserve(el);
-      });
+  // Water through paper: when a plate comes into view, lay its paint down in
+  // order of arrival time (images/grow-*.png), with a soft, briefly darker
+  // wet front. If anything fails, the plate is simply shown.
+  (function () {
+    if (!document.documentElement.classList.contains("grow")) return;
+    var DUR = 4600, BAND = 0.08;
+    function show(sp) { sp.classList.add("grown"); }
+    function grow(sp) {
+      var img = sp.querySelector("img"), m = /plate-(.+)\.webp/.exec(img.getAttribute("src"));
+      if (!m) return show(sp);
+      var map = new Image(); map.src = "images/grow-" + m[1] + ".png";
+      var ready = function (im) { return new Promise(function (ok, no) {
+        if (im.complete && im.naturalWidth) return ok();
+        im.addEventListener("load", ok, { once: true }); im.addEventListener("error", no, { once: true });
+      }); };
+      Promise.all([ready(img), ready(map)]).then(function () {
+        var w = img.clientWidth, h = img.clientHeight, r = Math.min(2, window.devicePixelRatio || 1);
+        if (!w || !h) return show(sp);
+        var W = Math.round(w * r), H = Math.round(h * r);
+        var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+        cv.style.cssText = "left:" + img.offsetLeft + "px;top:" + img.offsetTop + "px;width:" + w + "px;height:" + h + "px";
+        var x = cv.getContext("2d", { willReadFrequently: true });
+        x.drawImage(img, 0, 0, W, H); var P = x.getImageData(0, 0, W, H).data;
+        x.drawImage(map, 0, 0, W, H); var M = x.getImageData(0, 0, W, H).data;
+        var idx = [], arr = [];
+        for (var i = 0, n = W * H; i < n; i++) {
+          var o = i * 4;
+          if (Math.min(P[o], P[o + 1], P[o + 2]) < 251) { idx.push(o); arr.push(M[o] / 254 + (Math.random() - 0.5) * 0.025); }
+        }
+        var out = x.createImageData(W, H), D = out.data; D.fill(255);
+        x.putImageData(out, 0, 0); sp.appendChild(cv);
+        var t0 = performance.now();
+        (function frame() {
+          var t = Math.max(0, Math.min(1, (performance.now() - t0) / DUR));
+          var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, T = e * (1 + BAND);
+          for (var k = 0; k < idx.length; k++) {
+            var o = idx[k], a = (T - arr[k]) / BAND;
+            if (a <= 0) continue;
+            if (a >= 1) { D[o] = P[o]; D[o + 1] = P[o + 1]; D[o + 2] = P[o + 2]; continue; }
+            var wet = 1 - 0.16 * Math.sin(Math.PI * a);          // wet pigment sits a touch darker
+            D[o] = (255 - a * (255 - P[o])) * wet; D[o + 1] = (255 - a * (255 - P[o + 1])) * wet; D[o + 2] = (255 - a * (255 - P[o + 2])) * wet;
+          }
+          x.putImageData(out, 0, 0);
+          if (t < 1) requestAnimationFrame(frame); else { show(sp); cv.remove(); }
+        })();
+      }).catch(function () { show(sp); });
+    }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); grow(e.target); } });
     }, { rootMargin: "0px 0px -15% 0px" });
     document.querySelectorAll(".specimen").forEach(function (el) { io.observe(el); });
-  }
+  })();
 </script>
 <script>
   (function () {
