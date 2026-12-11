@@ -19,7 +19,7 @@ const reloadScript =
   // Preview-only paper switcher (never part of the published page).
   // Click an option at the bottom right, or press 1-6. The choice survives reloads.
   `<script>(() => {
-  const warm = 'url("images/paper-a.webp"), url("images/paper-b.webp")';
+  const warm = 'url("tools/preview/paperW-a.webp"), url("tools/preview/paperW-b.webp")';
   const neutral = 'url("tools/preview/paperN-a.webp"), url("tools/preview/paperN-b.webp")';
   const lightWarm = 'url("tools/preview/paperLW-a.webp"), url("tools/preview/paperLW-b.webp")';
   const lightNeutral = 'url("tools/preview/paperLN-a.webp"), url("tools/preview/paperLN-b.webp")';
@@ -44,7 +44,7 @@ const reloadScript =
   bar.addEventListener("click", (e) => { const i = e.target.dataset && e.target.dataset.i; if (i != null) { e.preventDefault(); set(+i); } });
   addEventListener("keydown", (e) => { const n = +e.key; if (n >= 1 && n <= papers.length) set(n - 1); });
   document.body.appendChild(bar);
-  set(Math.min(+(localStorage.getItem("paper") || 1), papers.length - 1));
+  set(Math.min(+(localStorage.getItem("paper") || 4), papers.length - 1));
 })();</script>`;
 const clients = new Set();
 
