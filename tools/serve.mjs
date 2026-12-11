@@ -15,7 +15,33 @@ const types = {
   ".woff2": "font/woff2", ".woff": "font/woff", ".txt": "text/plain; charset=utf-8",
 };
 const reloadScript =
-  '<script>new EventSource("/__reload").onmessage=()=>location.reload()</script>';
+  '<script>new EventSource("/__reload").onmessage=()=>location.reload()</script>' +
+  // Preview-only paper switcher (never part of the published page).
+  // Click an option at the bottom right, or press 1-4. The choice survives reloads.
+  `<script>(() => {
+  const warm = 'url("images/paper-a.webp"), url("images/paper-b.webp")';
+  const neutral = 'url("tools/preview/paperN-a.webp"), url("tools/preview/paperN-b.webp")';
+  const papers = [
+    ["cream", "#fdf7ed", warm],
+    ["warm white", "#fffcf5", warm],
+    ["neutral off-white", "#fdfdfa", neutral],
+    ["paper white", "#ffffff", neutral],
+  ];
+  const bar = document.createElement("div");
+  bar.style.cssText = "position:fixed;right:1rem;bottom:1rem;z-index:9;font:13px/1.6 system-ui,sans-serif;" +
+    "background:rgba(255,255,255,.9);border:1px solid #cdc3b2;border-radius:6px;padding:.35rem .6rem;color:#5a5248";
+  const set = (i) => {
+    const h = document.documentElement.style;
+    h.backgroundColor = papers[i][1]; h.backgroundImage = papers[i][2];
+    localStorage.setItem("paper", i);
+    bar.querySelectorAll("a").forEach((a, j) => { a.style.fontWeight = j === i ? "600" : "400"; a.style.color = j === i ? "#1c1814" : "#857b6e"; });
+  };
+  bar.innerHTML = "preview paper: " + papers.map((p, i) => '<a href="#" data-i="' + i + '" style="text-decoration:none">' + (i + 1) + " " + p[0] + "</a>").join(" &middot; ");
+  bar.addEventListener("click", (e) => { const i = e.target.dataset && e.target.dataset.i; if (i != null) { e.preventDefault(); set(+i); } });
+  addEventListener("keydown", (e) => { const n = +e.key; if (n >= 1 && n <= papers.length) set(n - 1); });
+  document.body.appendChild(bar);
+  set(+(localStorage.getItem("paper") || 1));
+})();</script>`;
 const clients = new Set();
 
 http.createServer((req, res) => {
