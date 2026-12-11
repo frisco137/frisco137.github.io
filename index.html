@@ -34,19 +34,16 @@
   * { box-sizing: border-box; }
   html {
     font-size: 15px;
-    background: var(--paper);
+    /* Real paper: the tooth of the sheet Le Moyne painted on, high-passed so
+       no stains remain, as two tiles of different sizes so the repeat never
+       lines up. The tiles average 0.985 each, so the base colour is set a
+       touch lighter (--paper / 0.97) to land on --paper. The texture scrolls
+       with the page, under the ink. */
+    background-color: #fdf7ed;
+    background-image: url("images/paper-a.webp"), url("images/paper-b.webp");
+    background-size: 256px 256px, 200px 200px;
+    background-blend-mode: multiply;
     -webkit-text-size-adjust: 100%;
-  }
-  /* Paper grain: fine fractal noise, fixed behind the text */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.42;
-    background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42  0 0 0 0 .36  0 0 0 0 .27  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .47  0 0 0 0 .33  0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
   }
   body {
     margin: 0;
@@ -193,7 +190,7 @@
   }
   @media print {
     html { background: #fff; }
-    body::before, .sprig, .plate, footer img { display: none; }
+    .sprig, .plate { display: none; }
     .page { display: block; }
     body { font-size: 11pt; }
     main { padding: 0; }
