@@ -17,15 +17,18 @@ const types = {
 const reloadScript =
   '<script>new EventSource("/__reload").onmessage=()=>location.reload()</script>' +
   // Preview-only plate switcher (never part of the published page).
-  // Click a name at the bottom right, or press 1-5. The choice survives reloads.
+  // Click a name at the bottom right, or press 1-7. The choice survives reloads.
   `<script>(() => {
   const plates = [
     ["lavender", "images/plate-lavender.webp", "Lavender"],
     ["larkspur", "images/alternates/plate-larkspur.webp", "Larkspur"],
     ["love-in-a-mist", "images/alternates/plate-love-in-a-mist.webp", "Love-in-a-mist"],
     ["scabious", "images/alternates/plate-scabious.webp", "Field scabious"],
+    ["cornflower", "images/alternates/plate-cornflower.webp", "Cornflower"],
   ];
-  const names = [...plates.map(p => p[0]), "all four"];
+  // the two procession variants: indices into plates, top to bottom
+  const sets = [[0, 2, 1, 3], [0, 2, 4, 3]];
+  const names = [...plates.map(p => p[0]), "all four (larkspur)", "all four (cornflower)"];
   const plate = document.querySelector(".plate");
   const single = plate.innerHTML, plateStyle = plate.getAttribute("style") || "";
   const credit = document.querySelector(".credit");
@@ -44,7 +47,7 @@ const reloadScript =
       const c = document.querySelector(".credit i"); if (c) c.textContent = title;
     } else {
       // all four: spaced down the margin, scrolling with the text like plates in a book
-      const order = [0, 2, 1, 3], nudge = ["0%", "14%", "-10%", "6%"];
+      const order = sets[i - plates.length], nudge = ["0%", "14%", "-10%", "6%"];
       const main = document.querySelector("main");
       plate.style.cssText += ";position:static;align-self:start;flex-direction:column;align-items:center;" +
         "justify-content:space-between;padding:7rem 0 3rem;gap:3.5rem;overflow:hidden;height:0";
@@ -54,7 +57,7 @@ const reloadScript =
       plate.dataset.all = 1; fit();
       addEventListener("load", fit); addEventListener("resize", fit); if (document.fonts) document.fonts.ready.then(fit);
       sprig(plates[0][1]);
-      if (credit) credit.innerHTML = "<i>Lavender</i>, <i>Love-in-a-mist</i>, <i>Larkspur</i> and <i>Field scabious</i>, watercolours by Jacques Le Moyne de Morgues, c.&nbsp;1575. V&amp;A, London.";
+      if (credit) credit.innerHTML = order.map(k => "<i>" + plates[k][2] + "</i>").slice(0, -1).join(", ") + " and <i>" + plates[order[3]][2] + "</i>, watercolours by Jacques Le Moyne de Morgues, c.&nbsp;1575. V&amp;A, London.";
     }
     localStorage.setItem("plate", i);
     bar.querySelectorAll("a").forEach((a, j) => { a.style.fontWeight = j === i ? "600" : "400"; a.style.color = j === i ? "#2b2620" : "#857b6e"; });
