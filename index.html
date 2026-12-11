@@ -79,9 +79,18 @@
 
   .sc { font-variant-caps: all-small-caps; letter-spacing: 0.05em; }
 
-  /* Plate: a tall branch beside the text on wide screens */
-  .plate { display: none; }
-  .plate img { pointer-events: none; user-select: none; }
+  /* Plate: a botanical watercolour beside the text on wide screens.
+     The image has a white ground; multiply lays the paint onto our paper. */
+  /* (Sticky makes .plate its own layer, so the blend goes on .plate, not the img.) */
+  .plate { display: none; mix-blend-mode: multiply; }
+  .plate img, .sprig {
+    pointer-events: none;
+    user-select: none;
+    /* the painted stems run off the sheet; let them fade into the paper instead */
+    -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 99%);
+            mask-image: linear-gradient(to bottom, #000 82%, transparent 99%);
+  }
+  .sprig { mix-blend-mode: multiply; }
 
   /* Header (small sprig shown when there is no room for the plate) */
   header { position: relative; margin-bottom: 2.6rem; padding-right: 6rem; min-height: 12rem; }
@@ -145,19 +154,18 @@
 
   footer {
     margin-top: 4rem;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
     font-size: 0.78em;
     color: var(--muted);
   }
+  footer span { display: block; }
+  footer .credit { margin-top: 0.3rem; }
   footer img { width: 4.6rem; height: auto; margin-bottom: -0.3rem; }
 
   /* Wide screens: branch on the left, held in place while the text scrolls */
   @media (min-width: 1100px) {
     .page {
       display: grid;
-      grid-template-columns: 18rem minmax(0, 40rem);
+      grid-template-columns: 22rem minmax(0, 40rem);
       column-gap: 5rem;
       justify-content: center;
     }
@@ -170,7 +178,7 @@
       align-items: center;
       justify-content: center;
     }
-    .plate img { height: 88vh; max-height: 56rem; width: auto; max-width: 100%; }
+    .plate img { width: 100%; height: auto; max-height: 86vh; object-fit: contain; }
     main { margin: 0; max-width: 40rem; padding-top: 9rem; }
     header { padding-right: 0; min-height: 0; }
     .sprig { display: none; }
@@ -195,14 +203,14 @@
 <body>
 <div class="page">
 <aside class="plate" aria-hidden="true">
-  <img src="images/stems.svg" alt="" width="200" height="600">
+  <img src="images/plate-lavender.webp" alt="" width="732" height="1600">
 </aside>
 <main>
 
 <header>
-  <img class="sprig" src="images/stems.svg" alt="" width="200" height="600">
+  <img class="sprig" src="images/plate-lavender.webp" alt="" width="732" height="1600">
   <h1>Srijan Tiwari</h1>
-  <p class="affil sc">Electrical Engineering &middot; IIT Roorkee</p>
+  <p class="affil sc">Electrical Engineering &middot; IIT&nbsp;Roorkee</p>
   <ul class="links sc">
     <li><a id="email" href="#">email</a><noscript> srijan_t [at] ee.iitr.ac.in</noscript></li>
     <li><a href="cv.pdf">cv</a></li>
@@ -274,6 +282,7 @@
 
 <footer>
   <span class="sc">last updated december 2026</span>
+  <span class="credit"><i>Lavender</i>, watercolour by Jacques Le Moyne de Morgues, c.&nbsp;1575. V&amp;A, London.</span>
 </footer>
 
 </main>
