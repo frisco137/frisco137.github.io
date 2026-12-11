@@ -182,15 +182,14 @@
     .plate .specimen { position: absolute; }
     .plate img { display: block; width: 100%; height: auto; }
 
-    /* head-piece, as on letter paper: the top of the plate (three blooms)
-       just after the name block (the affiliation line, its widest line, is
-       about 22.7rem), its cropped stems fading out above the lead. All text
-       takes the full width. */
+    /* head-piece, as on letter paper: a hairline rule closes the name block
+       across the full width, and the top of the plate (three blooms) stands
+       on it at the right, its stems running down into the rule. */
     .specimen.head {
-      top: 6rem; left: calc(50% - var(--col) / 2 + 1.6rem + 25rem); width: 15rem;
-      aspect-ratio: 1031 / 830; overflow: hidden;
-      -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 96%);
-              mask-image: linear-gradient(to bottom, #000 55%, transparent 96%);
+      top: 4.4rem; right: calc(50% - var(--col) / 2 + 1.6rem); width: 16rem;
+      aspect-ratio: 1031 / 789; overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
+              mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
     }
     .specimen.head img, .specimen.head canvas { -webkit-mask-image: none; mask-image: none; }
 
@@ -206,7 +205,7 @@
     .grow .specimen.grown img { visibility: visible; }
     .plate canvas { position: absolute; pointer-events: none; }
     main { max-width: var(--col); padding-top: 6rem; }
-    header { margin-bottom: 1.9rem; }
+    header { margin-bottom: 2rem; box-sizing: border-box; height: 10.6rem; border-bottom: 1px solid var(--rule); }
     header { padding-right: 0; min-height: 0; }
     .sprig { display: none; }
   }
