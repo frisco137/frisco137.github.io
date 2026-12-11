@@ -15,7 +15,34 @@ const types = {
   ".woff2": "font/woff2", ".woff": "font/woff", ".txt": "text/plain; charset=utf-8",
 };
 const reloadScript =
-  '<script>new EventSource("/__reload").onmessage=()=>location.reload()</script>';
+  '<script>new EventSource("/__reload").onmessage=()=>location.reload()</script>' +
+  // Preview-only plate switcher (never part of the published page).
+  // Click a name at the bottom right, or press 1-4. The choice survives reloads.
+  `<script>(() => {
+  const plates = [
+    ["lavender", "images/plate-lavender.webp", "Lavender"],
+    ["larkspur", "images/alternates/plate-larkspur.webp", "Larkspur"],
+    ["love-in-a-mist", "images/alternates/plate-love-in-a-mist.webp", "Love-in-a-mist"],
+    ["scabious", "images/alternates/plate-scabious.webp", "Field scabious"],
+  ];
+  const bar = document.createElement("div");
+  bar.style.cssText = "position:fixed;right:1rem;bottom:1rem;z-index:9;font:13px/1.6 system-ui,sans-serif;" +
+    "background:rgba(255,255,255,.85);border:1px solid #cdc3b2;border-radius:6px;padding:.35rem .6rem;color:#5a5248";
+  const set = (i) => {
+    const [, src, title] = plates[i];
+    document.querySelectorAll(".plate img, .sprig").forEach((im) => {
+      im.removeAttribute("width"); im.removeAttribute("height"); im.src = src;
+    });
+    const c = document.querySelector(".credit i"); if (c) c.textContent = title;
+    localStorage.setItem("plate", i);
+    bar.querySelectorAll("a").forEach((a, j) => { a.style.fontWeight = j === i ? "600" : "400"; a.style.color = j === i ? "#2b2620" : "#857b6e"; });
+  };
+  bar.innerHTML = "preview plate: " + plates.map((p, i) => '<a href="#" data-i="' + i + '" style="text-decoration:none">' + (i + 1) + " " + p[0] + "</a>").join(" &middot; ");
+  bar.addEventListener("click", (e) => { const i = e.target.dataset && e.target.dataset.i; if (i != null) { e.preventDefault(); set(+i); } });
+  addEventListener("keydown", (e) => { const n = +e.key; if (n >= 1 && n <= plates.length) set(n - 1); });
+  document.body.appendChild(bar);
+  set(+(localStorage.getItem("plate") || 0));
+})();</script>`;
 const clients = new Set();
 
 http.createServer((req, res) => {
