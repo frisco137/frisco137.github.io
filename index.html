@@ -183,10 +183,11 @@
     .plate img { display: block; width: 100%; height: auto; }
 
     /* head-piece, as on letter paper: the top of the plate (three blooms)
-       beside the name and links, flush with the right edge of the text, its
-       cropped stems fading out above the lead. All text takes the full width. */
+       just after the name block (the affiliation line, its widest line, is
+       about 22.7rem), its cropped stems fading out above the lead. All text
+       takes the full width. */
     .specimen.head {
-      top: 6rem; right: calc(50% - var(--col) / 2 + 1.6rem); width: 15rem;
+      top: 6rem; left: calc(50% - var(--col) / 2 + 1.6rem + 25rem); width: 15rem;
       aspect-ratio: 1031 / 830; overflow: hidden;
       -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 96%);
               mask-image: linear-gradient(to bottom, #000 55%, transparent 96%);
