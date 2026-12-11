@@ -83,6 +83,26 @@ public static class Unpaper {
     return W + "x" + H;
   }
 
+  // Inside (x,y,w,h): turn light, warm (stain-coloured: R >= G > B, B above minB)
+  // pixels white. Paint is darker or greener, so it is left alone.
+  public static int Bleach(string inPath, string outPath, int x, int y, int w, int h, int minB) {
+    Bitmap b = new Bitmap(inPath);
+    Bitmap c = new Bitmap(b.Width, b.Height, PixelFormat.Format24bppRgb);
+    using (Graphics g = Graphics.FromImage(c)) g.DrawImage(b, 0, 0, b.Width, b.Height);
+    b.Dispose();
+    BitmapData bd = c.LockBits(new Rectangle(0, 0, c.Width, c.Height), ImageLockMode.ReadWrite, PixelFormat.Format24bppRgb);
+    byte[] px = new byte[bd.Stride * c.Height]; Marshal.Copy(bd.Scan0, px, 0, px.Length);
+    int n = 0;
+    for (int yy = y; yy < Math.Min(c.Height, y + h); yy++)
+      for (int xx = x; xx < Math.Min(c.Width, x + w); xx++) {
+        int o = yy * bd.Stride + xx * 3; int B = px[o], G = px[o + 1], R = px[o + 2];
+        if (B > minB && R >= G && G > B) { px[o] = px[o + 1] = px[o + 2] = 255; n++; }
+      }
+    Marshal.Copy(px, 0, bd.Scan0, px.Length); c.UnlockBits(bd);
+    c.Save(outPath, ImageFormat.Png); c.Dispose();
+    return n;
+  }
+
   // Crop to (x,y,w,h), paint white over erase rects (given in source coords, flat x,y,w,h list),
   // then scale so the height is outH.
   public static string Crop(string inPath, string outPath, int x, int y, int w, int h, int[] erase, int outH) {
