@@ -182,18 +182,19 @@
     .plate .specimen { position: absolute; }
     .plate img { display: block; width: 100%; height: auto; }
 
-    /* head-piece: the name, links and lead sentence form one block with the
-       flower beside them. The lead is set narrower to leave the flower its
-       column; the flower runs from the top of the name to the end of the
-       lead, flush with the right edge of the text, and its cropped stems
-       fade out there. The paragraphs after it take the full width. */
-    .specimen.head {
-      top: 6rem; right: calc(50% - var(--col) / 2 + 1.6rem); width: 16rem;
+    /* head-piece: the blooms float at the right edge of the text, from the
+       top of the name down, and the intro wraps around them as in a book, so
+       no column of empty paper is left beside the lead. Its cropped stems
+       fade out at the foot. The research section starts below it. */
+    .plate.headpiece { float: right; width: 19rem; margin: 0 0 0.6rem 2.6rem; }
+    .plate.headpiece .specimen.head {
+      position: relative; width: 100%;
       aspect-ratio: 1031 / 1300; overflow: hidden;
       -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
               mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
     }
-    .lead { max-width: 30rem; margin-bottom: 1.4rem; }
+    .intro + section { clear: both; }
+    .lead { margin-bottom: 1.2rem; }
     .specimen.head img, .specimen.head canvas { -webkit-mask-image: none; mask-image: none; }
 
     /* tailpiece: the whole plate in the left margin beside the last section */
@@ -208,8 +209,7 @@
     .grow .specimen.grown img { visibility: visible; }
     .plate canvas { position: absolute; pointer-events: none; }
     main { max-width: var(--col); padding-top: 6rem; }
-    header { margin-bottom: 1.6rem; }
-    header { padding-right: 0; min-height: 0; }
+    header { margin-bottom: 1.6rem; padding-right: 0; min-height: 0; position: static; }
     .sprig { display: none; }
   }
   /* Phones: the sprig sits above the name, at the right */
@@ -251,10 +251,12 @@
 </svg>
 <div class="page">
 <aside class="plate" aria-hidden="true">
-  <div class="specimen head" data-dur="2000"><img src="images/plate-cornflower.webp" alt="" width="1031" height="1600"></div>
   <div class="specimen tail"><img src="images/plate-cornflower.webp" alt="" width="1031" height="1600"></div>
 </aside>
 <main>
+<div class="plate headpiece" aria-hidden="true">
+  <div class="specimen head" data-dur="2000"><img src="images/plate-cornflower.webp" alt="" width="1031" height="1600"></div>
+</div>
 
 <header>
   <img class="sprig" src="images/plate-cornflower.webp" alt="" width="1031" height="1600">
