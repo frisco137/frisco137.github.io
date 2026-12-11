@@ -76,7 +76,7 @@
 
   .sc { font-variant-caps: all-small-caps; letter-spacing: 0.05em; }
 
-  /* Plates: four botanical watercolours down the margin on wide screens.
+  /* Plate: one botanical watercolour, shown twice on wide screens.
      The images have a white ground; multiply lays the paint onto our paper.
      (The blend sits on .plate, which forms its own layer, not on each img.) */
   .plate { display: none; mix-blend-mode: multiply; }
@@ -172,33 +172,32 @@
   footer .credit { margin-top: 0.3rem; }
   footer img { width: 4.6rem; height: auto; margin-bottom: -0.3rem; }
 
-  /* Wide screens: the plates run down the left margin and scroll with the
-     text, like plates in a book. The column takes the text's height
-     (contain: size keeps the images from making it taller) and the four
-     plates share it, the first a little larger. */
+  /* Wide screens: the text column is centred, and the one flower appears
+     twice, as in a book: a head-piece of the blooms beside the name, and the
+     whole plate as a tailpiece at the end, rooted at the foot of the page.
+     Both scroll with the text. */
   @media (min-width: 1100px) {
-    .page {
-      display: grid;
-      grid-template-columns: 22rem minmax(0, 40rem);
-      column-gap: 5rem;
-      justify-content: center;
+    .page { position: relative; --col: clamp(50rem, 60vw, 66rem); }   /* main's width; its side padding is 1.6rem */
+    .plate { display: block; }
+    .plate .specimen { position: absolute; }
+    .plate img { display: block; width: 100%; height: auto; }
+
+    /* head-piece: the name, links and lead sentence form one block with the
+       flower beside them. The lead is set narrower to leave the flower its
+       column; the flower runs from the top of the name to the end of the
+       lead, flush with the right edge of the text, and its cropped stems
+       fade out there. The paragraphs after it take the full width. */
+    .specimen.head {
+      top: 6rem; right: calc(50% - var(--col) / 2 + 1.6rem); width: 16rem;
+      aspect-ratio: 1031 / 1300; overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+              mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
     }
-    .plate {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3.5rem;
-      padding: 7rem 0 3rem;
-      align-self: stretch;
-      contain: size;
-    }
-    .specimen { flex: 1 1 0; min-height: 0; width: 100%; display: flex; justify-content: center; }
-    .specimen:nth-child(1) { flex-grow: 1.25; }
-    .specimen:nth-child(2) { transform: translateX(14%); }
-    .specimen:nth-child(3) { transform: translateX(-10%); }
-    .specimen:nth-child(4) { transform: translateX(6%); }
-    .plate img { height: 100%; width: auto; max-width: 80%; object-fit: contain; }
-    .specimen:nth-child(1) img { max-width: 100%; }
+    .lead { max-width: 30rem; margin-bottom: 1.4rem; }
+    .specimen.head img, .specimen.head canvas { -webkit-mask-image: none; mask-image: none; }
+
+    /* tailpiece: the whole plate in the left margin beside the last section */
+    .specimen.tail { bottom: 0; right: calc(50% + var(--col) / 2 + 2rem); width: min(22rem, calc(50% - var(--col) / 2 - 4.5rem)); }
 
     /* Growth: water runs up from the roots through the paint, along the
        stems first, then soaks into leaves and petals (see the script at the
@@ -208,7 +207,8 @@
     .grow .specimen img { visibility: hidden; }
     .grow .specimen.grown img { visibility: visible; }
     .plate canvas { position: absolute; pointer-events: none; }
-    main { margin: 0; max-width: 40rem; padding-top: 9rem; }
+    main { max-width: var(--col); padding-top: 6rem; }
+    header { margin-bottom: 1.6rem; }
     header { padding-right: 0; min-height: 0; }
     .sprig { display: none; }
   }
@@ -251,15 +251,13 @@
 </svg>
 <div class="page">
 <aside class="plate" aria-hidden="true">
-  <div class="specimen"><img src="images/plate-cornflower.webp" alt="" width="1031" height="1600"></div>
-  <div class="specimen"><img src="images/plate-love-in-a-mist.webp" alt="" width="775" height="1600"></div>
-  <div class="specimen"><img src="images/plate-lavender.webp" alt="" width="718" height="1600"></div>
-  <div class="specimen"><img src="images/plate-scabious.webp" alt="" width="782" height="1600"></div>
+  <div class="specimen head" data-dur="2000"><img src="images/plate-cornflower.webp" alt="" width="1031" height="1600"></div>
+  <div class="specimen tail"><img src="images/plate-cornflower.webp" alt="" width="1031" height="1600"></div>
 </aside>
 <main>
 
 <header>
-  <img class="sprig" src="images/plate-lavender.webp" alt="" width="718" height="1600">
+  <img class="sprig" src="images/plate-cornflower.webp" alt="" width="1031" height="1600">
   <h1>Srijan Tiwari</h1>
   <p class="affil sc">Electrical Engineering &middot; IIT&nbsp;Roorkee</p>
   <ul class="links sc">
@@ -337,7 +335,7 @@
 
 <footer>
   <span class="sc">last updated december 2026</span>
-  <span class="credit"><i>Cornflower</i>, <i>Love-in-a-mist</i>, <i>Lavender</i> and <i>Field scabious</i>, watercolours by Jacques Le Moyne de Morgues, c.&nbsp;1575. V&amp;A, London.</span>
+  <span class="credit"><i>Cornflower</i>, watercolour by Jacques Le Moyne de Morgues, c.&nbsp;1575. V&amp;A, London.</span>
 </footer>
 
 </main>
@@ -353,6 +351,7 @@
     function grow(sp) {
       var img = sp.querySelector("img"), m = /plate-(.+)\.webp/.exec(img.getAttribute("src"));
       if (!m) return show(sp);
+      var dur = +sp.dataset.dur || DUR;
       var map = new Image(); map.src = "images/grow-" + m[1] + ".png";
       var ready = function (im) { return new Promise(function (ok, no) {
         if (im.complete && im.naturalWidth) return ok();
@@ -367,16 +366,21 @@
         var x = cv.getContext("2d", { willReadFrequently: true });
         x.drawImage(img, 0, 0, W, H); var P = x.getImageData(0, 0, W, H).data;
         x.drawImage(map, 0, 0, W, H); var M = x.getImageData(0, 0, W, H).data;
-        var idx = [], arr = [];
-        for (var i = 0, n = W * H; i < n; i++) {
+        // only the part of the plate the specimen shows (the head-piece crops
+        // the stems), with arrival times stretched to fill the whole growth
+        var idx = [], arr = [], lo = 1, hi = 0;
+        for (var i = 0, n = W * Math.min(H, Math.ceil(sp.clientHeight * r)); i < n; i++) {
           var o = i * 4;
-          if (Math.min(P[o], P[o + 1], P[o + 2]) < 251) { idx.push(o); arr.push(M[o] / 254 + (Math.random() - 0.5) * 0.025); }
+          if (Math.min(P[o], P[o + 1], P[o + 2]) < 251) {
+            var v = M[o] / 254; idx.push(o); arr.push(v); if (v < lo) lo = v; if (v > hi) hi = v;
+          }
         }
+        for (var k = 0, s = hi > lo ? 1 / (hi - lo) : 1; k < arr.length; k++) arr[k] = (arr[k] - lo) * s + (Math.random() - 0.5) * 0.025;
         var out = x.createImageData(W, H), D = out.data; D.fill(255);
         x.putImageData(out, 0, 0); sp.appendChild(cv);
         var t0 = performance.now();
         (function frame() {
-          var t = Math.max(0, Math.min(1, (performance.now() - t0) / DUR));
+          var t = Math.max(0, Math.min(1, (performance.now() - t0) / dur));
           var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, T = e * (1 + BAND);
           for (var k = 0; k < idx.length; k++) {
             var o = idx[k], a = (T - arr[k]) / BAND;
