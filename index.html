@@ -118,7 +118,10 @@
   }
 
   p { margin: 0 0 1rem; }
-  .note { font-style: italic; color: var(--soft); }
+  /* Intro: one lead sentence a step up, the detail a step down, the ask in ink */
+  .lead { font-size: 1.13em; line-height: 1.42; margin-bottom: 1.1rem; }
+  .intro p:not(.lead):not(.note) { color: var(--soft); }
+  .note { font-style: italic; color: var(--ink); }
 
   h2 {
     font-size: 1em;
@@ -138,10 +141,14 @@
 
   /* Papers */
   .papers { list-style: none; margin: 0 0 2.4rem; padding: 0; }
-  .paper { margin: 0 0 1.6rem; }
+  /* Each paper reads title -> where it stands -> what it found. Authors stay
+     quiet; the venue and status are the one thing in the meta line set in ink. */
+  .paper { margin: 0 0 2rem; }
   .paper .title { display: block; font-size: 1.04em; line-height: 1.3; }
-  .paper .meta { display: block; font-size: 0.84em; color: var(--muted); margin: 0.15rem 0 0.25rem; }
-  .paper .meta .me { color: var(--ink); }
+  .paper .meta { display: block; font-size: 0.84em; color: var(--muted); margin: 0.2rem 0 0; }
+  .paper .meta .me { color: var(--soft); }
+  .paper .where { display: block; font-size: 0.84em; color: var(--muted); margin: 0 0 0.35rem; }
+  .paper .venue { color: var(--ink); }
   .paper .meta a { margin-left: 0.15rem; }
   .paper .finding { margin: 0; font-size: 0.92em; color: var(--soft); }
   .footnote { font-size: 0.78em; color: var(--muted); margin-top: -1rem; }
@@ -187,6 +194,7 @@
     header { padding-right: 3.8rem; min-height: 0; margin-bottom: 2rem; }
     .sprig { top: -0.4rem; right: -0.4rem; height: 10rem; }
     h1 { font-size: 2.6rem; }
+    .lead { font-size: 1.06em; }
   }
   @media print {
     html { background: #fff; }
@@ -217,14 +225,14 @@
   </ul>
 </header>
 
-<section>
-  <p>I am a third-year undergraduate in Electrical Engineering at IIT Roorkee, working with
-  <a href="https://psquare-lab.github.io/">Prof. Parikshit Pareek</a>.</p>
+<section class="intro">
+  <p class="lead">I study prior-fitted networks and tabular foundation models, transformers trained
+  to return a Bayesian posterior in a single forward pass, and ask whether they really do.</p>
 
-  <p>I study prior-fitted networks and tabular foundation models: transformers trained to return
-  a Bayesian posterior in a single forward pass. I ask whether they really do. I derive conditions
-  that any posterior must satisfy, test released models against them, and look inside the networks
-  to see what they compute instead. I also work on training dynamics, in particular grokking.</p>
+  <p>I derive conditions that any posterior must satisfy, test released models against them, and
+  look inside the networks to see what they compute instead. I also work on training dynamics, in
+  particular grokking. I am a third-year undergraduate, working with
+  <a href="https://psquare-lab.github.io/">Prof. Parikshit Pareek</a>.</p>
 
   <p class="note">Looking for a research internship for summer 2027.</p>
 </section>
@@ -235,24 +243,27 @@
   <h3>Prior-fitted networks and Bayesian inference</h3>
   <ul class="papers">
     <li class="paper">
-      <span class="title">Are Tabular Foundation Models Bayesian In-Context Learners?</span>
-      <span class="meta"><span class="me">Srijan Tiwari</span>, Parikshit Pareek &middot; <i>manuscript, 2026</i></span>
-      <p class="finding">Released TabPFN and TabICL models fail a necessary condition for being a
-      Bayesian posterior mean, while their predictive intervals stay well calibrated.</p>
-    </li>
-
-    <li class="paper">
       <span class="title">Prior-Fitted Networks Know When a Dataset Is Out-of-Prior</span>
-      <span class="meta"><span class="me">Srijan Tiwari</span>, Tanishq Ahuja, Parikshit Pareek &middot; <i>AAAI-27 Student Abstract Program, accepted</i></span>
+      <span class="meta"><span class="me">Srijan Tiwari</span>, Tanishq Ahuja, Parikshit Pareek</span>
+      <span class="where"><i class="venue">AAAI-27 Student Abstract Program, accepted</i></span>
       <p class="finding">A training-free score on a network&rsquo;s own hidden states detects datasets
       outside its training prior, with AUROC 0.88&ndash;1.00.</p>
     </li>
 
     <li class="paper">
       <span class="title">Mechanistic Evidence for Spectral Structures in Prior-Data Fitted Networks</span>
-      <span class="meta">Kaustubh Sharma*, <span class="me">Srijan Tiwari</span>*, Ojasva Nema, Parikshit Pareek &middot; <i>ICML 2026 Mechanistic Interpretability Workshop; under review at ICLR 2027</i> &middot; <a class="sc" href="https://arxiv.org/abs/2601.21731">arxiv</a></span>
+      <span class="meta">Kaustubh Sharma*, <span class="me">Srijan Tiwari</span>*, Ojasva Nema, Parikshit Pareek &middot; <a class="sc" href="https://arxiv.org/abs/2601.21731">arxiv</a></span>
+      <span class="where"><i class="venue">ICML 2026 Mechanistic Interpretability Workshop; under review at ICLR 2027</i></span>
       <p class="finding">Prior-fitted networks encode the spectral content of their context, use it
       causally, and can be decoded into stationary kernels.</p>
+    </li>
+
+    <li class="paper">
+      <span class="title">Are Tabular Foundation Models Bayesian In-Context Learners?</span>
+      <span class="meta"><span class="me">Srijan Tiwari</span>, Parikshit Pareek</span>
+      <span class="where"><i class="venue">manuscript, 2026</i></span>
+      <p class="finding">Released TabPFN and TabICL models fail a necessary condition for being a
+      Bayesian posterior mean, while their predictive intervals stay well calibrated.</p>
     </li>
   </ul>
 
@@ -260,7 +271,8 @@
   <ul class="papers">
     <li class="paper">
       <span class="title">Radial Suppression Accelerates Algorithmic Generalization: A Geometric Analysis of Delayed Generalization</span>
-      <span class="meta"><span class="me">Srijan Tiwari</span>, Aditya Chauhan*, Manjot Singh* &middot; <i>ICML 2026 Workshop on High-dimensional Learning Dynamics</i> &middot; <a class="sc" href="https://arxiv.org/abs/2606.32000">arxiv</a></span>
+      <span class="meta"><span class="me">Srijan Tiwari</span>, Aditya Chauhan*, Manjot Singh* &middot; <a class="sc" href="https://arxiv.org/abs/2606.32000">arxiv</a></span>
+      <span class="where"><i class="venue">ICML 2026 Workshop on High-dimensional Learning Dynamics</i></span>
       <p class="finding">The delay before grokking comes from radial inflation of hidden
       representations; suppressing it speeds grokking up by as much as 6&times;.</p>
     </li>
