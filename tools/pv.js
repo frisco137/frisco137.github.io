@@ -39,30 +39,51 @@
   // for this preview only; the one chosen gets self-hosted like EB Garamond.
   const TYPES = [
     ["EB Garamond (published)", null],
-    ["Cormorant Garamond", "Cormorant Garamond", "Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500"],
-    ["IM Fell English (old book)", "IM Fell English", "IM+Fell+English:ital@0;1"],
-    ["Libre Caslon", "Libre Caslon Text", "Libre+Caslon+Text:ital,wght@0,400;0,700;1,400"],
     ["Crimson Pro", "Crimson Pro", "Crimson+Pro:ital,wght@0,400;0,600;1,400;1,500"],
+    ["Crimson Text", "Crimson Text", "Crimson+Text:ital,wght@0,400;0,600;1,400"],
+    ["Cardo", "Cardo", "Cardo:ital,wght@0,400;0,700;1,400"],
+    ["Alegreya", "Alegreya", "Alegreya:ital,wght@0,400;0,600;1,400;1,500"],
     ["Spectral", "Spectral", "Spectral:ital,wght@0,400;0,600;1,400;1,500"],
+    ["Source Serif", "Source Serif 4", "Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,500"],
+    ["Literata", "Literata", "Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400;1,7..72,500"],
+    ["Petrona", "Petrona", "Petrona:ital,wght@0,400;0,600;1,400;1,500"],
     ["Newsreader", "Newsreader", "Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,500"],
-    ["Fraunces (soft)", "Fraunces", "Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500"],
-    ["Courier Prime (typewriter)", "Courier Prime", "Courier+Prime:ital,wght@0,400;0,700;1,400"],
-    ["Special Elite (worn typewriter)", "Special Elite", "Special+Elite"],
+    ["Fraunces", "Fraunces", "Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500"],
+    ["Besley", "Besley", "Besley:ital,wght@0,400;0,600;1,400;1,500"],
+    ["Young Serif", "Young Serif", "Young+Serif"],
   ];
-  // titles only (the cover name and each piece's title); [name, family, spec, upright?]
+  // titles only (the cover name and each piece's title); [name, family, spec, always upright?]
   const TITLES = [
     ["same as text", null],
-    ["handwritten (Caveat)", "Caveat", "Caveat:wght@500", 1],
-    ["pencil (Reenie Beanie)", "Reenie Beanie", "Reenie+Beanie", 1],
-    ["old print (IM Fell)", "IM Fell English", "IM+Fell+English:ital@0;1"],
-    ["fine italic (Cormorant)", "Cormorant Garamond", "Cormorant+Garamond:ital,wght@1,500"],
-    ["typewriter (Special Elite)", "Special Elite", "Special+Elite", 1],
-    ["blackletter (Unifraktur)", "UnifrakturMaguntia", "UnifrakturMaguntia", 1],
+    // handwritten
+    ["Caveat", "Caveat", "Caveat:wght@500", 1],
+    ["Kalam", "Kalam", "Kalam", 1],
+    ["Patrick Hand", "Patrick Hand", "Patrick+Hand", 1],
+    ["Shadows Into Light", "Shadows Into Light", "Shadows+Into+Light", 1],
+    ["Nanum Pen", "Nanum Pen Script", "Nanum+Pen+Script", 1],
+    // pencil
+    ["Reenie Beanie", "Reenie Beanie", "Reenie+Beanie", 1],
+    ["Waiting for the Sunrise", "Waiting for the Sunrise", "Waiting+for+the+Sunrise", 1],
+    ["Nothing You Could Do", "Nothing You Could Do", "Nothing+You+Could+Do", 1],
+    ["Cedarville Cursive", "Cedarville Cursive", "Cedarville+Cursive", 1],
+    ["La Belle Aurore", "La Belle Aurore", "La+Belle+Aurore", 1],
+    ["Homemade Apple", "Homemade Apple", "Homemade+Apple", 1],
+    // old print
+    ["IM Fell English", "IM Fell English", "IM+Fell+English:ital@0;1"],
+    ["IM Fell DW Pica", "IM Fell DW Pica", "IM+Fell+DW+Pica:ital@0;1"],
+    ["IM Fell Double Pica", "IM Fell Double Pica", "IM+Fell+Double+Pica:ital@0;1"],
+    ["IM Fell French Canon", "IM Fell French Canon", "IM+Fell+French+Canon:ital@0;1"],
+    ["Sorts Mill Goudy", "Sorts Mill Goudy", "Sorts+Mill+Goudy:ital@0;1"],
+    ["Goudy Bookletter", "Goudy Bookletter 1911", "Goudy+Bookletter+1911", 1],
+    ["Old Standard", "Old Standard TT", "Old+Standard+TT:ital,wght@0,400;0,700;1,400"],
   ];
+  // italics: the cover name, titles, bio, numerals, drop capital and captions, upright or not.
+  // (Italics inside the writing itself are never touched.)
+  const SLANTS = [["italic (published)", null], ["upright", 1]];
   const isChloris = /^\/chloris/.test(location.pathname);
   const isHost = document.documentElement.hasAttribute("data-pv-host");   // the /phone page itself
   const ROWS = [["links", "pv:link2", LINKS], ["accent", "pv:accent2", ACCENTS]];
-  if (isChloris || isHost) ROWS.push(["text", "pv:type", TYPES], ["titles", "pv:title", TITLES]);
+  if (isChloris || isHost) ROWS.push(["text", "pv:type2", TYPES], ["titles", "pv:title2", TITLES], ["italics", "pv:slant", SLANTS]);
   const loaded = {};
   function font(spec) {
     if (!spec || loaded[spec]) return; loaded[spec] = 1;
@@ -90,14 +111,15 @@
     if (!a[1]) ["--accent", "--margin", "--wash"].forEach((v) => s.removeProperty(v));
     else { s.setProperty("--accent", a[1]); s.setProperty("--margin", a[2]); s.setProperty("--wash", a[3]); }
     if (!isChloris) return;
-    const ty = TYPES[get("pv:type", TYPES.length)], ti = TITLES[get("pv:title", TITLES.length)];
+    const ty = TYPES[get("pv:type2", TYPES.length)], ti = TITLES[get("pv:title2", TITLES.length)], up = SLANTS[get("pv:slant", SLANTS.length)][1];
     font(ty[2]); font(ti[2]);
     let st = document.getElementById("pv-type");
     if (!st) { st = document.createElement("style"); st.id = "pv-type"; document.head.appendChild(st); }
     const H = ".cover-c h1, .opening h1, .page.opening h1, .cover h1";
     st.textContent =
       (ty[1] ? `body, .pickbar button { font-family: "${ty[1]}", "EB Garamond", serif !important; font-size-adjust: 0.4; }` : "") +
-      (ti[1] ? `${H} { font-family: "${ti[1]}", "EB Garamond", serif !important; ${ti[3] ? "font-style: normal !important;" : ""} font-size-adjust: none; }` : "");
+      (ti[1] ? `${H} { font-family: "${ti[1]}", "EB Garamond", serif !important; ${ti[3] ? "font-style: normal !important;" : ""} font-size-adjust: 0.4; }` : "") +
+      (up ? `${H}, .motto, .colophon, .toc .no, .when .no, .contents li .no, .numeral, .runc .short, .page .run .short, .slot figcaption, .nopic figcaption, .fn-aside, .fnhead p, .endpaper .label b, .flow.prose p.first::first-letter, .prose .text > p:first-child::first-letter { font-style: normal !important; }` : "");
   }
   apply();
   addEventListener("storage", (e) => { if (e.key && e.key.startsWith("pv:")) { apply(); mark && mark(); } });
@@ -106,7 +128,7 @@
   let mark = null;
   if (window !== top || /[?&]still\b/.test(location.search)) return;
   const box = document.createElement("div");
-  box.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:99;max-width:min(560px,calc(100vw - 28px));" +
+  box.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:99;max-width:min(600px,calc(100vw - 28px));max-height:75vh;overflow:auto;" +
     "font:13px/1.4 system-ui,sans-serif;color:#333;background:rgba(255,255,255,.97);border:1px solid #ccc;" +
     "border-radius:10px;box-shadow:0 8px 30px -10px rgba(0,0,0,.35);padding:10px 12px 8px";
   const open = localStorage.getItem("pv:open") !== "0";
