@@ -95,11 +95,27 @@
   ];
   // italics: the cover name, titles, bio, numerals, drop capital and captions, upright or not.
   // (Italics inside the writing itself are never touched.)
+  // the essays and poems themselves (and their footnotes), separately from everything else
+  const ESSAYS = [
+    ["same as text", null],
+    ["EB Garamond", "EB Garamond"],
+    ["Fraunces", "Fraunces", "Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500"],
+    ["Literata", "Literata", "Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400;1,7..72,500"],
+    ["Newsreader", "Newsreader", "Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,500"],
+    ["Source Serif", "Source Serif 4", "Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,500"],
+    ["Crimson Pro", "Crimson Pro", "Crimson+Pro:ital,wght@0,400;0,600;1,400;1,500"],
+    ["Spectral", "Spectral", "Spectral:ital,wght@0,400;0,600;1,400;1,500"],
+    ["Alegreya", "Alegreya", "Alegreya:ital,wght@0,400;0,600;1,400;1,500"],
+    ["IM Fell English", "IM Fell English", "IM+Fell+English:ital@0;1"],
+  ];
   const SLANTS = [["italic (published)", null], ["upright", 1]];
   const isChloris = /^\/chloris/.test(location.pathname);
   const isHost = document.documentElement.hasAttribute("data-pv-host");   // the /phone page itself
   const ROWS = [["links", "pv:link2", LINKS], ["accent", "pv:accent2", ACCENTS]];
-  if (isChloris || isHost) ROWS.push(["text", "pv:type3", TYPES], ["titles", "pv:title3", TITLES], ["italics", "pv:slant", SLANTS]);
+  // type is settled (Fraunces text, IM Fell English italic titles), so these rows stay off;
+  // flip FONT_ROWS to bring them back for another round
+  const FONT_ROWS = false;
+  if (FONT_ROWS && (isChloris || isHost)) ROWS.push(["text", "pv:type3", TYPES], ["titles", "pv:title3", TITLES], ["essay body", "pv:essay", ESSAYS], ["italics", "pv:slant", SLANTS]);
   const loaded = {};
   function font(spec) {
     if (!spec || loaded[spec]) return; loaded[spec] = 1;
@@ -126,8 +142,9 @@
     const a = ACCENTS[get("pv:accent2", ACCENTS.length)];
     if (!a[1]) ["--accent", "--margin", "--wash"].forEach((v) => s.removeProperty(v));
     else { s.setProperty("--accent", a[1]); s.setProperty("--margin", a[2]); s.setProperty("--wash", a[3]); }
-    if (!isChloris) return;
-    const ty = TYPES[get("pv:type3", TYPES.length)], ti = TITLES[get("pv:title3", TITLES.length)], up = SLANTS[get("pv:slant", SLANTS.length)][1];
+    if (!isChloris || !FONT_ROWS) return;
+    const ty = TYPES[get("pv:type3", TYPES.length)], ti = TITLES[get("pv:title3", TITLES.length)], up = SLANTS[get("pv:slant", SLANTS.length)][1], es = ESSAYS[get("pv:essay", ESSAYS.length)];
+    font(es[2]);
     font(ty[2]); font(ti[2]);
     let st = document.getElementById("pv-type");
     if (!st) { st = document.createElement("style"); st.id = "pv-type"; document.head.appendChild(st); }
@@ -135,6 +152,7 @@
     st.textContent =
       (ty[1] ? `body, .pickbar button { font-family: "${ty[1]}", "EB Garamond", serif !important; font-size-adjust: 0.4; }` : "") +
       (ti[1] ? `${H} { font-family: "${ti[1]}", "EB Garamond", serif !important; ${ti[3] ? "font-style: normal !important;" : ""} font-size-adjust: 0.4; }` : "") +
+      (es[1] ? `.piece .text, .footnotes, .slip, .page .flow, .page .notes { font-family: "${es[1]}", "EB Garamond", serif !important; font-size-adjust: ${es[1] === "EB Garamond" ? "none" : "0.4"}; }` : "") +
       (up ? `${H}, .motto, .colophon, .toc .no, .when .no, .contents li .no, .numeral, .runc .short, .page .run .short, .slot figcaption, .nopic figcaption, .fn-aside, .fnhead p, .endpaper .label b, .flow.prose p.first::first-letter, .prose .text > p:first-child::first-letter { font-style: normal !important; }` : "");
   }
   apply();
@@ -156,7 +174,7 @@
   for (const [label, key, list] of ROWS) {
     const r = document.createElement("div");
     r.style.cssText = "display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:6px 0";
-    r.innerHTML = `<span style="width:52px;color:#777">${label}</span>` + list.map((it, i) => {
+    r.innerHTML = `<span style="width:52px;color:#777;line-height:1.1">${label}</span>` + list.map((it, i) => {
       if (it[0][0] === "§") return `<span style="flex-basis:100%;height:0"></span><span style="color:#999;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin:4px 4px 0 56px">${it[0].slice(1)}</span>`;
       const sw = label === "links" || label === "accent";
       const c = !sw ? null : it[1] && it[1] !== "currentColor" ? it[1] : (label === "links" && it[2]) || null;

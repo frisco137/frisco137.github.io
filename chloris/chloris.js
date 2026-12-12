@@ -90,6 +90,7 @@
   }
 
   function runHead(p, right) {
+    return;                                // no running head (kept out on purpose)
     var r = h("div", "run");
     r.innerHTML = '<a class="home" href="' + base + '">chloris</a><span class="short">' + right + "</span>";
     r.setAttribute("aria-hidden", "true");
@@ -105,7 +106,6 @@
     var len = h1.textContent.length;
     if (len > 110) h1.className = "long"; else if (len > 45) h1.className = "mid";
     var when = hd.querySelector(".when").cloneNode(true);
-    when.insertAdjacentHTML("afterbegin", '<span class="no">' + no + "</span>");
     t.appendChild(h1); t.appendChild(when);
     p.appendChild(t);
     var rule = h("div", "rule"); p.appendChild(rule);
@@ -116,7 +116,6 @@
       p.classList.add("side");
       var colW = Math.min(150, Math.max(112, plate.w / plate.h * 300));
       t.style.right = (colW + 6) + "px";
-      p.appendChild(h("div", "numeral", no));
       var tH2 = t.offsetHeight;
       rule.style.bottom = (40 + tH2 + 14) + "px";
       var bh = PH - 36 - 34, s2 = Math.min(colW / plate.w, bh / plate.h), w2 = plate.w * s2, h2 = plate.h * s2;
@@ -312,7 +311,7 @@
     var a = h("nav", "after"), q = tiles ? "?tiles" : "";
     var prev = PIECES[i - 1], next = PIECES[i + 1];
     a.innerHTML = '<a href="' + base + (tiles ? "tiles/" : "") + '">&larr; contents</a>' +
-      (next ? '<a class="next" href="' + base + next.slug + "/" + q + '">' + next.n + ' &middot; <i>' + next.short + "</i> &rarr;</a>"
+      (next ? '<a class="next" href="' + base + next.slug + "/" + q + '"><i>' + next.short + "</i> &rarr;</a>"
             : prev ? '<a class="next" href="' + base + PIECES[0].slug + "/" + q + '">from the start &rarr;</a>' : "");
     book.parentNode.insertBefore(a, book.nextSibling);
   }
@@ -328,14 +327,10 @@
     var LHc = parseFloat(getComputedStyle(text).lineHeight) || 29;
     var R = rnd(no.length * 977 + short.length * 131);
 
-    var run = h("div", "runc", '<a class="home" href="' + base + '">chloris</a><span class="short">' + short + "</span>");
-    run.setAttribute("aria-hidden", "true");
-    book.insertBefore(run, book.firstChild);
 
     // the opening: the piece's flower, set above the title
     var h1 = hd.querySelector("h1"), len = h1.textContent.length;
     if (len > 110) h1.classList.add("long"); else if (len > 45) h1.classList.add("mid");
-    hd.querySelector(".when").insertAdjacentHTML("afterbegin", '<span class="no">' + no + "</span>");
     var pl = MAN[flower + ".webp"];
     if (pl) {
       var ht = wide ? 400 : Math.min(330, colW * 1.2), wd = pl.w / pl.h * ht;
@@ -620,7 +615,7 @@
   }
   window.addEventListener("hashchange", function () { if (/[?&]tiles\b/.test(location.search)) location.reload(); });
   var fonts = doc.fonts && doc.fonts.load
-    ? Promise.all([doc.fonts.load('16px "EB Garamond"'), doc.fonts.load('italic 16px "EB Garamond"')])
+    ? Promise.all([doc.fonts.load('16px "Fraunces"'), doc.fonts.load('italic 16px "Fraunces"'), doc.fonts.load('600 16px "Fraunces"'), doc.fonts.load('italic 16px "IM Fell English"')])
     : Promise.resolve();
   var man = fetch(FL + "manifest.json").then(function (r) { return r.json(); })
     .then(function (m) { m.forEach(function (e) { MAN[e.file] = e; }); }, function () {});
