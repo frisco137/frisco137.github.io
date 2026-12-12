@@ -1,5 +1,5 @@
 /* Chloris: a commonplace notebook.
-   Reading (the public page): each piece is one continuous ruled sheet.
+   Reading (the public page): each piece is one continuous sheet.
    Tiles (html.tiles, for Instagram): every page is a fixed 340 x 425 sheet
    (4:5, a portrait post), laid out in px and scaled to the screen with
    `zoom`, so a page breaks the same on a phone, a laptop and a screenshot.
@@ -97,14 +97,6 @@ body.spread .page.recto::after { background: linear-gradient(to right, rgba(70, 
 body.spread .page.verso { box-shadow: -1px 0.6px 1px rgba(60, 42, 20, 0.14), -6px 12px 22px -14px rgba(60, 42, 20, 0.45); }
 body.spread .page.recto { box-shadow: 1px 0.6px 1px rgba(60, 42, 20, 0.14), 6px 12px 22px -14px rgba(60, 42, 20, 0.45); }
 
-/* ruled lines and the margin rule, on text pages */
-.page.ruled::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 50px; height: 325px; pointer-events: none;
-  background:
-    linear-gradient(to right, transparent 25px, var(--margin) 25px, var(--margin) 26px, transparent 26px,
-                              transparent 28px, var(--margin) 28px, var(--margin) 29px, transparent 29px),
-    repeating-linear-gradient(to bottom, transparent 0 20px, var(--rule) 20px 21px, transparent 21px 25px);
-}
 .page .run {
   position: absolute; top: 15px; left: 34px; right: 22px;
   display: flex; justify-content: space-between; align-items: baseline;
@@ -236,17 +228,12 @@ body.spread .after { width: 680px; }
 .tiles .book.paged > article { display: none; }
 .tiles .book:not(.paged) { visibility: hidden; }
 
-/* ---------- reading: one continuous ruled sheet ---------- */
+/* ---------- reading: one continuous sheet ---------- */
 :root { --lh: 29px; --fs: 17.6px; --ro: 21px; --pl: 40px; --pr: 20px; }
 @media (min-width: 720px) { :root { --lh: 33px; --fs: 20.5px; --ro: 24px; --pl: 76px; --pr: 44px; } }
 html:not(.tiles) main.book {
   position: relative; max-width: calc(36rem + var(--pl) + var(--pr)); margin: 0 auto;
   padding: 16px var(--pr) 8px var(--pl); font-size: var(--fs); line-height: var(--lh); min-height: 100vh;
-}
-/* the margin rule runs the length of the sheet */
-html:not(.tiles) main.book::before {
-  content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--pl) - 17px); width: 4px; pointer-events: none;
-  border-left: 1px solid var(--margin); border-right: 1px solid var(--margin);
 }
 .runc { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; line-height: 18px; color: var(--muted); margin-bottom: 6px; }
 .runc .home { font-variant-caps: all-small-caps; letter-spacing: 0.18em; }
@@ -267,11 +254,6 @@ html:not(.tiles) main.book::before {
   .piece .opening h1.long { font-size: 27px; line-height: 33px; }
 }
 
-/* the text sits on ruled lines that run out to the edges of the sheet */
-html:not(.tiles) .piece .text {
-  margin: 0 calc(-1 * var(--pr)) 0 calc(-1 * var(--pl)); padding: 0 var(--pr) 0 var(--pl);
-  background: repeating-linear-gradient(to bottom, transparent 0 var(--ro), var(--rule) var(--ro) calc(var(--ro) + 1px), transparent calc(var(--ro) + 1px) var(--lh));
-}
 html:not(.tiles) .text p { margin: 0; hyphens: auto; -webkit-hyphens: auto; }
 html:not(.tiles) .prose .text p { text-indent: 1.4em; }
 html:not(.tiles) .prose .text > p:first-child { text-indent: 0; }
@@ -324,17 +306,14 @@ html:not(.tiles) .footnotes .note:target { background: rgba(214, 160, 150, 0.12)
 .landing .cover-c .sub { margin: 4px 0 0; font-size: 12.5px; line-height: 18px; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.26em; }
 .landing .cover-c .motto { margin: 22px auto 0; max-width: 20em; font-style: italic; font-size: 0.92em; line-height: 1.45; color: var(--soft); }
 @media (min-width: 720px) { .landing .cover-c h1 { font-size: 88px; line-height: 90px; } .landing .garland { min-height: 120px; } }
-.toc {
-  list-style: none; margin: 0 calc(-1 * var(--pr)) 0 calc(-1 * var(--pl)); padding: 0 var(--pr) 0 var(--pl);
-  background: repeating-linear-gradient(to bottom, transparent 0 var(--ro), var(--rule) var(--ro) calc(var(--ro) + 1px), transparent calc(var(--ro) + 1px) var(--lh));
-}
-.toc li { position: relative; padding: 0 64px var(--lh) 0; }
-.toc .no { position: absolute; left: -32px; width: 18px; text-align: right; color: var(--accent); font-style: italic; }
+/* contents: set like the paper titles on the research page, upright and a little heavy */
+.toc { list-style: none; margin: 0; padding: 0; }
+.toc li { position: relative; margin: 0 0 1.5em; }
+.toc .no { position: absolute; left: -2.1em; width: 1.4em; text-align: right; color: var(--accent); font-size: 0.86em; line-height: inherit; font-variant-numeric: lining-nums; }
 .toc a { display: block; }
-.toc .t { display: block; font-style: italic; }
-.toc .d { display: block; font-size: 0.68em; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.12em; }
+.toc .t { display: block; font-weight: 600; font-size: 1.02em; line-height: 1.32; letter-spacing: 0.003em; text-wrap: balance; }
+.toc .d { display: block; margin-top: 0.3em; font-size: 0.72em; line-height: 1.4; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.12em; }
 .toc a:hover .t { color: var(--accent); }
-.toc .thumb { position: absolute; right: -4px; top: 2px; mix-blend-mode: multiply; }
 .landing .colophon { padding: calc(var(--lh) * 0.5) 0 var(--lh); font-size: 0.68em; line-height: 1.5; color: var(--muted); font-style: italic; }
 
 /* ---------- tiles: choosing passages ---------- */
@@ -394,10 +373,10 @@ body.spread .tilesbar { width: 680px; }
 .contents ol { list-style: none; position: absolute; top: 75px; left: 34px; right: 22px; margin: 0; padding: 0; }
 .contents li { position: relative; margin: 0; }
 .contents li .no { position: absolute; left: -32px; width: 24px; text-align: right; color: var(--accent); font-style: italic; }
-.contents li a { display: block; padding-right: 46px; }
-.contents li .t { font-style: italic; font-size: 15.5px; line-height: 25px; display: block; }
-.contents li .t.small { font-size: 15px; }
-.contents li .d { display: block; font-size: 11.5px; line-height: 25px; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.12em; }
+.contents li a { display: block; padding-right: 8px; margin-bottom: 14px; }
+.contents li .t { font-weight: 600; font-size: 14.6px; line-height: 20px; display: block; margin-bottom: 2px; }
+.contents li .t.small { font-size: 14px; }
+.contents li .d { display: block; font-size: 11.5px; line-height: 16px; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.12em; }
 .contents li a:hover .t { color: var(--accent); }
 .contents li .thumb { position: absolute; right: -4px; top: 2px; }
 
