@@ -35,9 +35,42 @@
     ["oxford blue", "#002147", "rgba(0, 33, 71, 0.3)", "rgba(100, 120, 160, 0.16)"],
     ["old rose", "#9a5f55", "rgba(190, 104, 96, 0.42)", "rgba(214, 160, 150, 0.2)"],
   ];
-  const ROWS = [["links", "pv:link2", LINKS], ["accent", "pv:accent2", ACCENTS]];
-  const get = (k, n) => Math.min(+(localStorage.getItem(k) || 0), n - 1);
+  // Chloris typefaces to try: [name, CSS family, Google Fonts spec]. Loaded from Google Fonts
+  // for this preview only; the one chosen gets self-hosted like EB Garamond.
+  const TYPES = [
+    ["EB Garamond (published)", null],
+    ["Cormorant Garamond", "Cormorant Garamond", "Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500"],
+    ["IM Fell English (old book)", "IM Fell English", "IM+Fell+English:ital@0;1"],
+    ["Libre Caslon", "Libre Caslon Text", "Libre+Caslon+Text:ital,wght@0,400;0,700;1,400"],
+    ["Crimson Pro", "Crimson Pro", "Crimson+Pro:ital,wght@0,400;0,600;1,400;1,500"],
+    ["Spectral", "Spectral", "Spectral:ital,wght@0,400;0,600;1,400;1,500"],
+    ["Newsreader", "Newsreader", "Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,500"],
+    ["Fraunces (soft)", "Fraunces", "Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500"],
+    ["Courier Prime (typewriter)", "Courier Prime", "Courier+Prime:ital,wght@0,400;0,700;1,400"],
+    ["Special Elite (worn typewriter)", "Special Elite", "Special+Elite"],
+  ];
+  // titles only (the cover name and each piece's title); [name, family, spec, upright?]
+  const TITLES = [
+    ["same as text", null],
+    ["handwritten (Caveat)", "Caveat", "Caveat:wght@500", 1],
+    ["pencil (Reenie Beanie)", "Reenie Beanie", "Reenie+Beanie", 1],
+    ["old print (IM Fell)", "IM Fell English", "IM+Fell+English:ital@0;1"],
+    ["fine italic (Cormorant)", "Cormorant Garamond", "Cormorant+Garamond:ital,wght@1,500"],
+    ["typewriter (Special Elite)", "Special Elite", "Special+Elite", 1],
+    ["blackletter (Unifraktur)", "UnifrakturMaguntia", "UnifrakturMaguntia", 1],
+  ];
+  const isChloris = /^\/chloris/.test(location.pathname);
   const isHost = document.documentElement.hasAttribute("data-pv-host");   // the /phone page itself
+  const ROWS = [["links", "pv:link2", LINKS], ["accent", "pv:accent2", ACCENTS]];
+  if (isChloris || isHost) ROWS.push(["text", "pv:type", TYPES], ["titles", "pv:title", TITLES]);
+  const loaded = {};
+  function font(spec) {
+    if (!spec || loaded[spec]) return; loaded[spec] = 1;
+    const l = document.createElement("link"); l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=" + spec + "&display=swap";
+    document.head.appendChild(l);
+  }
+  const get = (k, n) => Math.min(+(localStorage.getItem(k) || 0), n - 1);
 
   function apply() {
     if (isHost) return;
@@ -56,6 +89,15 @@
     const a = ACCENTS[get("pv:accent2", ACCENTS.length)];
     if (!a[1]) ["--accent", "--margin", "--wash"].forEach((v) => s.removeProperty(v));
     else { s.setProperty("--accent", a[1]); s.setProperty("--margin", a[2]); s.setProperty("--wash", a[3]); }
+    if (!isChloris) return;
+    const ty = TYPES[get("pv:type", TYPES.length)], ti = TITLES[get("pv:title", TITLES.length)];
+    font(ty[2]); font(ti[2]);
+    let st = document.getElementById("pv-type");
+    if (!st) { st = document.createElement("style"); st.id = "pv-type"; document.head.appendChild(st); }
+    const H = ".cover-c h1, .opening h1, .page.opening h1, .cover h1";
+    st.textContent =
+      (ty[1] ? `body, .pickbar button { font-family: "${ty[1]}", "EB Garamond", serif !important; font-size-adjust: 0.4; }` : "") +
+      (ti[1] ? `${H} { font-family: "${ti[1]}", "EB Garamond", serif !important; ${ti[3] ? "font-style: normal !important;" : ""} font-size-adjust: none; }` : "");
   }
   apply();
   addEventListener("storage", (e) => { if (e.key && e.key.startsWith("pv:")) { apply(); mark && mark(); } });
@@ -77,9 +119,12 @@
     const r = document.createElement("div");
     r.style.cssText = "display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:6px 0";
     r.innerHTML = `<span style="width:52px;color:#777">${label}</span>` + list.map((it, i) => {
-      const c = it[1] && it[1] !== "currentColor" && typeof it[1] === "string" ? it[1] : (label === "links" && it[2]) || null;
+      const sw = label === "links" || label === "accent";
+      const c = !sw ? null : it[1] && it[1] !== "currentColor" ? it[1] : (label === "links" && it[2]) || null;
+      if (!sw && it[2]) font(it[2]);
+      const ff = !sw && it[1] ? `font-family:'${it[1]}',serif;font-size:14px;` : "";
       const dot = c ? `<span style="display:inline-block;width:.8em;height:.8em;border-radius:50%;vertical-align:-1px;margin-right:.35em;background:${c}"></span>` : "";
-      return `<button data-k="${key}" data-i="${i}" title="${it[3] && label === "links" ? "contrast on white " + it[3] : ""}" style="font:inherit;cursor:pointer;border:1px solid #ccc;border-radius:6px;padding:3px 8px;background:#f6f6f6;color:#333">${dot}${it[0]}</button>`;
+      return `<button data-k="${key}" data-i="${i}" title="${it[3] && label === "links" ? "contrast on white " + it[3] : ""}" style="font:inherit;${ff}cursor:pointer;border:1px solid #ccc;border-radius:6px;padding:3px 8px;background:#f6f6f6;color:#333">${dot}${it[0]}</button>`;
     }).join("");
     rows.appendChild(r);
   }
