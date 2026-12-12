@@ -18,14 +18,16 @@
 
 :root {
   --paper: #fcfcfb;
-  --ink: #1c1814;
-  --soft: #4f473e;
-  --muted: #857b6e;
-  --faint: #b3a998;
-  --accent: #9a5f55;               /* the research page's rose */
-  --rule: rgba(112, 140, 168, 0.26);    /* ruled lines: pale washed blue */
-  --margin: rgba(190, 104, 96, 0.42);   /* the margin rule */
-  --desk: #e9e2d5;
+  /* neutral greys and a blue-black ink, so nothing reads terracotta-on-beige */
+  --ink: #1a1a1d;
+  --soft: #48484e;
+  --muted: #7a7a82;
+  --faint: #b2b2b8;
+  --accent: #2f4a6d;                    /* blue-black fountain-pen ink */
+  --margin: rgba(47, 74, 109, 0.32);    /* short hairlines, in the same ink */
+  --wash: rgba(120, 150, 190, 0.16);    /* highlights: a target note, a picked block */
+  --rule: rgba(112, 140, 168, 0.26);
+  --desk: #e4e4e1;
   --z: 1;
 }
 * { box-sizing: border-box; }
@@ -39,7 +41,7 @@ html {
   text-size-adjust: 100%;
 }
 html.tiles {
-  background-color: #ece6da;
+  background-color: #e4e4e1;
   background-image: url("paper/neutral-a.webp"), url("paper/neutral-b.webp");
   background-size: 256px 256px, 200px 200px;
   background-blend-mode: multiply;
@@ -285,7 +287,7 @@ html:not(.tiles) .footnotes .fn-aside { display: inline; margin: 0 0 0 0.35em; f
 html:not(.tiles) .footnotes .note { display: block; position: relative; padding-left: 1.5em; margin: 0.55em 0 0; counter-increment: fn; hyphens: auto; -webkit-hyphens: auto; }
 html:not(.tiles) .footnotes .note::before { content: counter(fn); position: absolute; left: 0; color: var(--accent); }
 html:not(.tiles) .footnotes .note p { margin: 0; }
-html:not(.tiles) .footnotes .note:target { background: rgba(214, 160, 150, 0.12); }
+html:not(.tiles) .footnotes .note:target { background: var(--wash); }
 .footnotes .back { color: var(--accent); }
 
 /* ---------- the landing page: a title page, then the contents ---------- */
@@ -316,7 +318,7 @@ html:not(.tiles) .landing main.book { max-width: calc(31rem + var(--pl) + var(--
 
 /* ---------- tiles: choosing passages ---------- */
 html.picking .text > * { cursor: pointer; transition: background-color 0.15s ease; }
-html.picking .text > *.picked { background-color: rgba(214, 160, 150, 0.2); box-shadow: -8px 0 0 rgba(214, 160, 150, 0.2), 8px 0 0 rgba(214, 160, 150, 0.2); }
+html.picking .text > *.picked { background-color: var(--wash); box-shadow: -8px 0 0 var(--wash), 8px 0 0 var(--wash); }
 html.picking .text > *.part { box-shadow: -8px 0 0 rgba(160, 182, 204, 0.45); }
 html.picking main.book { padding-bottom: 120px; }
 .pickbar {
@@ -330,7 +332,7 @@ html.picking main.book { padding-bottom: 120px; }
   font: inherit; font-size: 13.5px; font-variant-caps: all-small-caps; letter-spacing: 0.1em; color: var(--ink);
   background: #fefefd; border: 1px solid var(--faint); border-radius: 3px; padding: 6px 10px; cursor: pointer;
 }
-.pickbar button.go { background: var(--ink); color: #fdfbf6; border-color: var(--ink); }
+.pickbar button.go { background: var(--ink); color: #fff; border-color: var(--ink); }
 .pickbar button:disabled { opacity: 0.4; cursor: default; }
 .tilesbar {
   zoom: var(--z); width: 340px; margin: 10px auto 0; display: flex; justify-content: space-between; gap: 10px;
@@ -351,7 +353,7 @@ body.spread .tilesbar { width: 680px; }
 .cover .motto span { display: block; margin-top: 3px; font-style: normal; font-size: 11px; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.2em; }
 .cover .spray { position: absolute; }
 
-.page.endpaper { background-color: #e7e3d6; }
+.page.endpaper { background-color: #e9e9e5; }
 .endpaper .pattern { position: absolute; inset: 0; }
 .endpaper .pattern img { position: absolute; }
 .endpaper .label {
