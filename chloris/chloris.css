@@ -267,6 +267,13 @@ html:not(.tiles) main.book {
 .piece .opening h1 { margin: 0; max-width: 17em; font-weight: 500; font-style: italic; font-size: 32px; line-height: 36px; filter: url(#ink); text-wrap: balance; hyphens: manual; }
 .piece .opening h1.mid { font-size: 26px; line-height: 31px; }
 .piece .opening h1.long { font-size: 22px; line-height: 27px; }
+/* phones: IM Fell has one weight and reads thin when small, so thicken its strokes a touch
+   (a hairline outline in the same ink) and set the longer titles a size up */
+@media (max-width: 719px) {
+  .piece .opening h1 { -webkit-text-stroke: 0.35px currentColor; }
+  .piece .opening h1.mid { font-size: 28px; line-height: 33px; }
+  .piece .opening h1.long { font-size: 24px; line-height: 29px; }
+}
 .piece .opening .when { margin: 10px 0 0; font-size: 13px; line-height: 18px; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.12em; }
 .piece .opening .when .no { color: var(--accent); font-style: italic; font-variant-caps: normal; letter-spacing: 0.04em; margin-right: 0.5em; }
 .piece .opening .rule { width: 46px; margin: 22px 0 0; border-top: 1px solid var(--margin); }
