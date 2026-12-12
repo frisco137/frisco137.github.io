@@ -377,7 +377,7 @@
       var m2 = h("div", "mount"); m2.appendChild(img(FL + c2.file, w2, h2));
       m2.appendChild(tape("rose", "left:" + (w2 / 2 - 24) + "px;top:" + (h2 * 0.55) + "px;transform:rotate(-8deg)"));
       coda.appendChild(m2);
-    } else coda.innerHTML = '<span class="fleuron" aria-hidden="true">&#10086;</span>';
+    } else coda.innerHTML = '<span class="fleuron" aria-hidden="true"></span>';
     text.parentNode.insertBefore(coda, text.nextSibling);
 
     // footnotes: tap a number to unfold the note as a slip of paper under its paragraph;
@@ -407,12 +407,14 @@
   // ---------- the landing page: a few flowers, the title, the contents ----------
   function buildLanding() {
     var gar = doc.querySelector(".garland");
+    // items: [cutting, height, left, top, rotation, tape], laid out on a 320 x 150 box
+    var k = gar ? gar.clientWidth / 320 : 1;
     if (gar) JSON.parse(gar.dataset.items).forEach(function (it) {
       var c = cut(it[0]); if (!c) return;
-      var hh = it[1], ww = c.w / c.h * hh, m = h("div", "mount");
-      m.style.cssText = "transform:rotate(" + it[2] + "deg);margin:" + it[3];
+      var hh = it[1] * k, ww = c.w / c.h * hh, m = h("div", "mount");
+      m.style.cssText = "left:" + (it[2] * k).toFixed(1) + "px;top:" + (it[3] * k).toFixed(1) + "px;transform:rotate(" + it[4] + "deg)";
       m.appendChild(img(FL + c.file, ww, hh));
-      if (it[4]) m.appendChild(tape(it[4], "left:" + (ww / 2 - 24) + "px;top:" + (hh * 0.5) + "px;transform:rotate(" + (8 - it[2] * 2) + "deg)"));
+      if (it[5]) m.appendChild(tape(it[5], "left:" + (ww / 2 - 24) + "px;top:" + (hh * 0.55) + "px;transform:rotate(" + (8 - it[4] * 2) + "deg)"));
       gar.appendChild(m);
     });
     doc.querySelectorAll(".toc .thumb").forEach(function (t) {

@@ -214,7 +214,7 @@ img.flower, canvas.flower { mix-blend-mode: multiply; user-select: none; -webkit
 /* ---------- after the piece: contents, next ---------- */
 .after {
   display: flex; justify-content: space-between; gap: 16px;
-  max-width: calc(36rem + 92px); margin: 0 auto; padding: 8px 20px 56px 40px;
+  max-width: calc(36rem + var(--pl) + var(--pr)); margin: 0 auto; padding: 8px var(--pr) 56px var(--pl);
   font-size: 14px; line-height: 20px; color: var(--soft);
   font-variant-caps: all-small-caps; letter-spacing: 0.12em;
 }
@@ -229,8 +229,9 @@ body.spread .after { width: 680px; }
 .tiles .book:not(.paged) { visibility: hidden; }
 
 /* ---------- reading: one continuous sheet ---------- */
-:root { --lh: 29px; --fs: 17.6px; --ro: 21px; --pl: 40px; --pr: 20px; }
-@media (min-width: 720px) { :root { --lh: 33px; --fs: 20.5px; --ro: 24px; --pl: 76px; --pr: 44px; } }
+/* the column sits centred, with equal margins */
+:root { --lh: 29px; --fs: 17.6px; --pl: 22px; --pr: 22px; }
+@media (min-width: 720px) { :root { --lh: 33px; --fs: 20.5px; --pl: 40px; --pr: 40px; } }
 html:not(.tiles) main.book {
   position: relative; max-width: calc(36rem + var(--pl) + var(--pr)); margin: 0 auto;
   padding: 16px var(--pr) 8px var(--pl); font-size: var(--fs); line-height: var(--lh); min-height: 100vh;
@@ -240,14 +241,14 @@ html:not(.tiles) main.book {
 .runc .home:hover { color: var(--accent); }
 .runc .short { font-style: italic; }
 
-.piece .opening { padding: 10px 0 var(--lh); }
+.piece .opening { padding: 10px 0 calc(var(--lh) * 1.1); text-align: center; }
 .piece .opening .op-fig { display: flex; justify-content: center; margin: 14px 0 26px; }
-.piece .opening h1 { margin: 0; font-weight: 500; font-style: italic; font-size: 32px; line-height: 36px; filter: url(#ink); text-wrap: balance; hyphens: manual; }
+.piece .opening h1 { margin: 0 auto; max-width: 17em; font-weight: 500; font-style: italic; font-size: 32px; line-height: 36px; filter: url(#ink); text-wrap: balance; hyphens: manual; }
 .piece .opening h1.mid { font-size: 26px; line-height: 31px; }
 .piece .opening h1.long { font-size: 22px; line-height: 27px; }
 .piece .opening .when { margin: 10px 0 0; font-size: 13px; line-height: 18px; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.12em; }
 .piece .opening .when .no { color: var(--accent); font-style: italic; font-variant-caps: normal; letter-spacing: 0.04em; margin-right: 0.5em; }
-.piece .opening .rule { width: 46px; margin-top: 22px; border-top: 1px solid var(--margin); }
+.piece .opening .rule { width: 46px; margin: 22px auto 0; border-top: 1px solid var(--margin); }
 @media (min-width: 720px) {
   .piece .opening h1 { font-size: 42px; line-height: 46px; }
   .piece .opening h1.mid { font-size: 33px; line-height: 39px; }
@@ -275,7 +276,7 @@ html:not(.tiles) .text .slot figcaption { font-size: 0.74em; line-height: 1.45; 
 .orn-c img { display: block; }
 @media (min-width: 720px) { .orn-c { margin-right: -34px; } }
 .coda-c { text-align: center; padding: calc(var(--lh) * 0.6) 0 var(--lh); }
-.coda-c .fleuron { color: var(--accent); font-size: 26px; }
+.coda-c .fleuron { display: block; width: 46px; margin: 0 auto; border-top: 1px solid var(--margin); }
 
 /* a footnote, unfolded: a slip of paper taped in under its paragraph */
 .slip {
@@ -298,23 +299,30 @@ html:not(.tiles) .footnotes .note p { margin: 0; }
 html:not(.tiles) .footnotes .note:target { background: rgba(214, 160, 150, 0.12); }
 .footnotes .back { color: var(--accent); }
 
-/* ---------- the landing page ---------- */
-.landing .cover-c { text-align: center; padding: 26px 0 calc(var(--lh) * 1.2); }
-.landing .garland { display: flex; justify-content: center; align-items: flex-end; min-height: 96px; margin: 0 0 6px; }
-.landing .garland .mount { flex: none; }
-.landing .cover-c h1 { margin: 0; font-style: italic; font-weight: 500; font-size: 68px; line-height: 70px; letter-spacing: -0.01em; filter: url(#ink); }
-.landing .cover-c .sub { margin: 4px 0 0; font-size: 12.5px; line-height: 18px; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.26em; }
-.landing .cover-c .motto { margin: 22px auto 0; max-width: 20em; font-style: italic; font-size: 0.92em; line-height: 1.45; color: var(--soft); }
-@media (min-width: 720px) { .landing .cover-c h1 { font-size: 88px; line-height: 90px; } .landing .garland { min-height: 120px; } }
-/* contents: set like the paper titles on the research page, upright and a little heavy */
+/* ---------- the landing page: a title page, then the contents ---------- */
+html:not(.tiles) .landing main.book { max-width: calc(31rem + var(--pl) + var(--pr)); text-align: center; }
+.landing .cover-c { padding: 34px 0 0; }
+/* the flowers lie in a crescent over the name (placed by chloris.js) */
+.landing .garland { position: relative; width: 320px; height: 150px; margin: 0 auto -8px; }
+.landing .garland .mount { position: absolute; }
+.landing .cover-c h1 { margin: 0; font-style: italic; font-weight: 500; font-size: 72px; line-height: 74px; letter-spacing: -0.01em; filter: url(#ink); }
+.landing .cover-c .sub { margin: 6px 0 0; font-size: 12.5px; line-height: 18px; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.3em; }
+.landing .cover-c .motto { margin: 30px auto 0; max-width: 22em; text-wrap: balance; font-style: italic; font-size: 0.95em; line-height: 1.5; color: var(--soft); }
+.landing .divider { width: 46px; height: 0; margin: 40px auto 40px; border-top: 1px solid var(--margin); }
+@media (min-width: 720px) {
+  .landing .garland { width: 420px; height: 197px; }
+  .landing .cover-c { padding-top: 52px; }
+  .landing .cover-c h1 { font-size: 96px; line-height: 96px; }
+  .landing .divider { margin: 54px auto 52px; }
+}
 .toc { list-style: none; margin: 0; padding: 0; }
-.toc li { position: relative; margin: 0 0 1.5em; }
-.toc .no { position: absolute; left: -2.1em; width: 1.4em; text-align: right; color: var(--accent); font-size: 0.86em; line-height: inherit; font-variant-numeric: lining-nums; }
+.toc li { margin: 0 0 2.2em; }
 .toc a { display: block; }
-.toc .t { display: block; font-weight: 600; font-size: 1.02em; line-height: 1.32; letter-spacing: 0.003em; text-wrap: balance; }
-.toc .d { display: block; margin-top: 0.3em; font-size: 0.72em; line-height: 1.4; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.12em; }
+.toc .no { display: block; margin: 0 0 5px; color: var(--accent); font-style: italic; font-size: 0.84em; line-height: 1; letter-spacing: 0.06em; }
+.toc .t { display: block; max-width: 21em; margin: 0 auto; font-weight: 600; font-size: 1.04em; line-height: 1.32; letter-spacing: 0.003em; text-wrap: balance; transition: color 0.15s ease; }
+.toc .d { display: block; margin-top: 7px; font-size: 0.7em; line-height: 1.4; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.14em; }
 .toc a:hover .t { color: var(--accent); }
-.landing .colophon { padding: calc(var(--lh) * 0.5) 0 var(--lh); font-size: 0.68em; line-height: 1.5; color: var(--muted); font-style: italic; }
+.landing .colophon { max-width: 24em; margin: 3.4em auto 0; padding-bottom: 48px; font-size: 0.68em; line-height: 1.55; color: var(--muted); font-style: italic; }
 
 /* ---------- tiles: choosing passages ---------- */
 html.picking .text > * { cursor: pointer; transition: background-color 0.15s ease; }
