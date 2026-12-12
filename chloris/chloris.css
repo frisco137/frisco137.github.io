@@ -18,14 +18,16 @@
 
 :root {
   --paper: #fcfcfb;
-  /* neutral greys and a blue-black ink, so nothing reads terracotta-on-beige */
+  /* neutral greys and navy inks, so nothing reads terracotta-on-beige */
   --ink: #1a1a1d;
   --soft: #48484e;
   --muted: #7a7a82;
   --faint: #b2b2b8;
-  --accent: #2f4a6d;                    /* blue-black fountain-pen ink */
-  --margin: rgba(47, 74, 109, 0.32);    /* short hairlines, in the same ink */
-  --wash: rgba(120, 150, 190, 0.16);    /* highlights: a target note, a picked block */
+  --accent: #24386a;                    /* vintage navy */
+  --margin: rgba(36, 56, 106, 0.34);    /* short hairlines, in the same ink */
+  --wash: rgba(110, 130, 180, 0.16);    /* highlights: a target note, a picked block */
+  --link: #1b2a4a;                      /* links (the nav under a piece): midnight navy */
+  --link-line: rgba(27, 42, 74, 0.45);
   --rule: rgba(112, 140, 168, 0.26);
   --desk: #e4e4e1;
   --z: 1;
@@ -207,7 +209,7 @@ img.flower, canvas.flower { mix-blend-mode: multiply; user-select: none; -webkit
 }
 .tiles .after { zoom: var(--z); width: 340px; max-width: none; padding: 4px 0 40px; font-size: 12.5px; line-height: 18px; }
 body.spread .after { width: 680px; }
-.after a { border-bottom: 1px solid var(--faint); }
+.after a { color: var(--link); border-bottom: 1px solid var(--link-line); }
 .after a:hover { color: var(--accent); border-color: var(--accent); }
 .after .next { text-align: right; }
 .after i { font-variant-caps: normal; letter-spacing: 0.01em; font-size: 1.12em; }

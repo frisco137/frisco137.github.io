@@ -29,7 +29,9 @@
     --soft: #4e4e55;
     --muted: #7a7a82;
     --rule: #cbcdd2;
-    --accent: #2f4a6d;                /* blue-black fountain-pen ink */
+    --accent: #24386a;                /* vintage navy */
+    --link: #1b2a4a;                  /* links: midnight navy, with a line in the same ink */
+    --link-line: rgba(27, 42, 74, 0.45);
   }
   * { box-sizing: border-box; }
   html {
@@ -63,9 +65,9 @@
   }
 
   a {
-    color: inherit;
+    color: var(--link);
     text-decoration: underline;
-    text-decoration-color: var(--rule);
+    text-decoration-color: var(--link-line);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.17em;
     transition: color .15s ease, text-decoration-color .15s ease;

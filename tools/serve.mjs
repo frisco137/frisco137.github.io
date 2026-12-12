@@ -16,7 +16,8 @@ const types = {
   ".png": "image/png", ".jpg": "image/jpeg", ".pdf": "application/pdf",
   ".woff2": "font/woff2", ".woff": "font/woff", ".txt": "text/plain; charset=utf-8",
 };
-const reloadScript = '<script>new EventSource("/__reload").onmessage=()=>location.reload()</script>';
+// live reload, and the local-only preview panel (tools/pv.js: paper, link colour, accent)
+const reloadScript = '<script>new EventSource("/__reload").onmessage=()=>location.reload()</script><script src="/tools/pv.js"></script>';
 const clients = new Set();
 
 http.createServer((req, res) => {
@@ -31,7 +32,8 @@ http.createServer((req, res) => {
   // /phone: Chloris inside phone-sized frames (tools/phone.html), local only
   if (url === "/phone" || url === "/phone/") {
     res.writeHead(200, { "Content-Type": types[".html"], "Cache-Control": "no-store" });
-    res.end(fs.readFileSync(path.join(root, "tools", "phone.html")));
+    const page = fs.readFileSync(path.join(root, "tools", "phone.html"), "utf8");
+    res.end(process.env.PLAIN ? page : page.replace("</body>", reloadScript + "</body>"));
     return;
   }
   let file = path.join(root, url);
