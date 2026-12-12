@@ -65,7 +65,9 @@ http.createServer((req, res) => {
     if (err) { res.writeHead(404, { "Content-Type": "text/plain" }).end("404 " + url); return; }
     const ext = path.extname(file).toLowerCase();
     res.writeHead(200, { "Content-Type": types[ext] || "application/octet-stream", "Cache-Control": "no-store" });
-    res.end(ext === ".html" && !process.env.PLAIN ? data.toString().replace("</body>", reloadScript + "</body>") : data);
+    // Chloris pages get only the live reload, not the research page's paper switch
+    const inject = url.startsWith("/chloris") ? '<script>new EventSource("/__reload").onmessage=()=>location.reload()</script>' : reloadScript;
+    res.end(ext === ".html" && !process.env.PLAIN ? data.toString().replace("</body>", inject + "</body>") : data);
   });
 }).listen(port, "127.0.0.1", () => console.log(`preview: http://localhost:${port}  (Ctrl+C to stop)`));
 

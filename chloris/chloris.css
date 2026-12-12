@@ -1,0 +1,286 @@
+/* Chloris: a commonplace notebook.
+   Every page is a fixed 340 x 425 sheet (4:5, an Instagram portrait post),
+   laid out in px and scaled to the screen with `zoom`, so a page reads and
+   breaks the same on a phone, a laptop, and in a screenshot.
+   chloris.js cuts each piece into pages; without JS the piece reads as one
+   long sheet. */
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../fonts/eb-garamond/eb-garamond-roman.woff2") format("woff2");
+  font-weight: 400 600; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../fonts/eb-garamond/eb-garamond-italic.woff2") format("woff2");
+  font-weight: 400 600; font-style: italic; font-display: block;
+}
+
+:root {
+  --paper: #fcfaf6;
+  --ink: #1c1814;
+  --soft: #4f473e;
+  --muted: #857b6e;
+  --faint: #b3a998;
+  --accent: #9a5f55;               /* the research page's rose */
+  --rule: rgba(112, 140, 168, 0.26);    /* ruled lines: pale washed blue */
+  --margin: rgba(190, 104, 96, 0.42);   /* the margin rule */
+  --desk: #e9e2d5;
+  --z: 1;
+}
+* { box-sizing: border-box; }
+html {
+  background-color: #ece6da;
+  background-image: url("../images/paper-a.webp"), url("../images/paper-b.webp");
+  background-size: 256px 256px, 200px 200px;
+  background-blend-mode: multiply;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a { color: inherit; text-decoration: none; }
+.sc { font-variant-caps: all-small-caps; letter-spacing: 0.09em; }
+
+/* ---------- the book ---------- */
+.book {
+  zoom: var(--z);
+  display: grid;
+  grid-template-columns: 340px;
+  justify-content: center;
+  row-gap: 14px;
+  padding: 14px 0 10px;
+}
+body.spread .book {
+  grid-template-columns: 340px 340px;
+  row-gap: 34px;
+  padding: 34px 0 24px;
+}
+/* the first page is a recto, alone on the right, as in a bound book */
+body.spread .book > .page:first-of-type { grid-column: 2; }
+
+/* ---------- a page ---------- */
+.page {
+  position: relative;
+  width: 340px;
+  height: 425px;
+  overflow: hidden;
+  background-color: #fffdf9;
+  background-image: url("../images/paper-a.webp"), url("../images/paper-b.webp");
+  background-size: 256px 256px, 200px 200px;
+  background-blend-mode: multiply;
+  box-shadow: 0 0.6px 1px rgba(60, 42, 20, 0.18), 0 10px 22px -14px rgba(60, 42, 20, 0.45);
+  font-size: 16px;
+  line-height: 25px;
+}
+/* binding: a soft shade along the sewn edge */
+.page::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to right, rgba(70, 50, 25, 0.09), rgba(70, 50, 25, 0) 16px);
+}
+body.spread .page.verso::after { background: linear-gradient(to left, rgba(70, 50, 25, 0.13), rgba(70, 50, 25, 0) 22px); }
+body.spread .page.recto::after { background: linear-gradient(to right, rgba(70, 50, 25, 0.13), rgba(70, 50, 25, 0) 22px); }
+body.spread .page.verso { box-shadow: -1px 0.6px 1px rgba(60, 42, 20, 0.14), -6px 12px 22px -14px rgba(60, 42, 20, 0.45); }
+body.spread .page.recto { box-shadow: 1px 0.6px 1px rgba(60, 42, 20, 0.14), 6px 12px 22px -14px rgba(60, 42, 20, 0.45); }
+
+/* ruled lines and the margin rule, on text pages */
+.page.ruled::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50px; height: 325px; pointer-events: none;
+  background:
+    linear-gradient(to right, transparent 25px, var(--margin) 25px, var(--margin) 26px, transparent 26px,
+                              transparent 28px, var(--margin) 28px, var(--margin) 29px, transparent 29px),
+    repeating-linear-gradient(to bottom, transparent 0 20px, var(--rule) 20px 21px, transparent 21px 25px);
+}
+.page .run {
+  position: absolute; top: 15px; left: 34px; right: 22px;
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 11px; line-height: 14px; color: var(--muted);
+}
+.page .run .home { font-variant-caps: all-small-caps; letter-spacing: 0.16em; }
+.page .run .short { font-style: italic; letter-spacing: 0.01em; }
+.page .folio {
+  position: absolute; bottom: 14px; left: 0; right: 0; text-align: center;
+  font-size: 11.5px; line-height: 14px; color: var(--muted); letter-spacing: 0.06em;
+}
+.page .folio::before, .page .folio::after { content: "\00B7"; margin: 0 0.5em; color: var(--faint); }
+
+/* ---------- text pages ---------- */
+.page .body { position: absolute; top: 50px; left: 34px; right: 22px; height: 325px; }
+.page .flow { display: flow-root; }
+.flow p, .flow blockquote, .flow figure { margin: 0; }
+.flow.prose p { text-indent: 1.35em; text-align: left; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 8 4 3; }
+.flow p.first, .flow p.cont, .flow p.alone { text-indent: 0; }
+/* the first letter of an essay, in the margin's rose, two lines deep */
+.flow.prose p.first::first-letter { float: left; font-style: italic; font-weight: 500; font-size: 55px; line-height: 46px; padding: 4px 6px 0 0; margin-left: -2px; color: var(--accent); }
+.flow blockquote { margin: 0 0 0 1.1em; color: var(--soft); font-size: 14.6px; text-indent: 0; }
+.flow blockquote p { text-indent: 0 !important; }
+.flow blockquote:not(.cont)::before { content: "\201C"; position: absolute; margin: -2px 0 0 -0.62em; color: var(--accent); font-size: 22px; }
+.flow blockquote p { hyphens: auto; -webkit-hyphens: auto; }
+.flow a.fnref { color: var(--accent); font-feature-settings: "sups" 0; padding: 0 1px; }
+
+/* verse: lines keep their breaks; a line too long for the page hangs */
+.flow .stanza { margin-bottom: 25px; }
+.flow .stanza:last-child { margin-bottom: 0; }
+.flow .l { display: block; padding-left: 1.1em; text-indent: -1.1em; }
+
+/* footnotes at the foot of their page */
+.page .notes { position: absolute; left: 0; right: 0; bottom: 0; padding-top: 7px; font-size: 11.6px; line-height: 15.5px; color: var(--soft); background: #fdfbf7; }
+.page .notes:empty { display: none; }
+.page .notes::before { content: ""; position: absolute; top: 0; left: 0; width: 64px; border-top: 1px solid var(--faint); }
+.page .notes .note { margin: 0 0 4px; padding-left: 13px; text-indent: -13px; hyphens: auto; -webkit-hyphens: auto; }
+.page .notes .note p { margin: 0; display: inline; }
+.page .notes .num { display: inline-block; width: 13px; text-indent: 0; color: var(--accent); }
+.page .notes .fnhead { margin: 0 0 3px; }
+.page .notes .fnhead h2 { display: inline; font: inherit; font-variant-caps: all-small-caps; letter-spacing: 0.12em; color: var(--ink); margin: 0; }
+.page .notes .fnhead p { display: inline; margin: 0 0 0 0.35em; font-style: italic; color: var(--muted); }
+.page.ruled .notes { box-shadow: 0 -4px 4px -2px #fdfbf7; }
+
+/* an image that has not been pasted in yet: the photo corners remain */
+.flow figure.slot { padding: 6px 0 0; }
+.slot .frame {
+  position: relative; height: 94px; margin: 0 12px 16px 4px;
+  background: rgba(150, 118, 70, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(150, 118, 70, 0.07);
+}
+.slot .frame::before, .slot .frame::after,
+.slot::before, .slot::after { content: ""; position: absolute; width: 15px; height: 15px; }
+.slot { position: relative; }
+.slot .frame::before { left: -3px; top: -3px; background: linear-gradient(135deg, #3b302a 50%, transparent 50%); }
+.slot .frame::after  { right: -3px; top: -3px; background: linear-gradient(-135deg, #3b302a 50%, transparent 50%); }
+.slot::before { left: 1px; top: 97px; background: linear-gradient(45deg, #3b302a 50%, transparent 50%); }
+.slot::after  { right: 9px; top: 97px; background: linear-gradient(-45deg, #3b302a 50%, transparent 50%); }
+.slot figcaption { font-size: 12.4px; line-height: 17px; font-style: italic; color: var(--muted); padding: 0 6px 0 4px; }
+
+/* pressed flowers */
+img.flower, canvas.flower { mix-blend-mode: multiply; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.grow img.flower.wet { visibility: hidden; }
+.stem-bottom { -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 99%); mask-image: linear-gradient(to bottom, #000 76%, transparent 99%); }
+.stem-top    { -webkit-mask-image: linear-gradient(to top, #000 76%, transparent 99%); mask-image: linear-gradient(to top, #000 76%, transparent 99%); }
+.stem-left   { -webkit-mask-image: linear-gradient(to left, #000 76%, transparent 99%); mask-image: linear-gradient(to left, #000 76%, transparent 99%); }
+.stem-right  { -webkit-mask-image: linear-gradient(to right, #000 76%, transparent 99%); mask-image: linear-gradient(to right, #000 76%, transparent 99%); }
+.flower.plate { -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent 100%); mask-image: linear-gradient(to bottom, #000 90%, transparent 100%); }
+.orn { float: right; position: relative; margin: 1px -8px 6px 10px; shape-outside: margin-box; }
+.orn img { display: block; }
+.orn.left { float: left; margin: 1px 10px 6px -6px; }
+/* a mount or ornament is its own layer (it is rotated), so the blend sits on it */
+.mount { position: relative; display: inline-block; mix-blend-mode: multiply; }
+.orn { mix-blend-mode: multiply; }
+.mount img { display: block; }
+
+/* paper tape: torn ends, a little fibre, laid on with multiply */
+.tape {
+  position: absolute; width: 48px; height: 15px; z-index: 2; pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.10) 0 1px, transparent 1px 3px),
+    var(--tape, rgba(222, 196, 146, 0.55));
+  mix-blend-mode: multiply;
+  clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 2%, 16% 8%, 20% 0, 80% 0, 84% 9%, 88% 1%, 92% 8%, 96% 0, 100% 10%,
+                     100% 92%, 96% 100%, 92% 90%, 88% 99%, 84% 92%, 80% 100%, 20% 100%, 16% 91%, 12% 99%, 8% 90%, 4% 100%, 0 90%);
+  opacity: 0.95;
+}
+.tape.rose { --tape: rgba(214, 160, 150, 0.5); }
+.tape.sage { --tape: rgba(168, 186, 150, 0.5); }
+.tape.blue { --tape: rgba(160, 182, 204, 0.5); }
+
+/* ---------- the opening page of a piece ---------- */
+.page.opening .op-plate { position: absolute; top: 36px; left: 40px; right: 16px; display: flex; align-items: center; justify-content: center; }
+.page.opening .op-title { position: absolute; left: 34px; right: 26px; bottom: 40px; }
+.page.opening h1 {
+  margin: 0; font-weight: 500; font-style: italic; color: var(--ink);
+  font-size: 26px; line-height: 29px; letter-spacing: -0.003em; filter: url(#ink);
+  hyphens: manual; text-wrap: balance;
+}
+.page.opening h1.mid { font-size: 21px; line-height: 25px; }
+.page.opening h1.long { font-size: 18.6px; line-height: 22.5px; }
+.page.opening .when { margin: 9px 0 0; font-size: 11.5px; line-height: 14px; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.12em; }
+.page.opening .when .no { color: var(--accent); letter-spacing: 0.04em; font-variant-caps: normal; font-style: italic; margin-right: 0.5em; }
+.page.opening .rule { position: absolute; left: 34px; width: 46px; border-top: 1px solid var(--margin); }
+.page.opening .numeral { position: absolute; left: 31px; top: 46px; font-style: italic; font-size: 64px; line-height: 64px; color: var(--accent); opacity: 0.85; filter: url(#ink); }
+.page.opening.side h1.long { font-size: 18px; line-height: 22.5px; }
+.page.opening.side h1.mid { font-size: 21px; line-height: 25px; }
+
+/* the end of a piece */
+.flow .coda { clear: both; text-align: center; padding-top: 14px; }
+.flow .coda .mount { margin: 0 auto; }
+.flow .coda .fleuron { display: block; color: var(--accent); font-size: 24px; line-height: 25px; }
+
+/* ---------- after the book ---------- */
+.after {
+  zoom: var(--z);
+  width: 340px; margin: 4px auto 40px; display: flex; justify-content: space-between;
+  font-size: 12.5px; line-height: 18px; color: var(--soft);
+  font-variant-caps: all-small-caps; letter-spacing: 0.12em;
+}
+body.spread .after { width: 680px; }
+.after a { border-bottom: 1px solid var(--faint); }
+.after a:hover { color: var(--accent); border-color: var(--accent); }
+.after .next { text-align: right; }
+.after i { font-variant-caps: normal; letter-spacing: 0.01em; font-size: 14px; }
+
+/* ---------- without JS (or before it runs): one long sheet ---------- */
+.book:not(.paged) article.piece {
+  width: 340px; padding: 40px 22px 40px 34px; background: var(--paper);
+  font-size: 16px; line-height: 25px;
+}
+.book:not(.paged) article.piece p { margin: 0 0 12px; }
+.book:not(.paged) .stanza { margin-bottom: 25px; }
+.book:not(.paged) .l { display: block; }
+.book:not(.paged) .opening h1 { font-style: italic; font-weight: 500; font-size: 24px; line-height: 28px; }
+.book:not(.paged) .footnotes { font-size: 13px; line-height: 18px; color: var(--soft); }
+.book.paged > article { display: none; }
+.js .book:not(.paged) { visibility: hidden; }
+
+/* ---------- the index ---------- */
+.page.cover { background-color: #fffdf8; }
+.cover .title {
+  position: absolute; left: 0; right: 0; top: 154px; text-align: center;
+  font-style: italic; font-weight: 500; font-size: 64px; line-height: 64px; letter-spacing: -0.01em;
+  filter: url(#ink); color: var(--ink); margin: 0;
+}
+.cover .sub { position: absolute; left: 0; right: 0; top: 228px; text-align: center; font-size: 11.5px; line-height: 14px; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.24em; margin: 0; }
+.cover .motto { position: absolute; left: 60px; right: 60px; bottom: 44px; text-align: center; font-size: 13px; line-height: 18px; font-style: italic; color: var(--soft); margin: 0; }
+.cover .motto span { display: block; margin-top: 3px; font-style: normal; font-size: 11px; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.2em; }
+.cover .spray { position: absolute; }
+
+.page.endpaper { background-color: #e7e3d6; }
+.endpaper .pattern { position: absolute; inset: 0; }
+.endpaper .pattern img { position: absolute; }
+.endpaper .label {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-1.2deg);
+  width: 150px; padding: 12px 10px 10px; text-align: center; background: #fffdf8;
+  box-shadow: 0 0 0 1px rgba(120, 90, 50, 0.18), 0 0 0 4px #fffdf8, 0 0 0 5px rgba(120, 90, 50, 0.22), 0 6px 14px -8px rgba(60, 40, 20, 0.5);
+  font-size: 11px; line-height: 15px; color: var(--soft);
+}
+.endpaper .label b { display: block; font-weight: 500; font-style: italic; font-size: 20px; line-height: 24px; color: var(--ink); filter: url(#ink); }
+.endpaper .label span { font-variant-caps: all-small-caps; letter-spacing: 0.14em; }
+
+.contents .head, .herbarium .head {
+  position: absolute; top: 50px; left: 34px; right: 22px; margin: 0;
+  font-size: 12px; line-height: 25px; font-weight: 400; color: var(--ink);
+  font-variant-caps: all-small-caps; letter-spacing: 0.26em;
+}
+.contents ol { list-style: none; position: absolute; top: 75px; left: 34px; right: 22px; margin: 0; padding: 0; }
+.contents li { position: relative; margin: 0; }
+.contents li .no { position: absolute; left: -32px; width: 24px; text-align: right; color: var(--accent); font-style: italic; }
+.contents li a { display: block; padding-right: 46px; }
+.contents li .t { font-style: italic; font-size: 15.5px; line-height: 25px; display: block; }
+.contents li .t.small { font-size: 15px; }
+.contents li .d { display: block; font-size: 11.5px; line-height: 25px; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.12em; }
+.contents li a:hover .t { color: var(--accent); }
+.contents li .thumb { position: absolute; right: -4px; top: 2px; }
+
+.herbarium .grid { position: absolute; top: 92px; left: 30px; right: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 4px; }
+.herbarium .grid.cont { top: 56px; }
+.herbarium .grid figure { margin: 0; text-align: center; }
+.herbarium .grid .im { height: 72px; display: flex; align-items: flex-end; justify-content: center; }
+.herbarium .grid img { mix-blend-mode: multiply; }
+.herbarium .grid figcaption { font-size: 10.4px; line-height: 12px; font-style: italic; color: var(--soft); margin-top: 5px; white-space: nowrap; }
+.herbarium .credit { position: absolute; left: 44px; right: 36px; bottom: 46px; margin: 0; font-size: 11px; line-height: 15px; color: var(--muted); text-align: center; font-style: italic; }
+.herbarium .credit span { display: block; margin-top: 8px; font-style: normal; font-variant-caps: all-small-caps; letter-spacing: 0.14em; font-size: 10.5px; }

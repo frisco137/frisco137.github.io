@@ -1,0 +1,576 @@
+[
+    {
+        "file":  "foxglove.webp",
+        "grow":  "foxglove-grow.png",
+        "kind":  "plate",
+        "common_name":  "Foxglove",
+        "subject":  "foxglove: one flowering spike with buds, spotted pink bells and leaves, cut stem at bottom",
+        "w":  585,
+        "h":  1200,
+        "colours":  [
+                        "#cc7381",
+                        "#a95261",
+                        "#a19d80"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O1136566/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Foxglove.jpg"
+    },
+    {
+        "file":  "lily-of-the-valley.webp",
+        "grow":  "lily-of-the-valley-grow.png",
+        "kind":  "plate",
+        "common_name":  "Lily of the valley",
+        "subject":  "lily of the valley: raceme of white bells, two broad leaves, rhizome and roots (roots run off the sheet at bottom)",
+        "w":  568,
+        "h":  1200,
+        "colours":  [
+                        "#b3ac82",
+                        "#897e58",
+                        "#e0d8b7"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O1136430/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Lily of the valley.jpg"
+    },
+    {
+        "file":  "borage.webp",
+        "grow":  "borage-grow.png",
+        "kind":  "plate",
+        "common_name":  "Borage",
+        "subject":  "borage: branching hairy stem with blue star flowers, buds and leaves, cut stem at bottom",
+        "w":  846,
+        "h":  1200,
+        "colours":  [
+                        "#546c8e",
+                        "#849067",
+                        "#b1bb95"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25901/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Borage.jpg"
+    },
+    {
+        "file":  "pot-marigold.webp",
+        "grow":  "pot-marigold-grow.png",
+        "kind":  "plate",
+        "common_name":  "Pot marigold",
+        "subject":  "pot marigold: two orange flower heads (one seen from behind), a bud and leaves, cut stem at bottom",
+        "w":  981,
+        "h":  1200,
+        "colours":  [
+                        "#a06f40",
+                        "#a0a760",
+                        "#7b522f"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25839/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Pot Marigold.jpg"
+    },
+    {
+        "file":  "opium-poppy.webp",
+        "grow":  "opium-poppy-grow.png",
+        "kind":  "plate",
+        "common_name":  "Opium poppy",
+        "subject":  "opium poppy: one pale mauve flower seen from behind, a seed head, a nodding bud, large leaves, cut stem at bottom",
+        "w":  724,
+        "h":  1200,
+        "colours":  [
+                        "#8a9170",
+                        "#586147",
+                        "#d8d8b9"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O1136527/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Opium Poppy.jpg"
+    },
+    {
+        "file":  "daffodils.webp",
+        "grow":  "daffodils-grow.png",
+        "kind":  "plate",
+        "common_name":  "Daffodils",
+        "subject":  "daffodils: four flowers (one still closed) and a bud, strap leaves from one base, red admiral butterfly top right",
+        "w":  806,
+        "h":  1200,
+        "colours":  [
+                        "#f8f2bc",
+                        "#cac292",
+                        "#414554"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25821/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Daffodils and a Red Admiral Butterfly.jpg"
+    },
+    {
+        "file":  "german-iris.webp",
+        "grow":  "german-iris-grow.png",
+        "kind":  "plate",
+        "common_name":  "German iris",
+        "subject":  "German iris: two blooms and a bud on one stem with two leaves; stems run off the bottom of the sheet",
+        "w":  625,
+        "h":  1200,
+        "colours":  [
+                        "#bba8af",
+                        "#a8978b",
+                        "#f5e6b6"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25834/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. German Iris.jpg"
+    },
+    {
+        "file":  "cyclamen.webp",
+        "grow":  "cyclamen-grow.png",
+        "kind":  "plate",
+        "common_name":  "Cyclamen",
+        "subject":  "cyclamen: corm with roots, five leaves (green and red-brown), two pink flowers",
+        "w":  866,
+        "h":  1200,
+        "colours":  [
+                        "#a6924f",
+                        "#b5916c",
+                        "#ebd9b5"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25901/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Cyclamen.jpg"
+    },
+    {
+        "file":  "columbine.webp",
+        "grow":  "columbine-grow.png",
+        "kind":  "plate",
+        "common_name":  "Double columbine",
+        "subject":  "double columbine: two sprigs with purple and white double flowers, spurred buds and leaves",
+        "w":  642,
+        "h":  1200,
+        "colours":  [
+                        "#bcab97",
+                        "#ae9f64",
+                        "#75663d"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25898/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Aquilegia (Columbine), Aquilegia vulgaris var. plena.jpg"
+    },
+    {
+        "file":  "sweet-violet.webp",
+        "grow":  "sweet-violet-grow.png",
+        "kind":  "plate",
+        "common_name":  "Sweet violet",
+        "subject":  "sweet violet: clump of flowers and heart-shaped leaves, red admiral butterfly (underside) above",
+        "w":  651,
+        "h":  1200,
+        "colours":  [
+                        "#bdb6b7",
+                        "#676540",
+                        "#cabd74"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25821/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Sweet Violet and Red Admiral Butterfly.jpg"
+    },
+    {
+        "file":  "peony.webp",
+        "grow":  "peony-grow.png",
+        "kind":  "plate",
+        "common_name":  "Peony",
+        "subject":  "peony: one deep pink open flower on a stem with a divided leaf, cut stem at bottom",
+        "w":  1033,
+        "h":  1200,
+        "colours":  [
+                        "#ae655b",
+                        "#ce928a",
+                        "#af9f56"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25831/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Peony.jpg"
+    },
+    {
+        "file":  "dog-roses.webp",
+        "grow":  "dog-roses-grow.png",
+        "kind":  "plate",
+        "common_name":  "Dog rose",
+        "subject":  "dog rose: one open and one half-open flower, a bud, leaves, lackey moth caterpillar on the lower-left leaves",
+        "w":  848,
+        "h":  1200,
+        "colours":  [
+                        "#e8bbb4",
+                        "#c88d82",
+                        "#bba04f"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25909/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Two dog roses on a stem and a lackey moth caterpillar.jpg"
+    },
+    {
+        "file":  "periwinkle.webp",
+        "grow":  "periwinkle-grow.png",
+        "kind":  "plate",
+        "common_name":  "Periwinkle",
+        "subject":  "periwinkle: one stem with four blue flowers and paired leaves, cut stem at bottom",
+        "w":  514,
+        "h":  1200,
+        "colours":  [
+                        "#bbbfc9",
+                        "#969aa5",
+                        "#6c775b"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25831/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Periwinkle.jpg"
+    },
+    {
+        "file":  "clove-pinks.webp",
+        "grow":  "clove-pinks-grow.png",
+        "kind":  "plate",
+        "common_name":  "Clove pinks and marigolds",
+        "subject":  "three clove pinks (striped, deep red, pale) and two marigolds (red, yellow seen from behind), each a single cut flower",
+        "w":  737,
+        "h":  1200,
+        "colours":  [
+                        "#9a5c47",
+                        "#7d4138",
+                        "#e2cb73"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25839/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Clove Pinks and Marigold.jpg"
+    },
+    {
+        "file":  "daisy.webp",
+        "grow":  "daisy-grow.png",
+        "kind":  "plate",
+        "common_name":  "Double daisy",
+        "subject":  "double daisy: whole plant with four pink pompom heads, leaf rosette and roots, painted lady butterfly top right (Commons title \u0027Species Rose\u0027 is wrong; V\u0026A O25823 recto is daisies and a painted lady)",
+        "w":  906,
+        "h":  1200,
+        "colours":  [
+                        "#c8aba0",
+                        "#a9a482",
+                        "#ccd0b0"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25823/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Species Rose.jpg"
+    },
+    {
+        "file":  "gilliflower.webp",
+        "grow":  "gilliflower-grow.png",
+        "kind":  "plate",
+        "common_name":  "Gilliflower (stock)",
+        "subject":  "gilliflower (stock): three sprigs with mauve, red and white flowers",
+        "w":  696,
+        "h":  1200,
+        "colours":  [
+                        "#b1807d",
+                        "#985a55",
+                        "#7b805d"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25898/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Gilliflower.jpg"
+    },
+    {
+        "file":  "lavender.webp",
+        "grow":  "lavender-grow.png",
+        "kind":  "plate",
+        "common_name":  "Lavender",
+        "subject":  "lavender: two flowering stems with narrow leaves",
+        "w":  732,
+        "h":  1600,
+        "colours":  [
+                        "#7e7e91",
+                        "#a2a988",
+                        "#6c6f56"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O1136622/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Lavender.jpg"
+    },
+    {
+        "file":  "love-in-a-mist.webp",
+        "grow":  "love-in-a-mist-grow.png",
+        "kind":  "plate",
+        "common_name":  "Love-in-a-mist",
+        "subject":  "love-in-a-mist: one branching stem with pale blue flowers and feathery leaves",
+        "w":  775,
+        "h":  1600,
+        "colours":  [
+                        "#adb7cd",
+                        "#9ca682",
+                        "#767f5e"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O1136620/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Love-in-a-mist.jpg"
+    },
+    {
+        "file":  "scabious.webp",
+        "grow":  "scabious-grow.png",
+        "kind":  "plate",
+        "common_name":  "Field scabious",
+        "subject":  "field scabious: three blue-violet flower heads and a bud on long stems, basal leaves",
+        "w":  782,
+        "h":  1600,
+        "colours":  [
+                        "#7e7f98",
+                        "#adadc1",
+                        "#5c655f"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O1136625/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. The field Scabious.jpg"
+    },
+    {
+        "file":  "larkspur.webp",
+        "grow":  "larkspur-grow.png",
+        "kind":  "plate",
+        "common_name":  "Larkspur",
+        "subject":  "larkspur: one branching stem with mauve spurred flowers and fine leaves",
+        "w":  750,
+        "h":  1600,
+        "colours":  [
+                        "#9f8b89",
+                        "#b7a3a1",
+                        "#b9b077"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25895/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Larkspur.jpg"
+    },
+    {
+        "file":  "cornflower.webp",
+        "grow":  "cornflower-grow.png",
+        "kind":  "plate",
+        "common_name":  "Cornflower",
+        "subject":  "cornflower: three blue flower heads and a bud on branching stems with narrow leaves",
+        "w":  1031,
+        "h":  1600,
+        "colours":  [
+                        "#979a9f",
+                        "#b8bdc1",
+                        "#aea974"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O1136565/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Cornflower.jpg"
+    },
+    {
+        "file":  "cut-poppy-head.webp",
+        "grow":  "cut-poppy-head-grow.png",
+        "kind":  "cutting",
+        "common_name":  "Opium poppy seed head",
+        "subject":  "opium poppy seed head with its stigma crown, short stem",
+        "w":  250,
+        "h":  600,
+        "stem_edge":  "bottom",
+        "colours":  [
+                        "#b2ae77",
+                        "#7d7e51",
+                        "#44482f"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O1136527/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Opium Poppy.jpg"
+    },
+    {
+        "file":  "cut-violet.webp",
+        "grow":  "cut-violet-grow.png",
+        "kind":  "cutting",
+        "common_name":  "Sweet violet",
+        "subject":  "sweet violet: one flower in side view with its curved stalk",
+        "w":  600,
+        "h":  600,
+        "stem_edge":  "left",
+        "colours":  [
+                        "#a999a0",
+                        "#897a80",
+                        "#b3a55e"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25821/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Sweet Violet and Red Admiral Butterfly.jpg"
+    },
+    {
+        "file":  "cut-red-admiral.webp",
+        "grow":  "cut-red-admiral-grow.png",
+        "kind":  "cutting",
+        "common_name":  "Red admiral butterfly",
+        "subject":  "red admiral butterfly, wings open, with its painted grey shadow",
+        "w":  973,
+        "h":  600,
+        "stem_edge":  "none",
+        "colours":  [
+                        "#393e4d",
+                        "#887c81",
+                        "#b6b6b8"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25821/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Daffodils and a Red Admiral Butterfly.jpg"
+    },
+    {
+        "file":  "cut-columbine.webp",
+        "grow":  "cut-columbine-grow.png",
+        "kind":  "cutting",
+        "common_name":  "Double columbine",
+        "subject":  "double columbine: one purple flower head, stalk cut at bottom right",
+        "w":  769,
+        "h":  600,
+        "stem_edge":  "bottom",
+        "colours":  [
+                        "#7c635c",
+                        "#563d38",
+                        "#ccb6ad"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25898/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Aquilegia (Columbine), Aquilegia vulgaris var. plena.jpg"
+    },
+    {
+        "file":  "cut-iris.webp",
+        "grow":  "cut-iris-grow.png",
+        "kind":  "cutting",
+        "common_name":  "German iris",
+        "subject":  "German iris: upper bloom with standards and falls, stem cut at bottom",
+        "w":  576,
+        "h":  600,
+        "stem_edge":  "bottom",
+        "colours":  [
+                        "#b9a5ae",
+                        "#cebec9",
+                        "#f8ebb0"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25834/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. German Iris.jpg"
+    },
+    {
+        "file":  "cut-dog-rose.webp",
+        "grow":  "cut-dog-rose-grow.png",
+        "kind":  "cutting",
+        "common_name":  "Dog rose",
+        "subject":  "dog rose: one open pink flower with stamens, stem cut at bottom left",
+        "w":  649,
+        "h":  600,
+        "stem_edge":  "bottom",
+        "colours":  [
+                        "#f1c7bc",
+                        "#c9947b",
+                        "#c1a959"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25909/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Two dog roses on a stem and a lackey moth caterpillar.jpg"
+    },
+    {
+        "file":  "cut-cyclamen.webp",
+        "grow":  "cut-cyclamen-grow.png",
+        "kind":  "cutting",
+        "common_name":  "Cyclamen",
+        "subject":  "cyclamen: one pink flower on its curving stalk",
+        "w":  417,
+        "h":  600,
+        "stem_edge":  "bottom",
+        "colours":  [
+                        "#ca9f84",
+                        "#a57357",
+                        "#7e4932"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25901/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Cyclamen.jpg"
+    },
+    {
+        "file":  "cut-daffodil.webp",
+        "grow":  "cut-daffodil-grow.png",
+        "kind":  "cutting",
+        "common_name":  "Daffodil",
+        "subject":  "daffodil: one open flower facing out, stalk leaving at bottom left",
+        "w":  485,
+        "h":  600,
+        "stem_edge":  "bottom",
+        "colours":  [
+                        "#f9f0bc",
+                        "#dbcea8",
+                        "#7c7262"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25821/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Daffodils and a Red Admiral Butterfly.jpg"
+    },
+    {
+        "file":  "cut-painted-lady.webp",
+        "grow":  "cut-painted-lady-grow.png",
+        "kind":  "cutting",
+        "common_name":  "Painted lady butterfly",
+        "subject":  "painted lady butterfly, wings open",
+        "w":  979,
+        "h":  600,
+        "stem_edge":  "none",
+        "colours":  [
+                        "#87776d",
+                        "#b4a59b",
+                        "#5f5249"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25823/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Species Rose.jpg"
+    },
+    {
+        "file":  "cut-borage.webp",
+        "grow":  "cut-borage-grow.png",
+        "kind":  "cutting",
+        "common_name":  "Borage",
+        "subject":  "borage: one blue star flower on a hairy stalk",
+        "w":  608,
+        "h":  600,
+        "stem_edge":  "bottom",
+        "colours":  [
+                        "#54729c",
+                        "#3e4f68",
+                        "#75786f"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25901/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Borage.jpg"
+    },
+    {
+        "file":  "cut-periwinkle.webp",
+        "grow":  "cut-periwinkle-grow.png",
+        "kind":  "cutting",
+        "common_name":  "Periwinkle",
+        "subject":  "periwinkle: one five-petalled blue flower, stalk leaving at bottom left",
+        "w":  505,
+        "h":  600,
+        "stem_edge":  "bottom",
+        "colours":  [
+                        "#c6c9cf",
+                        "#91949c",
+                        "#555a43"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25831/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Periwinkle.jpg"
+    },
+    {
+        "file":  "cut-lily-sprig.webp",
+        "grow":  "cut-lily-sprig-grow.png",
+        "kind":  "cutting",
+        "common_name":  "Lily of the valley",
+        "subject":  "lily of the valley: flowering raceme with white bells and buds",
+        "w":  287,
+        "h":  600,
+        "stem_edge":  "bottom",
+        "colours":  [
+                        "#d2c8b8",
+                        "#f2e7ba",
+                        "#b1a078"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O1136430/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Lily of the valley.jpg"
+    },
+    {
+        "file":  "cut-carnation.webp",
+        "grow":  "cut-carnation-grow.png",
+        "kind":  "cutting",
+        "common_name":  "Clove pink",
+        "subject":  "clove pink: one deep red flower on its whole short stem",
+        "w":  367,
+        "h":  600,
+        "stem_edge":  "none",
+        "colours":  [
+                        "#7c3f38",
+                        "#a05849",
+                        "#e1bc9c"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25839/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Clove Pinks and Marigold.jpg"
+    },
+    {
+        "file":  "cut-rose-leaves-caterpillar.webp",
+        "grow":  "cut-rose-leaves-caterpillar-grow.png",
+        "kind":  "cutting",
+        "common_name":  "Lackey moth caterpillar on dog rose leaves",
+        "subject":  "dog rose leaf spray with a lackey moth caterpillar, branch cut at bottom right",
+        "w":  511,
+        "h":  600,
+        "stem_edge":  "right",
+        "colours":  [
+                        "#c1a959",
+                        "#99833e",
+                        "#454127"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25909/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Two dog roses on a stem and a lackey moth caterpillar.jpg"
+    }
+]
