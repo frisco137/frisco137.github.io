@@ -1,5 +1,9 @@
-// Chloris: cuts a piece into notebook pages, scales the pages to the screen,
-// and lets the pressed flowers soak into the paper when they come into view.
+// Chloris. Three ways to see a piece:
+//   /chloris/<piece>/                 reading: one continuous notebook sheet (the public page)
+//   /chloris/<piece>/?tiles           a picker: tap passages (or select words) for an Instagram teaser
+//   /chloris/<piece>/?tiles#p=...     the teaser as 4:5 tiles: a title tile and the chosen passages
+//   (#p=all gives the whole piece as tiles; /chloris/tiles/ is the book-style index, for posts)
+// Pressed flowers soak into the paper as they come into view.
 (function () {
   "use strict";
   var PW = 340, PH = 425, BODY = 325, LH = 25;
@@ -69,7 +73,7 @@
   }
 
   // ---------- a piece ----------
-  function buildPiece(art) {
+  function buildPiece(art, picks) {
     var short = art.dataset.short, no = art.dataset.n, flower = art.dataset.flower;
     var cuts = (art.dataset.cuts || "").split(",").filter(Boolean);
     var verse = art.classList.contains("verse");
@@ -79,9 +83,9 @@
       .then(function (sizes) {
         var plate = sizes[0], cutSizes = sizes.slice(1).filter(Boolean);
         opening(art, short, no, plate);
-        textPages(art, short, verse, cutSizes, R);
+        textPages(art, short, verse, cutSizes, R, picks);
         sides();
-        after(art);
+        after(art, true);
         art.remove();                        // the pages hold the text now (and the footnote ids)
       });
   }
@@ -137,9 +141,9 @@
     }
   }
 
-  function textPages(art, short, verse, cutSizes, R) {
+  function textPages(art, short, verse, cutSizes, R, picks) {
     var src = art.querySelector(".text");
-    var blocks = Array.prototype.slice.call(src.children);
+    var blocks = picks || Array.prototype.slice.call(src.children);
     var notes = {};
     art.querySelectorAll(".footnotes .note").forEach(function (n) { notes["#" + n.id] = n; });
     var fnH2 = art.querySelector(".footnotes h2"), fnAside = art.querySelector(".footnotes .fn-aside");
@@ -260,7 +264,7 @@
 
     function place(b) {
       var c = b.cloneNode(true);
-      if (firstBlock && c.tagName === "P") c.classList.add("first");
+      if (firstBlock && c.tagName === "P" && !c.classList.contains("xs")) c.classList.add("first");
       if (tryPut(c)) { firstBlock = false; return; }
       // the paragraph fits but its footnotes do not: keep the page full and carry the notes over
       var rs0 = refs(c).filter(function (r) { return !placed[r]; });
@@ -271,7 +275,7 @@
       }
       var rest = null;
       if (/^(P|BLOCKQUOTE)$/.test(b.tagName)) {
-        var bb = b.cloneNode(true); if (firstBlock && bb.tagName === "P") bb.classList.add("first");
+        var bb = b.cloneNode(true); if (firstBlock && bb.tagName === "P" && !bb.classList.contains("xs")) bb.classList.add("first");
         rest = splitText(bb);
       } else if (b.classList.contains("stanza")) rest = splitStanza(b);
       if (rest === false) { firstBlock = false; return; }
@@ -309,14 +313,190 @@
     pages.forEach(function (pg, i) { if (i > 0) { var fo = h("div", "folio", String(i + 1)); fo.setAttribute("aria-hidden", "true"); pg.appendChild(fo); } });
   }
 
-  function after(art) {
+  function after(art, tiles) {
     var i = PIECES.findIndex(function (x) { return x.short === art.dataset.short; });
-    var a = h("nav", "after");
+    var a = h("nav", "after"), q = tiles ? "?tiles" : "";
     var prev = PIECES[i - 1], next = PIECES[i + 1];
-    a.innerHTML = '<a href="' + base + '">&larr; contents</a>' +
-      (next ? '<a class="next" href="' + base + next.slug + '/">' + next.n + ' &middot; <i>' + next.short + "</i> &rarr;</a>"
-            : prev ? '<a class="next" href="' + base + PIECES[0].slug + '/">from the start &rarr;</a>' : "");
+    a.innerHTML = '<a href="' + base + (tiles ? "tiles/" : "") + '">&larr; contents</a>' +
+      (next ? '<a class="next" href="' + base + next.slug + "/" + q + '">' + next.n + ' &middot; <i>' + next.short + "</i> &rarr;</a>"
+            : prev ? '<a class="next" href="' + base + PIECES[0].slug + "/" + q + '">from the start &rarr;</a>' : "");
     book.parentNode.insertBefore(a, book.nextSibling);
+  }
+
+  // ---------- reading: the public page, one continuous sheet ----------
+  function cut(name) { return MAN["cut-" + name + ".webp"]; }
+  function buildRead(art) {
+    var short = art.dataset.short, no = art.dataset.n, flower = art.dataset.flower;
+    var cuts = (art.dataset.cuts || "").split(",").filter(Boolean).map(cut).filter(Boolean);
+    var verse = art.classList.contains("verse");
+    var text = art.querySelector(".text"), hd = art.querySelector(".opening");
+    var wide = hd.clientWidth > 480, colW = hd.clientWidth;
+    var LHc = parseFloat(getComputedStyle(text).lineHeight) || 29;
+    var R = rnd(no.length * 977 + short.length * 131), tapes = ["rose", "sage", "blue", ""];
+
+    var run = h("div", "runc", '<a class="home" href="' + base + '">chloris</a><span class="short">' + short + "</span>");
+    run.setAttribute("aria-hidden", "true");
+    book.insertBefore(run, book.firstChild);
+
+    // the opening: the piece's flower, taped in above the title
+    var h1 = hd.querySelector("h1"), len = h1.textContent.length;
+    if (len > 110) h1.classList.add("long"); else if (len > 45) h1.classList.add("mid");
+    hd.querySelector(".when").insertAdjacentHTML("afterbegin", '<span class="no">' + no + "</span>");
+    var pl = MAN[flower + ".webp"];
+    if (pl) {
+      var ht = wide ? 400 : Math.min(330, colW * 1.2), wd = pl.w / pl.h * ht;
+      if (wd > colW * 0.82) { wd = colW * 0.82; ht = pl.h / pl.w * wd; }
+      var fig = h("div", "op-fig"), m = h("div", "mount");
+      m.style.transform = "rotate(-1deg)";
+      m.appendChild(img(FL + pl.file, wd, ht, "plate"));
+      m.appendChild(tape("", "left:" + (wd / 2 - 26) + "px;top:-6px;transform:rotate(-4deg)"));
+      fig.appendChild(m); hd.insertBefore(fig, h1);
+    }
+    hd.appendChild(h("div", "rule"));
+
+    // keep everything on the ruled lines
+    text.querySelectorAll("figure").forEach(function (f) { f.style.height = Math.ceil(f.offsetHeight / LHc) * LHc + "px"; });
+
+    // a pressed flower every few paragraphs (every few stanzas), at the right
+    var blocks = Array.prototype.slice.call(text.children), k = 0;
+    if (cuts.length) for (var i = verse ? 2 : 3; i < blocks.length - 1; i += verse ? 3 : 5) {
+      if (blocks[i].tagName === "FIGURE") continue;
+      var c = cuts[k % cuts.length], maxW = wide ? 128 : 88, hh = (wide ? 128 : 92) + Math.round(R() * 18), ww = c.w / c.h * hh;
+      if (ww > maxW) { ww = maxW; hh = c.h / c.w * ww; }
+      var o = h("figure", "orn-c");
+      o.appendChild(img(FL + c.file, ww, hh));
+      o.appendChild(tape(tapes[k % tapes.length], "left:" + (ww / 2 - 22) + "px;top:" + (hh * 0.42) + "px;transform:rotate(" + (R() * 50 - 25).toFixed(1) + "deg)"));
+      text.insertBefore(o, blocks[i]); k++;
+    }
+
+    // the end: one more flower, then the footnotes
+    var coda = h("div", "coda-c");
+    if (cuts.length) {
+      var c2 = cuts[k % cuts.length], h2 = wide ? 150 : 120, w2 = c2.w / c2.h * h2;
+      if (w2 > 220) { w2 = 220; h2 = c2.h / c2.w * w2; }
+      var m2 = h("div", "mount"); m2.appendChild(img(FL + c2.file, w2, h2));
+      m2.appendChild(tape("rose", "left:" + (w2 / 2 - 24) + "px;top:" + (h2 * 0.55) + "px;transform:rotate(-8deg)"));
+      coda.appendChild(m2);
+    } else coda.innerHTML = '<span class="fleuron" aria-hidden="true">&#10086;</span>';
+    text.parentNode.insertBefore(coda, text.nextSibling);
+
+    // footnotes: tap a number to unfold the note as a slip of paper under its paragraph;
+    // the notes also stay at the end, as written, each with a way back
+    art.querySelectorAll(".footnotes .note").forEach(function (n) {
+      var p = n.querySelector("p"), a = h("a", "back", "&#8617;"); a.href = "#ref-" + n.id; a.setAttribute("aria-label", "back to the text");
+      p.appendChild(doc.createTextNode(" ")); p.appendChild(a);
+    });
+    text.querySelectorAll("a.fnref").forEach(function (a) {
+      var id = a.getAttribute("href").slice(1); a.id = "ref-" + id;
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var open = text.querySelector('.slip[data-for="' + id + '"]');
+        if (open) { open.remove(); return; }
+        var blk = a.closest(".text > *"), note = doc.getElementById(id), sl = h("aside", "slip");
+        sl.dataset.for = id;
+        sl.innerHTML = '<span class="num">' + id.replace(/\D/g, "") + "</span>" + note.querySelector("p").innerHTML;
+        var bk = sl.querySelector(".back"); if (bk) bk.remove();
+        sl.appendChild(tape("", "left:50%;margin-left:-24px;top:-7px;transform:rotate(-3deg)"));
+        sl.addEventListener("click", function (ev) { if (!ev.target.closest("a")) sl.remove(); });
+        blk.parentNode.insertBefore(sl, blk.nextSibling);
+      });
+    });
+    after(art, false);
+  }
+
+  // ---------- the landing page: a few flowers, the title, the contents ----------
+  function buildLanding() {
+    var gar = doc.querySelector(".garland");
+    if (gar) JSON.parse(gar.dataset.items).forEach(function (it) {
+      var c = cut(it[0]); if (!c) return;
+      var hh = it[1], ww = c.w / c.h * hh, m = h("div", "mount");
+      m.style.cssText = "transform:rotate(" + it[2] + "deg);margin:" + it[3];
+      m.appendChild(img(FL + c.file, ww, hh));
+      if (it[4]) m.appendChild(tape(it[4], "left:" + (ww / 2 - 24) + "px;top:" + (hh * 0.5) + "px;transform:rotate(" + (8 - it[2] * 2) + "deg)"));
+      gar.appendChild(m);
+    });
+    doc.querySelectorAll(".toc .thumb").forEach(function (t) {
+      var c = cut(t.dataset.cut); if (!c) return;
+      var hh = 62, ww = c.w / c.h * hh; if (ww > 58) { ww = 58; hh = c.h / c.w * ww; }
+      t.appendChild(img(FL + c.file, ww, hh));
+    });
+  }
+
+  // ---------- tiles: choose the passages for a teaser ----------
+  function rangeAt(b, s, e) {
+    var rg = doc.createRange(), tw = doc.createTreeWalker(b, NodeFilter.SHOW_TEXT), t, n = 0, set = false;
+    while ((t = tw.nextNode())) {
+      var L = t.data.length;
+      if (!set && s <= n + L) { rg.setStart(t, s - n); set = true; }
+      if (set && e <= n + L) { rg.setEnd(t, e - n); return rg; }
+      n += L;
+    }
+    rg.setEnd(b, b.childNodes.length); return rg;
+  }
+  function picksFrom(art, spec) {
+    var blocks = Array.prototype.slice.call(art.querySelector(".text").children), out = [], prev = null;
+    spec.split(",").map(function (x) {
+      var m = /^(\d+)(?::(\d+)-(\d+))?$/.exec(x);
+      return m && { i: +m[1], s: m[2] != null ? +m[2] : null, e: m[3] != null ? +m[3] : null };
+    }).filter(Boolean).sort(function (a, b) { return a.i - b.i || (a.s || 0) - (b.s || 0); }).forEach(function (it) {
+      var b = blocks[it.i]; if (!b) return;
+      var whole = it.s == null, el;
+      if (whole) el = b.cloneNode(true);
+      else {
+        el = b.cloneNode(false); el.appendChild(rangeAt(b, it.s, it.e).cloneContents());
+        var lines = el.querySelectorAll(".l"), head = lines[0] || el, tail = lines[lines.length - 1] || el;
+        if (it.s > 0) { el.classList.add("cont", "xs"); head.insertBefore(doc.createTextNode("\u2026"), head.firstChild); }
+        if (it.e < b.textContent.length) tail.appendChild(doc.createTextNode("\u2026"));
+      }
+      // a row of dots where the teaser skips over text
+      if (prev && !(prev.whole && whole && it.i === prev.i + 1)) out.push(h("div", "gap", "&middot; &middot; &middot;"));
+      out.push(el); prev = { i: it.i, whole: whole };
+    });
+    return out;
+  }
+  function picker(art) {
+    root.classList.add("picking");
+    var text = art.querySelector(".text"), blocks = Array.prototype.slice.call(text.children);
+    blocks.forEach(function (b, i) { b.dataset.i = i; });
+    var sel = {}, ex = [];
+    var bar = h("div", "pickbar",
+      '<span class="msg"></span><span class="btns"><button type="button" class="add">add selected words</button>' +
+      '<button type="button" class="all">whole piece</button><button type="button" class="go">make tiles &rarr;</button></span>');
+    doc.body.appendChild(bar);
+    var msg = bar.querySelector(".msg"), go = bar.querySelector(".go");
+    function upd(note) {
+      var n = Object.keys(sel).length + ex.length;
+      msg.textContent = note || (n ? "title + " + n + (n > 1 ? " passages" : " passage") : "tap passages, or select words and add them");
+      go.disabled = !n;
+    }
+    text.addEventListener("click", function (e) {
+      if (String(getSelection())) return;                     // selecting words, not tapping
+      var b = e.target.closest(".text > *"); if (!b) return;
+      e.preventDefault();
+      var i = b.dataset.i;
+      if (sel[i]) { delete sel[i]; b.classList.remove("picked"); } else { sel[i] = 1; b.classList.add("picked"); }
+      upd();
+    });
+    bar.querySelector(".add").addEventListener("click", function () {
+      var s = getSelection(); if (!s.rangeCount || s.isCollapsed) return upd("select some words first");
+      var r = s.getRangeAt(0), el = function (n) { return (n.nodeType === 1 ? n : n.parentNode).closest(".text > *"); };
+      var b = el(r.startContainer);
+      if (!b || b !== el(r.endContainer)) return upd("select words within one paragraph");
+      var off = function (node, o) { var q = doc.createRange(); q.setStart(b, 0); q.setEnd(node, o); return q.toString().length; };
+      ex.push([+b.dataset.i, off(r.startContainer, r.startOffset), off(r.endContainer, r.endOffset)]);
+      b.classList.add("part"); s.removeAllRanges(); upd();
+    });
+    function open(spec) { location.hash = "p=" + spec; }        // the hashchange reloads into tiles
+    bar.querySelector(".all").addEventListener("click", function () { open("all"); });
+    go.addEventListener("click", function () {
+      open(Object.keys(sel).concat(ex.map(function (x) { return x[0] + ":" + x[1] + "-" + x[2]; })).join(","));
+    });
+    upd();
+  }
+  function tilesBar() {
+    var t = h("div", "tilesbar",
+      '<a href="' + location.pathname + '?tiles">&larr; choose passages</a><span>screenshot each page, then crop to its edges</span>');
+    book.parentNode.insertBefore(t, book);
   }
 
   // ---------- the index: endpapers, herbarium, contents thumbnails, cover ----------
@@ -431,17 +611,24 @@
   function start() {
     doc.body.insertAdjacentHTML("afterbegin", svg);
     book = doc.querySelector(".book");
-    fit();
-    window.addEventListener("resize", fit);
-    var art = book.querySelector("article.piece");
-    var job;
-    if (art) job = buildPiece(art).then(function () { book.classList.add("paged"); });
-    else {
-      pages = Array.prototype.slice.call(book.querySelectorAll(".page")); sides();
-      job = (doc.body.classList.contains("index") ? buildIndex() : Promise.resolve()).then(function () { book.classList.add("paged"); });
-    }
-    job.then(growAll, function () { book.classList.add("paged"); });
+    var art = book.querySelector("article.piece"), job = Promise.resolve();
+    var paged = function () { book.classList.add("paged"); };
+    var wantTiles = /[?&]tiles\b/.test(location.search);
+    var spec = (/[#&]p=([^&]+)/.exec(location.hash) || [])[1];
+    var tiles = function () { root.classList.add("tiles"); fit(); window.addEventListener("resize", fit); };
+    if (!art && root.classList.contains("tiles")) {          // the book-style index, for posts
+      tiles(); pages = Array.prototype.slice.call(book.querySelectorAll(".page")); sides();
+      job = buildIndex().then(paged);
+    } else if (art && wantTiles && spec) {                    // a teaser, as tiles
+      tiles(); tilesBar();
+      job = buildPiece(art, spec === "all" ? null : picksFrom(art, decodeURIComponent(spec))).then(paged);
+    } else if (art && wantTiles) {                            // choosing the passages
+      picker(art); return;
+    } else if (art) buildRead(art);                           // reading
+    else if (doc.body.classList.contains("landing")) buildLanding();
+    job.then(growAll, paged);
   }
+  window.addEventListener("hashchange", function () { if (/[?&]tiles\b/.test(location.search)) location.reload(); });
   var fonts = doc.fonts && doc.fonts.load
     ? Promise.all([doc.fonts.load('16px "EB Garamond"'), doc.fonts.load('italic 16px "EB Garamond"')])
     : Promise.resolve();

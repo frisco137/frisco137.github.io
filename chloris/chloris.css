@@ -1,9 +1,9 @@
 /* Chloris: a commonplace notebook.
-   Every page is a fixed 340 x 425 sheet (4:5, an Instagram portrait post),
-   laid out in px and scaled to the screen with `zoom`, so a page reads and
-   breaks the same on a phone, a laptop, and in a screenshot.
-   chloris.js cuts each piece into pages; without JS the piece reads as one
-   long sheet. */
+   Reading (the public page): each piece is one continuous ruled sheet.
+   Tiles (html.tiles, for Instagram): every page is a fixed 340 x 425 sheet
+   (4:5, a portrait post), laid out in px and scaled to the screen with
+   `zoom`, so a page breaks the same on a phone, a laptop and a screenshot.
+   See chloris.js for how a piece becomes either. */
 
 @font-face {
   font-family: "EB Garamond";
@@ -29,13 +29,20 @@
   --z: 1;
 }
 * { box-sizing: border-box; }
+/* the paper: the research page's texture, washed back to about half its grain */
 html {
+  background-color: #fffdf9;
+  background-image: linear-gradient(rgba(255, 253, 249, 0.5), rgba(255, 253, 249, 0.5)), url("../images/paper-a.webp"), url("../images/paper-b.webp");
+  background-size: auto, 256px 256px, 200px 200px;
+  background-blend-mode: normal, multiply, multiply;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+html.tiles {
   background-color: #ece6da;
   background-image: url("../images/paper-a.webp"), url("../images/paper-b.webp");
   background-size: 256px 256px, 200px 200px;
   background-blend-mode: multiply;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
 }
 body {
   margin: 0;
@@ -49,8 +56,8 @@ body {
 a { color: inherit; text-decoration: none; }
 .sc { font-variant-caps: all-small-caps; letter-spacing: 0.09em; }
 
-/* ---------- the book ---------- */
-.book {
+/* ---------- tiles: the book ---------- */
+.tiles .book {
   zoom: var(--z);
   display: grid;
   grid-template-columns: 340px;
@@ -73,9 +80,9 @@ body.spread .book > .page:first-of-type { grid-column: 2; }
   height: 425px;
   overflow: hidden;
   background-color: #fffdf9;
-  background-image: url("../images/paper-a.webp"), url("../images/paper-b.webp");
-  background-size: 256px 256px, 200px 200px;
-  background-blend-mode: multiply;
+  background-image: linear-gradient(rgba(255, 253, 249, 0.42), rgba(255, 253, 249, 0.42)), url("../images/paper-a.webp"), url("../images/paper-b.webp");
+  background-size: auto, 256px 256px, 200px 200px;
+  background-blend-mode: normal, multiply, multiply;
   box-shadow: 0 0.6px 1px rgba(60, 42, 20, 0.18), 0 10px 22px -14px rgba(60, 42, 20, 0.45);
   font-size: 16px;
   line-height: 25px;
@@ -210,32 +217,150 @@ img.flower, canvas.flower { mix-blend-mode: multiply; user-select: none; -webkit
 .flow .coda { clear: both; text-align: center; padding-top: 14px; }
 .flow .coda .mount { margin: 0 auto; }
 .flow .coda .fleuron { display: block; color: var(--accent); font-size: 24px; line-height: 25px; }
+.flow .gap { text-align: center; color: var(--accent); letter-spacing: 0.3em; }
 
-/* ---------- after the book ---------- */
+/* ---------- after the piece: contents, next ---------- */
 .after {
-  zoom: var(--z);
-  width: 340px; margin: 4px auto 40px; display: flex; justify-content: space-between;
-  font-size: 12.5px; line-height: 18px; color: var(--soft);
+  display: flex; justify-content: space-between; gap: 16px;
+  max-width: calc(36rem + 92px); margin: 0 auto; padding: 8px 20px 56px 40px;
+  font-size: 14px; line-height: 20px; color: var(--soft);
   font-variant-caps: all-small-caps; letter-spacing: 0.12em;
 }
+.tiles .after { zoom: var(--z); width: 340px; max-width: none; padding: 4px 0 40px; font-size: 12.5px; line-height: 18px; }
 body.spread .after { width: 680px; }
 .after a { border-bottom: 1px solid var(--faint); }
 .after a:hover { color: var(--accent); border-color: var(--accent); }
 .after .next { text-align: right; }
-.after i { font-variant-caps: normal; letter-spacing: 0.01em; font-size: 14px; }
+.after i { font-variant-caps: normal; letter-spacing: 0.01em; font-size: 1.12em; }
 
-/* ---------- without JS (or before it runs): one long sheet ---------- */
-.book:not(.paged) article.piece {
-  width: 340px; padding: 40px 22px 40px 34px; background: var(--paper);
-  font-size: 16px; line-height: 25px;
+.tiles .book.paged > article { display: none; }
+.tiles .book:not(.paged) { visibility: hidden; }
+
+/* ---------- reading: one continuous ruled sheet ---------- */
+:root { --lh: 29px; --fs: 17.6px; --ro: 21px; --pl: 40px; --pr: 20px; }
+@media (min-width: 720px) { :root { --lh: 33px; --fs: 20.5px; --ro: 24px; --pl: 76px; --pr: 44px; } }
+html:not(.tiles) main.book {
+  position: relative; max-width: calc(36rem + var(--pl) + var(--pr)); margin: 0 auto;
+  padding: 16px var(--pr) 8px var(--pl); font-size: var(--fs); line-height: var(--lh); min-height: 100vh;
 }
-.book:not(.paged) article.piece p { margin: 0 0 12px; }
-.book:not(.paged) .stanza { margin-bottom: 25px; }
-.book:not(.paged) .l { display: block; }
-.book:not(.paged) .opening h1 { font-style: italic; font-weight: 500; font-size: 24px; line-height: 28px; }
-.book:not(.paged) .footnotes { font-size: 13px; line-height: 18px; color: var(--soft); }
-.book.paged > article { display: none; }
-.js .book:not(.paged) { visibility: hidden; }
+/* the margin rule runs the length of the sheet */
+html:not(.tiles) main.book::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--pl) - 17px); width: 4px; pointer-events: none;
+  border-left: 1px solid var(--margin); border-right: 1px solid var(--margin);
+}
+.runc { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; line-height: 18px; color: var(--muted); margin-bottom: 6px; }
+.runc .home { font-variant-caps: all-small-caps; letter-spacing: 0.18em; }
+.runc .home:hover { color: var(--accent); }
+.runc .short { font-style: italic; }
+
+.piece .opening { padding: 10px 0 var(--lh); }
+.piece .opening .op-fig { display: flex; justify-content: center; margin: 14px 0 26px; }
+.piece .opening h1 { margin: 0; font-weight: 500; font-style: italic; font-size: 32px; line-height: 36px; filter: url(#ink); text-wrap: balance; hyphens: manual; }
+.piece .opening h1.mid { font-size: 26px; line-height: 31px; }
+.piece .opening h1.long { font-size: 22px; line-height: 27px; }
+.piece .opening .when { margin: 10px 0 0; font-size: 13px; line-height: 18px; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.12em; }
+.piece .opening .when .no { color: var(--accent); font-style: italic; font-variant-caps: normal; letter-spacing: 0.04em; margin-right: 0.5em; }
+.piece .opening .rule { width: 46px; margin-top: 22px; border-top: 1px solid var(--margin); }
+@media (min-width: 720px) {
+  .piece .opening h1 { font-size: 42px; line-height: 46px; }
+  .piece .opening h1.mid { font-size: 33px; line-height: 39px; }
+  .piece .opening h1.long { font-size: 27px; line-height: 33px; }
+}
+
+/* the text sits on ruled lines that run out to the edges of the sheet */
+html:not(.tiles) .piece .text {
+  margin: 0 calc(-1 * var(--pr)) 0 calc(-1 * var(--pl)); padding: 0 var(--pr) 0 var(--pl);
+  background: repeating-linear-gradient(to bottom, transparent 0 var(--ro), var(--rule) var(--ro) calc(var(--ro) + 1px), transparent calc(var(--ro) + 1px) var(--lh));
+}
+html:not(.tiles) .text p { margin: 0; hyphens: auto; -webkit-hyphens: auto; }
+html:not(.tiles) .prose .text p { text-indent: 1.4em; }
+html:not(.tiles) .prose .text > p:first-child { text-indent: 0; }
+html:not(.tiles) .prose .text > p:first-child::first-letter { float: left; font-style: italic; font-weight: 500; font-size: calc(var(--lh) * 2.05); line-height: calc(var(--lh) * 1.62); padding: 5px 7px 0 0; margin-left: -2px; color: var(--accent); }
+html:not(.tiles) .text p.alone { text-indent: 0; }
+html:not(.tiles) .text blockquote { margin: 0 0 0 1.2em; font-size: 0.88em; color: var(--soft); position: relative; }
+html:not(.tiles) .text blockquote::before { content: "\201C"; position: absolute; left: -0.6em; top: -1px; color: var(--accent); font-size: 1.5em; }
+html:not(.tiles) .text .stanza { margin: 0 0 var(--lh); }
+html:not(.tiles) .text .stanza:last-child { margin-bottom: 0; }
+html:not(.tiles) .text .l { display: block; padding-left: 1.2em; text-indent: -1.2em; }
+html:not(.tiles) .text a.fnref { color: var(--accent); padding: 0 2px; cursor: pointer; }
+html:not(.tiles) .text figure.slot { margin: 0; padding-top: 8px; }
+html:not(.tiles) .text .slot .frame { height: calc(var(--lh) * 4); }
+html:not(.tiles) .text .slot::before, html:not(.tiles) .text .slot::after { top: calc(var(--lh) * 4 + 3px); }
+html:not(.tiles) .text .slot figcaption { font-size: 0.74em; line-height: 1.45; }
+
+/* pressed flowers in the margin of the text */
+.orn-c { float: right; position: relative; margin: 6px -10px 8px 16px; mix-blend-mode: multiply; shape-outside: margin-box; }
+.orn-c img { display: block; }
+@media (min-width: 720px) { .orn-c { margin-right: -34px; } }
+.coda-c { text-align: center; padding: calc(var(--lh) * 0.6) 0 var(--lh); }
+.coda-c .fleuron { color: var(--accent); font-size: 26px; }
+
+/* a footnote, unfolded: a slip of paper taped in under its paragraph */
+.slip {
+  position: relative; display: block; margin: 10px 4px 14px 10px; padding: 12px 14px 11px;
+  background: #fffdf8; transform: rotate(-0.4deg); cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(120, 90, 50, 0.1), 0 6px 14px -8px rgba(60, 40, 20, 0.4);
+  font-size: 0.8em; line-height: 1.5; color: var(--soft); text-indent: 0;
+}
+.slip .num { color: var(--accent); margin-right: 0.45em; }
+.slip p { display: inline; margin: 0; }
+
+/* the notes, at the end, as written */
+html:not(.tiles) .piece .footnotes { margin: 0 0 calc(var(--lh) * 0.5); padding: 16px 0 0; position: relative; font-size: 0.8em; line-height: 1.55; color: var(--soft); counter-reset: fn; }
+html:not(.tiles) .piece .footnotes::before { content: ""; position: absolute; top: 0; left: 0; width: 64px; border-top: 1px solid var(--faint); }
+html:not(.tiles) .footnotes h2 { display: inline; font: inherit; font-variant-caps: all-small-caps; letter-spacing: 0.12em; color: var(--ink); margin: 0; }
+html:not(.tiles) .footnotes .fn-aside { display: inline; margin: 0 0 0 0.35em; font-style: italic; color: var(--muted); }
+html:not(.tiles) .footnotes .note { display: block; position: relative; padding-left: 1.5em; margin: 0.55em 0 0; counter-increment: fn; hyphens: auto; -webkit-hyphens: auto; }
+html:not(.tiles) .footnotes .note::before { content: counter(fn); position: absolute; left: 0; color: var(--accent); }
+html:not(.tiles) .footnotes .note p { margin: 0; }
+html:not(.tiles) .footnotes .note:target { background: rgba(214, 160, 150, 0.12); }
+.footnotes .back { color: var(--accent); }
+
+/* ---------- the landing page ---------- */
+.landing .cover-c { text-align: center; padding: 26px 0 calc(var(--lh) * 1.2); }
+.landing .garland { display: flex; justify-content: center; align-items: flex-end; min-height: 96px; margin: 0 0 6px; }
+.landing .garland .mount { flex: none; }
+.landing .cover-c h1 { margin: 0; font-style: italic; font-weight: 500; font-size: 68px; line-height: 70px; letter-spacing: -0.01em; filter: url(#ink); }
+.landing .cover-c .sub { margin: 4px 0 0; font-size: 12.5px; line-height: 18px; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.26em; }
+.landing .cover-c .motto { margin: 22px auto 0; max-width: 20em; font-style: italic; font-size: 0.92em; line-height: 1.45; color: var(--soft); }
+@media (min-width: 720px) { .landing .cover-c h1 { font-size: 88px; line-height: 90px; } .landing .garland { min-height: 120px; } }
+.toc {
+  list-style: none; margin: 0 calc(-1 * var(--pr)) 0 calc(-1 * var(--pl)); padding: 0 var(--pr) 0 var(--pl);
+  background: repeating-linear-gradient(to bottom, transparent 0 var(--ro), var(--rule) var(--ro) calc(var(--ro) + 1px), transparent calc(var(--ro) + 1px) var(--lh));
+}
+.toc li { position: relative; padding: 0 64px var(--lh) 0; }
+.toc .no { position: absolute; left: -32px; width: 18px; text-align: right; color: var(--accent); font-style: italic; }
+.toc a { display: block; }
+.toc .t { display: block; font-style: italic; }
+.toc .d { display: block; font-size: 0.68em; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.12em; }
+.toc a:hover .t { color: var(--accent); }
+.toc .thumb { position: absolute; right: -4px; top: 2px; mix-blend-mode: multiply; }
+.landing .colophon { padding: calc(var(--lh) * 0.5) 0 var(--lh); font-size: 0.68em; line-height: 1.5; color: var(--muted); font-style: italic; }
+
+/* ---------- tiles: choosing passages ---------- */
+html.picking .text > * { cursor: pointer; transition: background-color 0.15s ease; }
+html.picking .text > *.picked { background-color: rgba(214, 160, 150, 0.2); box-shadow: -8px 0 0 rgba(214, 160, 150, 0.2), 8px 0 0 rgba(214, 160, 150, 0.2); }
+html.picking .text > *.part { box-shadow: -8px 0 0 rgba(160, 182, 204, 0.45); }
+html.picking main.book { padding-bottom: 120px; }
+.pickbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(253, 251, 246, 0.97);
+  border-top: 1px solid var(--faint); font-size: 15px; line-height: 20px; color: var(--soft);
+}
+.pickbar .msg { font-style: italic; }
+.pickbar .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.pickbar button {
+  font: inherit; font-size: 13.5px; font-variant-caps: all-small-caps; letter-spacing: 0.1em; color: var(--ink);
+  background: #fffdf8; border: 1px solid var(--faint); border-radius: 3px; padding: 6px 10px; cursor: pointer;
+}
+.pickbar button.go { background: var(--ink); color: #fdfbf6; border-color: var(--ink); }
+.pickbar button:disabled { opacity: 0.4; cursor: default; }
+.tilesbar {
+  zoom: var(--z); width: 340px; margin: 10px auto 0; display: flex; justify-content: space-between; gap: 10px;
+  font-size: 11px; line-height: 15px; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.1em;
+}
+body.spread .tilesbar { width: 680px; }
+.tilesbar a { color: var(--ink); border-bottom: 1px solid var(--faint); }
 
 /* ---------- the index ---------- */
 .page.cover { background-color: #fffdf8; }
