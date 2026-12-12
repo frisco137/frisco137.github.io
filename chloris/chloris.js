@@ -47,7 +47,6 @@
   }
   // a small, repeatable shuffle so every visit lays the flowers out the same way
   function rnd(seed) { var s = seed >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
-  function tape(cls, css) { var t = h("i", "tape " + (cls || "")); t.style.cssText = css; return t; }
 
   // ---------- zoom: one page width fills a phone; two pages make a spread on a laptop ----------
   function fit() {
@@ -124,7 +123,6 @@
       var col = h("div", "op-plate"); col.style.cssText = "left:auto;right:12px;top:auto;bottom:34px;width:" + colW + "px;height:" + bh + "px;align-items:flex-end";
       var m2 = h("div", "mount"); m2.style.transform = "rotate(0.8deg)";
       m2.appendChild(img(plate.src, w2, h2, "plate"));
-      m2.appendChild(tape("sage", "left:" + (w2 * 0.5 - 24) + "px;top:" + (h2 * 0.62) + "px;transform:rotate(7deg)"));
       col.appendChild(m2); p.appendChild(col);
       return;
     }
@@ -136,7 +134,6 @@
       var box = h("div", "op-plate"); box.style.height = boxH + "px";
       var m = h("div", "mount"); m.style.transform = "rotate(-1.2deg)";
       m.appendChild(img(plate.src, w, ht, "plate"));
-      m.appendChild(tape("", "left:" + (w * 0.5 - 26) + "px;top:-6px;transform:rotate(-4deg)"));
       box.appendChild(m); p.appendChild(box);
     }
   }
@@ -150,7 +147,6 @@
     var headPlaced = false;
     var p, flow, nbox, placed, count = 0, cutIx = 0, firstBlock = true, pending = [];
     var kind = verse ? "verse" : "prose";
-    var tapes = ["", "rose", "sage", "blue"];
 
     function newPage() {
       p = page("text ruled " + kind);
@@ -167,7 +163,6 @@
         if (ww > 92) { ww = 92; hh = c.h / c.w * ww; }
         var o = h("figure", "orn");
         o.appendChild(img(c.src, ww, hh));
-        o.appendChild(tape(tapes[cutIx % tapes.length], "left:" + (ww / 2 - 22) + "px;top:" + (hh * 0.42) + "px;transform:rotate(" + (R() * 50 - 25).toFixed(1) + "deg)"));
         flow.appendChild(o);
       }
     }
@@ -304,7 +299,6 @@
       if (ww > 200) { ww = 200; hh = c.h / c.w * ww; }
       var coda = h("div", "coda"), m = h("div", "mount");
       m.appendChild(img(c.src, ww, hh));
-      m.appendChild(tape("rose", "left:" + (ww / 2 - 24) + "px;top:" + (hh * 0.55) + "px;transform:rotate(-8deg)"));
       coda.appendChild(m); flow.appendChild(coda);
     } else if (room > 40) {
       var f = h("div", "coda"); f.innerHTML = '<span class="fleuron" aria-hidden="true">&#10086;</span>'; flow.appendChild(f);
@@ -332,13 +326,13 @@
     var text = art.querySelector(".text"), hd = art.querySelector(".opening");
     var wide = hd.clientWidth > 480, colW = hd.clientWidth;
     var LHc = parseFloat(getComputedStyle(text).lineHeight) || 29;
-    var R = rnd(no.length * 977 + short.length * 131), tapes = ["rose", "sage", "blue", ""];
+    var R = rnd(no.length * 977 + short.length * 131);
 
     var run = h("div", "runc", '<a class="home" href="' + base + '">chloris</a><span class="short">' + short + "</span>");
     run.setAttribute("aria-hidden", "true");
     book.insertBefore(run, book.firstChild);
 
-    // the opening: the piece's flower, taped in above the title
+    // the opening: the piece's flower, set above the title
     var h1 = hd.querySelector("h1"), len = h1.textContent.length;
     if (len > 110) h1.classList.add("long"); else if (len > 45) h1.classList.add("mid");
     hd.querySelector(".when").insertAdjacentHTML("afterbegin", '<span class="no">' + no + "</span>");
@@ -349,7 +343,6 @@
       var fig = h("div", "op-fig"), m = h("div", "mount");
       m.style.transform = "rotate(-1deg)";
       m.appendChild(img(FL + pl.file, wd, ht, "plate"));
-      m.appendChild(tape("", "left:" + (wd / 2 - 26) + "px;top:-6px;transform:rotate(-4deg)"));
       fig.appendChild(m); hd.insertBefore(fig, h1);
     }
     hd.appendChild(h("div", "rule"));
@@ -365,7 +358,6 @@
       if (ww > maxW) { ww = maxW; hh = c.h / c.w * ww; }
       var o = h("figure", "orn-c");
       o.appendChild(img(FL + c.file, ww, hh));
-      o.appendChild(tape(tapes[k % tapes.length], "left:" + (ww / 2 - 22) + "px;top:" + (hh * 0.42) + "px;transform:rotate(" + (R() * 50 - 25).toFixed(1) + "deg)"));
       text.insertBefore(o, blocks[i]); k++;
     }
 
@@ -375,7 +367,6 @@
       var c2 = cuts[k % cuts.length], h2 = wide ? 150 : 120, w2 = c2.w / c2.h * h2;
       if (w2 > 220) { w2 = 220; h2 = c2.h / c2.w * w2; }
       var m2 = h("div", "mount"); m2.appendChild(img(FL + c2.file, w2, h2));
-      m2.appendChild(tape("rose", "left:" + (w2 / 2 - 24) + "px;top:" + (h2 * 0.55) + "px;transform:rotate(-8deg)"));
       coda.appendChild(m2);
     } else coda.innerHTML = '<span class="fleuron" aria-hidden="true"></span>';
     text.parentNode.insertBefore(coda, text.nextSibling);
@@ -396,7 +387,6 @@
         sl.dataset.for = id;
         sl.innerHTML = '<span class="num">' + id.replace(/\D/g, "") + "</span>" + note.querySelector("p").innerHTML;
         var bk = sl.querySelector(".back"); if (bk) bk.remove();
-        sl.appendChild(tape("", "left:50%;margin-left:-24px;top:-7px;transform:rotate(-3deg)"));
         sl.addEventListener("click", function (ev) { if (!ev.target.closest("a")) sl.remove(); });
         blk.parentNode.insertBefore(sl, blk.nextSibling);
       });
@@ -407,14 +397,13 @@
   // ---------- the landing page: a few flowers, the title, the contents ----------
   function buildLanding() {
     var gar = doc.querySelector(".garland");
-    // items: [cutting, height, left, top, rotation, tape], laid out on a 320 x 150 box
+    // items: [cutting, height, left, top, rotation, (unused)], laid out on a 320 x 150 box
     var k = gar ? gar.clientWidth / 320 : 1;
     if (gar) JSON.parse(gar.dataset.items).forEach(function (it) {
       var c = cut(it[0]); if (!c) return;
       var hh = it[1] * k, ww = c.w / c.h * hh, m = h("div", "mount");
       m.style.cssText = "left:" + (it[2] * k).toFixed(1) + "px;top:" + (it[3] * k).toFixed(1) + "px;transform:rotate(" + it[4] + "deg)";
       m.appendChild(img(FL + c.file, ww, hh));
-      if (it[5]) m.appendChild(tape(it[5], "left:" + (ww / 2 - 24) + "px;top:" + (hh * 0.55) + "px;transform:rotate(" + (8 - it[4] * 2) + "deg)"));
       gar.appendChild(m);
     });
     doc.querySelectorAll(".toc .thumb").forEach(function (t) {
@@ -541,14 +530,13 @@
         t.appendChild(img(src(c), ww, hh));
       });
 
-      // cover: a loose spray of pressed flowers around the title, held down with tape
+      // cover: a loose spray of pressed flowers around the title
       var spray = doc.querySelector(".cover .spray");
       if (spray) (spray.dataset.items ? JSON.parse(spray.dataset.items) : []).forEach(function (it, k) {
         var c = find(it[0]); if (!c) return;
         var hh = it[3], ww = c.w / c.h * hh;
         var mt = h("div", "mount"); mt.style.cssText = "position:absolute;left:" + it[1] + "px;top:" + it[2] + "px;transform:rotate(" + it[4] + "deg)";
         mt.appendChild(img(src(c), ww, hh));
-        if (it[5]) mt.appendChild(tape(it[5], "left:" + (ww / 2 - 24) + "px;top:" + (hh * (it[6] || 0.5)) + "px;transform:rotate(" + (-it[4] * 2 + 8) + "deg)"));
         spray.appendChild(mt);
       });
     });
