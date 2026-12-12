@@ -76,30 +76,40 @@
 
   .sc { font-variant-caps: all-small-caps; letter-spacing: 0.05em; }
 
-  /* Plate: one botanical watercolour, shown twice on wide screens.
-     The images have a white ground; multiply lays the paint onto our paper.
-     (The blend sits on .plate, which forms its own layer, not on each img.) */
+  /* Plate: one botanical watercolour (Le Moyne's cornflower). The images
+     have a white ground; multiply lays the paint onto our paper. On wide
+     screens the whole plate is also the tailpiece (.plate, below). */
   .plate { display: none; mix-blend-mode: multiply; }
-  .plate img, .plate canvas, .sprig {
+  .plate img, .plate canvas {
     pointer-events: none;
     user-select: none;
     /* the painted stems run off the sheet; let them fade into the paper instead */
     -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 99%);
             mask-image: linear-gradient(to bottom, #000 82%, transparent 99%);
   }
-  .sprig { mix-blend-mode: multiply; }
 
-  /* Header (small sprig shown when there is no room for the plate) */
-  header { position: relative; margin-bottom: 2.6rem; padding-right: 6rem; min-height: 12rem; }
-  .sprig {
-    position: absolute;
-    top: -2.4rem;
-    right: 0;
-    height: 15rem;
-    width: auto;
-    pointer-events: none;
-    user-select: none;
+  /* Header, as on letter paper: a hairline rule closes the name block across
+     the full width, and the top of the plate stands on it at the right, with
+     the lone bloom from the foot of the plate moved up beside the others
+     (images/plate-cornflower-head.webp), its stems running into the rule. */
+  header { position: relative; margin-bottom: 2rem; padding-bottom: 1.4rem; border-bottom: 1px solid var(--rule); }
+  .specimen.headpiece {
+    position: absolute; right: 0; bottom: 0; width: 18rem;
+    aspect-ratio: 1161 / 789; overflow: hidden;
+    mix-blend-mode: multiply; pointer-events: none; user-select: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
   }
+  .headpiece img { display: block; width: 100%; height: auto; }
+
+  /* Growth: water runs up from the roots through the paint, along the
+     stems first, then soaks into leaves and petals (see the script at the
+     end and images/grow-*.png, the arrival time of the water at each
+     pixel). The img stays hidden only while JS is drawing it. */
+  .specimen { position: relative; }
+  .grow .specimen img { visibility: hidden; }
+  .grow .specimen.grown img { visibility: visible; }
+  .specimen canvas { position: absolute; pointer-events: none; }
   /* The name is printed, not typeset on a screen: a heavier cut and an ink
      filter (see the svg at the top of <body>) that gives it a pressed,
      slightly uneven edge and a few starved specks, like the dept. posters. */
@@ -172,56 +182,41 @@
   footer .credit { margin-top: 0.3rem; }
   footer img { width: 4.6rem; height: auto; margin-bottom: -0.3rem; }
 
-  /* Wide screens: the text column is centred, and the one flower appears
-     twice, as in a book: a head-piece of the blooms beside the name, and the
-     whole plate as a tailpiece at the end, rooted at the foot of the page.
-     Both scroll with the text. */
+  /* Tablets and up: the name block and the blooms side by side above the rule */
+  @media (min-width: 601px) {
+    main { max-width: 46rem; }
+    header { height: 10.6rem; padding-bottom: 0; }
+    .specimen.headpiece { width: min(18rem, calc(100% - 26.5rem)); }
+  }
+  /* Wide screens: a wider centred column, and the whole plate again as a
+     tailpiece at the end, in the left margin. Both scroll with the text. */
   @media (min-width: 1100px) {
     .page { position: relative; --col: clamp(50rem, 60vw, 66rem); }   /* main's width; its side padding is 1.6rem */
     .plate { display: block; }
     .plate .specimen { position: absolute; }
     .plate img { display: block; width: 100%; height: auto; }
 
-    /* head-piece, as on letter paper: a hairline rule closes the name block
-       across the full width, and the top of the plate stands on it at the
-       right, with the lone bloom from the foot of the plate moved up beside
-       the others (images/plate-cornflower-head.webp), its stems running down into the rule. */
-    .specimen.head {
-      top: 4.4rem; right: calc(50% - var(--col) / 2 + 1.6rem); width: 18rem;
-      aspect-ratio: 1161 / 789; overflow: hidden;
-      -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
-              mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
-    }
-    .specimen.head img, .specimen.head canvas { -webkit-mask-image: none; mask-image: none; }
-
     /* tailpiece: the whole plate in the left margin beside the last section */
     .specimen.tail { bottom: 0; right: calc(50% + var(--col) / 2 + 2rem); width: min(22rem, calc(50% - var(--col) / 2 - 4.5rem)); }
 
-    /* Growth: water runs up from the roots through the paint, along the
-       stems first, then soaks into leaves and petals (see the script at the
-       end and images/grow-*.png, the arrival time of the water at each
-       pixel). The img stays hidden only while JS is drawing it. */
-    .specimen { position: relative; }
-    .grow .specimen img { visibility: hidden; }
-    .grow .specimen.grown img { visibility: visible; }
-    .plate canvas { position: absolute; pointer-events: none; }
     main { max-width: var(--col); padding-top: 6rem; }
-    header { margin-bottom: 2rem; box-sizing: border-box; height: 10.6rem; border-bottom: 1px solid var(--rule); }
-    header { padding-right: 0; min-height: 0; }
-    .sprig { display: none; }
   }
-  /* Phones: the sprig sits above the name, at the right */
+  /* Phones: the links stack at the left, like the address block of a
+     letterhead, and the blooms stand on the rule beside them */
   @media (max-width: 600px) {
     html { font-size: 14px; }
-    main { padding-top: 1.4rem; }
-    header { padding-right: 3.8rem; min-height: 0; margin-bottom: 2rem; }
-    .sprig { top: -0.4rem; right: -0.4rem; height: 10rem; }
+    main { padding-top: 2.4rem; }
+    header { padding-bottom: 1rem; }
     h1 { font-size: 2.6rem; }
+    .links { flex-direction: column; gap: 0.15rem; margin-top: 0.9rem; }
+    .links li { line-height: 1.45; }
+    .specimen.headpiece { width: min(12.5rem, calc(100% - 7.5rem)); }
     .lead { font-size: 1.06em; }
   }
+  @media (max-width: 360px) { .affil { font-size: 0.88em; letter-spacing: 0.03em; } }
   @media print {
     html { background: #fff; }
-    .sprig, .plate { display: none; }
+    .headpiece, .plate { display: none; }
     .page { display: block; }
     body { font-size: 11pt; }
     main { padding: 0; }
@@ -249,13 +244,12 @@
 </svg>
 <div class="page">
 <aside class="plate" aria-hidden="true">
-  <div class="specimen head" data-dur="2000"><img src="images/plate-cornflower-head.webp" alt="" width="1161" height="789"></div>
   <div class="specimen tail"><img src="images/plate-cornflower.webp" alt="" width="1031" height="1600"></div>
 </aside>
 <main>
 
 <header>
-  <img class="sprig" src="images/plate-cornflower.webp" alt="" width="1031" height="1600">
+  <div class="specimen headpiece" data-dur="2000" aria-hidden="true"><img src="images/plate-cornflower-head.webp" alt="" width="1161" height="789"></div>
   <h1>Srijan Tiwari</h1>
   <p class="affil sc">Electrical Engineering &middot; IIT&nbsp;Roorkee</p>
   <ul class="links sc">
