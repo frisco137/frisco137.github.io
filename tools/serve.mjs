@@ -1,5 +1,6 @@
 // Local preview with live reload. No dependencies.
 //   node tools/serve.mjs        then open http://localhost:4000
+//                               Chloris on a phone screen: http://localhost:4000/phone
 // PLAIN=1 PORT=4001 node tools/serve.mjs   serves the page exactly as published (no reload, no switch)
 // Saving any file in the site reloads the open browser tab.
 import http from "node:http";
@@ -56,6 +57,12 @@ http.createServer((req, res) => {
     res.write(": connected\n\n");
     clients.add(res);
     req.on("close", () => clients.delete(res));
+    return;
+  }
+  // /phone: Chloris inside phone-sized frames (tools/phone.html), local only
+  if (url === "/phone" || url === "/phone/") {
+    res.writeHead(200, { "Content-Type": types[".html"], "Cache-Control": "no-store" });
+    res.end(fs.readFileSync(path.join(root, "tools", "phone.html")));
     return;
   }
   let file = path.join(root, url);
