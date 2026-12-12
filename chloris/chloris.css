@@ -255,6 +255,10 @@ html:not(.tiles) .text figure.slot { margin: 0; padding-top: 8px; }
 html:not(.tiles) .text .slot .frame { height: calc(var(--lh) * 4); }
 html:not(.tiles) .text .slot::before, html:not(.tiles) .text .slot::after { top: calc(var(--lh) * 4 + 3px); }
 html:not(.tiles) .text .slot figcaption { font-size: 0.74em; line-height: 1.45; }
+/* a caption whose picture is left out for now: just the words, small and italic */
+.nopic figcaption { font-size: 12.4px; line-height: 17px; font-style: italic; color: var(--muted); }
+html:not(.tiles) .text figure.nopic { margin: 0; }
+html:not(.tiles) .text .nopic figcaption { font-size: 0.74em; line-height: 1.45; }
 
 /* pressed flowers in the margin of the text */
 .orn-c { float: right; position: relative; margin: 6px -10px 8px 16px; mix-blend-mode: multiply; shape-outside: margin-box; }
