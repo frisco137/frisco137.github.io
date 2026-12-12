@@ -392,10 +392,16 @@
   // ---------- the landing page: a few flowers, the title, the contents ----------
   function buildLanding() {
     var gar = doc.querySelector(".garland");
-    // items: [cutting, height, left, top, rotation, (unused)], laid out on a 320 x 150 box
+    // items: [cutting or plate name, height, left, top, rotation, (unused)], laid out on a
+    // 320-wide box, 150 tall unless data-h says otherwise. ?garland=<json> overrides (for previews):
+    // either an items array or {"h": box height, "items": [...]}.
     var k = gar ? gar.clientWidth / 320 : 1;
-    if (gar) JSON.parse(gar.dataset.items).forEach(function (it) {
-      var c = cut(it[0]); if (!c) return;
+    var spec = gar && { h: +gar.dataset.h || 150, items: JSON.parse(gar.dataset.items) };
+    var gq = /[?&]garland=([^&]+)/.exec(location.search);
+    if (gar && gq) { var o = JSON.parse(decodeURIComponent(gq[1])); spec = Array.isArray(o) ? { h: 150, items: o } : { h: o.h || 150, items: o.items }; }
+    if (gar) gar.style.height = (spec.h * k).toFixed(1) + "px";
+    if (gar) spec.items.forEach(function (it) {
+      var c = cut(it[0]) || MAN[it[0] + ".webp"]; if (!c) return;
       var hh = it[1] * k, ww = c.w / c.h * hh, m = h("div", "mount");
       m.style.cssText = "left:" + (it[2] * k).toFixed(1) + "px;top:" + (it[3] * k).toFixed(1) + "px;transform:rotate(" + it[4] + "deg)";
       m.appendChild(img(FL + c.file, ww, hh));
