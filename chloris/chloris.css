@@ -340,7 +340,10 @@ html:not(.tiles) .landing main.book { max-width: calc(31rem + var(--pl) + var(--
 .landing .garland .mount { position: absolute; }
 .landing .cover-c h1 { margin: 0; font-style: italic; font-weight: 500; font-size: 72px; line-height: 74px; letter-spacing: -0.01em; filter: url(#ink); }
 .landing .cover-c .sub { margin: 6px 0 0; font-size: 12.5px; line-height: 18px; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.3em; }
-.landing .cover-c .motto { margin: 30px auto 0; max-width: 25em; text-wrap: balance; font-style: italic; font-size: 0.95em; line-height: 1.5; color: var(--soft); }
+/* the bio: two paragraphs, set flush left (long lines read badly centred) under the centred name */
+.landing .cover-c .motto { margin: 30px auto 0; max-width: 25em; text-align: left; font-style: italic; font-size: 0.95em; line-height: 1.55; color: var(--soft); }
+.landing .cover-c .motto p { margin: 0; text-wrap: pretty; hyphens: auto; }
+.landing .cover-c .motto p + p { margin-top: 0.9em; }
 @media (min-width: 720px) {
   .landing .garland { width: 420px; height: 197px; }
   .landing .cover-c { padding-top: 52px; }

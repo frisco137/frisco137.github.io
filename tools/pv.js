@@ -160,7 +160,7 @@
 
   // the panel: only in a top-level window, and not in screenshots (?still)
   let mark = null;
-  if (window !== top || /[?&]still\b/.test(location.search)) return;
+  if (window !== top || /[?&]still\b/.test(location.search) || /\/tools\/garlands/.test(location.pathname)) return;
   const box = document.createElement("div");
   box.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:99;max-width:min(600px,calc(100vw - 28px));max-height:75vh;overflow:auto;" +
     "font:13px/1.4 system-ui,sans-serif;color:#333;background:rgba(255,255,255,.97);border:1px solid #ccc;" +

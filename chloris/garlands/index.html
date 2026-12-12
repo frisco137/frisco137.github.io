@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chloris: which flowers?</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../chloris.css">
+<style>
+  /* a picker for the cover's flower arrangement: one at a time, above the name */
+  body { margin: 0; }
+  .pick { max-width: 560px; margin: 0 auto; padding: 22px 18px 60px; text-align: center; }
+  .ask { margin: 0; font-size: 15px; color: var(--muted); }
+  .stage { padding: 40px 0 0; min-height: 360px; }
+  .garland { position: relative; width: 320px; margin: 0 auto -8px; }
+  .garland .mount { position: absolute; }
+  .stage h1 { margin: 0; font-family: "IM Fell English", Georgia, serif; font-style: italic; font-weight: 400; font-size: 72px; line-height: 74px; }
+  .which { margin: 26px 0 4px; font-size: 15px; color: var(--soft); }
+  .which b { font-weight: 600; color: var(--ink); margin-right: 0.4em; font-size: 20px; letter-spacing: 0.04em; }
+  .nav { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 14px 0 22px; }
+  .nav button, .codes button { font: inherit; cursor: pointer; border: 1px solid var(--faint); background: #fff; color: var(--ink); border-radius: 8px; }
+  .nav button { font-size: 18px; padding: 6px 16px; }
+  .codes { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .codes button { font-size: 14px; padding: 5px 10px; min-width: 48px; }
+  .codes button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .hint { margin-top: 22px; font-size: 13px; color: var(--muted); font-style: italic; }
+  @media (min-width: 720px) {
+    .garland { width: 420px; }
+    .stage h1 { font-size: 96px; line-height: 96px; }
+  }
+</style>
+</head>
+<body>
+<main class="pick">
+  <p class="ask">which flowers should sit above the name?</p>
+  <div class="stage"><div class="garland" aria-hidden="true"></div><h1>Chloris</h1></div>
+  <p class="which"></p>
+  <div class="nav"><button class="prev" aria-label="previous">&larr;</button><button class="next" aria-label="next">&rarr;</button></div>
+  <div class="codes"></div>
+  <p class="hint">swipe, tap a code, or use the arrow keys. tell srijan the one you like.</p>
+</main>
+<script>
+(function () {
+  var OPTIONS = [{"id":"now","name":"the current one","h":150,"items":[["columbine",56,12,84,-20],["iris",100,68,18,-7],["dog-rose",76,150,26,9],["red-admiral",26,204,0,16],["poppy-head",70,246,44,18],["violet",40,270,100,14]]},{"id":"a1","name":"Title-page garland","h":172,"items":[["rose-leaves-caterpillar",50,0,170,-62],["dog-rose",66,-1,117,-44],["iris",104,44,54,-11],["daffodil",80,114,50,-6],["borage",58,170,68,10],["violet",50,215,86,28],["cyclamen",60,254,103,46],["lily-sprig",80,276,128,116],["red-admiral",28,264,56,20]]},{"id":"a2","name":"Rose knot","h":144,"items":[["larkspur",200,32,-7,-112],["love-in-a-mist",212,182,-9,108],["violet",44,82,36,-30],["periwinkle",44,202,36,44],["dog-rose",68,125,4,0],["painted-lady",26,244,2,14]]},{"id":"b1","name":"Laid Stems","h":175,"items":[["love-in-a-mist",205,56.8,-31.8,41],["larkspur",245,125.5,-47.6,67],["columbine",48,4,90,-16],["dog-rose",78,30,92,-8],["violet",40,0,126,6],["painted-lady",20,288,2,20]]},{"id":"b2","name":"Foxglove Laid Down","h":150,"items":[["foxglove",230,89.3,-43.8,-65],["iris",84,240,52,6],["daffodil",42,296,98,36],["violet",40,214,104,-8],["red-admiral",18,10,24,-16]]},{"id":"c1","name":"Herbarium arch","h":180,"items":[["dog-rose",80,-9.3,98.9,-51],["borage",48,39.8,65.7,-26],["daffodil",78,79,14.3,-21],["red-admiral",27,138.1,6.5,14],["periwinkle",66,183.9,21.4,15],["violet",46,229.3,62.7,27],["iris",80,256.1,105,48]]},{"id":"c2","name":"Herbarium sheet","h":190,"items":[["lily-of-the-valley",168,6.2,20,-9],["violet",48,90,26,-26],["dog-rose",68,123.2,110,5],["red-admiral",26,184.9,19,18],["scabious",178,228.5,11,12]]},{"id":"d1","name":"Nosegay","h":205,"items":[["larkspur",200,63.7,-0.6,-24.7],["scabious",186,152.2,12.9,29.9],["iris",104,113.9,12.9,6.4],["lily-sprig",84,246.2,74.2,42.6],["cyclamen",60,39.7,86.3,-43],["dog-rose",64,62.9,111.3,-71],["columbine",56,168.7,110.3,70.7],["violet",44,189,158.6,-57.2],["borage",40,55.9,155,-83.6]]},{"id":"d2","name":"Hedgerow Posy","h":205,"items":[["foxglove",196,111.6,2.1,-5.6],["love-in-a-mist",186,171.9,21.6,24.5],["poppy-head",88,90,63.3,-27.9],["lily-sprig",74,248.6,93.7,50.2],["dog-rose",56,67.5,123.2,-78.7],["borage",38,194.5,151.2,38.2],["painted-lady",26,48.8,13,-12.9]]},{"id":"e1","name":"The blue border","h":200,"items":[["foxglove",170,45.7,33.7,-4],["larkspur",200,75.5,0,-1],["scabious",156,125.6,41.6,2],["cornflower",122,165.6,75.8,3],["lavender",142,215.8,56.2,3],["borage",24,102.7,174,0],["periwinkle",28,148.2,169.4,-4],["dog-rose",32,255.3,166,0],["painted-lady",24,262.4,32,-10]]},{"id":"e2","name":"Garden gate","h":190,"items":[["foxglove",184,23.3,10.2,-2],["love-in-a-mist",122,100.7,67.4,1],["cyclamen",43,132.3,145.2,-5],["periwinkle",34,172.7,154.8,4],["lily-sprig",68,202.8,120.1,3],["larkspur",190,214.9,-0.1,2],["red-admiral",22,164.2,47,-10]]},{"id":"f1","name":"Foxglove and larkspur","h":200,"items":[["foxglove",200,46,-4,27],["larkspur",200,195,-16,-24],["dog-rose",62,19,147,-2],["periwinkle",40,79,169,24],["daffodil",64,208,144,-22],["violet",52,244,150,4],["painted-lady",20,140,20,4]]},{"id":"f2","name":"Cornflower and briar","h":160,"items":[["cornflower",172,31,-20,27],["dog-roses",170,189,-1,-29],["iris",80,-1,92,4],["periwinkle",50,270,127,-14],["painted-lady",21,159,12,-6]]}];
+  var FL = "../flowers/", MAN = {}, cur = 0;
+  var gar = document.querySelector(".garland"), which = document.querySelector(".which"), codes = document.querySelector(".codes");
+  function show(i) {
+    cur = (i + OPTIONS.length) % OPTIONS.length;
+    var o = OPTIONS[cur], k = gar.clientWidth / 320;
+    gar.innerHTML = ""; gar.style.height = (o.h * k).toFixed(1) + "px";
+    o.items.forEach(function (it) {
+      var c = MAN["cut-" + it[0] + ".webp"] || MAN[it[0] + ".webp"]; if (!c) return;
+      var hh = it[1] * k, ww = c.w / c.h * hh, m = document.createElement("div");
+      m.className = "mount";
+      m.style.cssText = "left:" + (it[2] * k).toFixed(1) + "px;top:" + (it[3] * k).toFixed(1) + "px;transform:rotate(" + it[4] + "deg)";
+      var im = new Image(); im.src = FL + c.file; im.alt = ""; im.className = "flower";
+      if (c.stem_edge && c.stem_edge !== "none") im.classList.add("stem-" + c.stem_edge);
+      im.width = Math.round(ww); im.height = Math.round(hh);
+      m.appendChild(im); gar.appendChild(m);
+    });
+    which.innerHTML = "<b>" + o.id.toUpperCase() + "</b>" + o.name;
+    codes.querySelectorAll("button").forEach(function (b, j) { b.classList.toggle("on", j === cur); });
+    history.replaceState(null, "", "#" + o.id);
+  }
+  OPTIONS.forEach(function (o, i) {
+    var b = document.createElement("button"); b.textContent = o.id.toUpperCase(); b.onclick = function () { show(i); }; codes.appendChild(b);
+  });
+  document.querySelector(".prev").onclick = function () { show(cur - 1); };
+  document.querySelector(".next").onclick = function () { show(cur + 1); };
+  addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
+  var x0 = null;
+  addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener("touchend", function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+  addEventListener("resize", function () { show(cur); });
+  fetch(FL + "manifest.json").then(function (r) { return r.json(); }).then(function (m) {
+    m.forEach(function (e) { MAN[e.file] = e; });
+    var start = OPTIONS.findIndex(function (o) { return "#" + o.id === location.hash; });
+    show(start < 0 ? 0 : start);
+    // fetch every option's images up front so switching is instant
+    OPTIONS.forEach(function (o) { o.items.forEach(function (it) { var c = MAN["cut-" + it[0] + ".webp"] || MAN[it[0] + ".webp"]; if (c) new Image().src = FL + c.file; }); });
+  });
+})();
+</script>
+</body>
+</html>
