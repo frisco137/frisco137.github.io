@@ -34,7 +34,7 @@
 /* the paper: the "lightest neutral" paper (preview option 6), washed back to about half its grain */
 html {
   background-color: #ffffff;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), url("paper/neutral-a.webp"), url("paper/neutral-b.webp");
+  background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), url("../images/paper-neutral-a.webp"), url("../images/paper-neutral-b.webp");
   background-size: auto, 256px 256px, 200px 200px;
   background-blend-mode: normal, multiply, multiply;
   -webkit-text-size-adjust: 100%;
@@ -42,7 +42,7 @@ html {
 }
 html.tiles {
   background-color: #e4e4e1;
-  background-image: url("paper/neutral-a.webp"), url("paper/neutral-b.webp");
+  background-image: url("../images/paper-neutral-a.webp"), url("../images/paper-neutral-b.webp");
   background-size: 256px 256px, 200px 200px;
   background-blend-mode: multiply;
 }
@@ -82,7 +82,7 @@ body.spread .book > .page:first-of-type { grid-column: 2; }
   height: 425px;
   overflow: hidden;
   background-color: #ffffff;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.42)), url("paper/neutral-a.webp"), url("paper/neutral-b.webp");
+  background-image: linear-gradient(rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.42)), url("../images/paper-neutral-a.webp"), url("../images/paper-neutral-b.webp");
   background-size: auto, 256px 256px, 200px 200px;
   background-blend-mode: normal, multiply, multiply;
   box-shadow: 0 0.6px 1px rgba(60, 42, 20, 0.18), 0 10px 22px -14px rgba(60, 42, 20, 0.45);

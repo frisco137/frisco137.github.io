@@ -16,38 +16,7 @@ const types = {
   ".png": "image/png", ".jpg": "image/jpeg", ".pdf": "application/pdf",
   ".woff2": "font/woff2", ".woff": "font/woff", ".txt": "text/plain; charset=utf-8",
 };
-const reloadScript =
-  '<script>new EventSource("/__reload").onmessage=()=>location.reload()</script>' +
-  // Preview-only paper switcher (never part of the published page).
-  // Click an option at the bottom right, or press 1-6. The choice survives reloads.
-  `<script>(() => {
-  const warm = 'url("tools/preview/paperW-a.webp"), url("tools/preview/paperW-b.webp")';
-  const neutral = 'url("tools/preview/paperN-a.webp"), url("tools/preview/paperN-b.webp")';
-  const lightWarm = 'url("tools/preview/paperLW-a.webp"), url("tools/preview/paperLW-b.webp")';
-  const lightNeutral = 'url("tools/preview/paperLN-a.webp"), url("tools/preview/paperLN-b.webp")';
-  const papers = [
-    ["cream", "#fdf7ed", warm],
-    ["warm white", "#fffcf5", warm],
-    ["neutral off-white", "#fdfdfa", neutral],
-    ["paper white", "#ffffff", neutral],
-    ["lightest warm", "#fffdf9", lightWarm],
-    ["lightest neutral", "#ffffff", lightNeutral],
-  ];
-  const bar = document.createElement("div");
-  bar.style.cssText = "position:fixed;right:1rem;bottom:1rem;z-index:9;font:13px/1.6 system-ui,sans-serif;" +
-    "background:rgba(255,255,255,.9);border:1px solid #cdc3b2;border-radius:6px;padding:.35rem .6rem;color:#5a5248";
-  const set = (i) => {
-    const h = document.documentElement.style;
-    h.backgroundColor = papers[i][1]; h.backgroundImage = papers[i][2];
-    localStorage.setItem("paper", i);
-    bar.querySelectorAll("a").forEach((a, j) => { a.style.fontWeight = j === i ? "600" : "400"; a.style.color = j === i ? "#1c1814" : "#857b6e"; });
-  };
-  bar.innerHTML = "preview paper: " + papers.map((p, i) => '<a href="#" data-i="' + i + '" style="text-decoration:none">' + (i + 1) + " " + p[0] + "</a>").join(" &middot; ");
-  bar.addEventListener("click", (e) => { const i = e.target.dataset && e.target.dataset.i; if (i != null) { e.preventDefault(); set(+i); } });
-  addEventListener("keydown", (e) => { const n = +e.key; if (n >= 1 && n <= papers.length) set(n - 1); });
-  document.body.appendChild(bar);
-  set(Math.min(+(localStorage.getItem("paper") || 4), papers.length - 1));
-})();</script>`;
+const reloadScript = '<script>new EventSource("/__reload").onmessage=()=>location.reload()</script>';
 const clients = new Set();
 
 http.createServer((req, res) => {
@@ -72,9 +41,7 @@ http.createServer((req, res) => {
     if (err) { res.writeHead(404, { "Content-Type": "text/plain" }).end("404 " + url); return; }
     const ext = path.extname(file).toLowerCase();
     res.writeHead(200, { "Content-Type": types[ext] || "application/octet-stream", "Cache-Control": "no-store" });
-    // Chloris pages get only the live reload, not the research page's paper switch
-    const inject = url.startsWith("/chloris") ? '<script>new EventSource("/__reload").onmessage=()=>location.reload()</script>' : reloadScript;
-    res.end(ext === ".html" && !process.env.PLAIN ? data.toString().replace("</body>", inject + "</body>") : data);
+    res.end(ext === ".html" && !process.env.PLAIN ? data.toString().replace("</body>", reloadScript + "</body>") : data);
   });
 }).listen(port, "127.0.0.1", () => console.log(`preview: http://localhost:${port}  (Ctrl+C to stop)`));
 

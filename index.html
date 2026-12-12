@@ -24,23 +24,22 @@
   }
 
   :root {
-    --paper: #fcfaf6;                 /* lightest warm white */
-    --ink: #1c1814;                   /* printing ink: near-black, warm */
-    --soft: #5a5248;
-    --muted: #857b6e;
-    --rule: #cdc3b2;
-    --accent: #9a5f55;
+    --paper: #fcfcfb;                 /* lightest neutral white */
+    --ink: #1a1a1d;                   /* printing ink: near-black, neutral */
+    --soft: #4e4e55;
+    --muted: #7a7a82;
+    --rule: #cbcdd2;
+    --accent: #2f4a6d;                /* blue-black fountain-pen ink */
   }
   * { box-sizing: border-box; }
   html {
     font-size: 15px;
     /* Real paper: the tooth of the sheet Le Moyne painted on, high-passed so
        no stains remain, as two tiles of different sizes so the repeat never
-       lines up. The tiles average 0.995 each, so the base colour is set a
-       touch lighter (about --paper / 0.99) to land on --paper. The texture scrolls
+       lines up. The tiles are neutral (no warm cast), on plain white. The texture scrolls
        with the page, under the ink. */
-    background-color: #fffdf9;
-    background-image: url("images/paper-a.webp"), url("images/paper-b.webp");
+    background-color: #ffffff;
+    background-image: url("images/paper-neutral-a.webp"), url("images/paper-neutral-b.webp");
     background-size: 256px 256px, 200px 200px;
     background-blend-mode: multiply;
     -webkit-text-size-adjust: 100%;
