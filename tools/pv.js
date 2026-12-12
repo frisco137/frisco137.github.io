@@ -39,6 +39,7 @@
   // for this preview only; the one chosen gets self-hosted like EB Garamond.
   const TYPES = [
     ["EB Garamond (published)", null],
+    ["§book serifs"],
     ["Crimson Pro", "Crimson Pro", "Crimson+Pro:ital,wght@0,400;0,600;1,400;1,500"],
     ["Crimson Text", "Crimson Text", "Crimson+Text:ital,wght@0,400;0,600;1,400"],
     ["Cardo", "Cardo", "Cardo:ital,wght@0,400;0,700;1,400"],
@@ -51,24 +52,39 @@
     ["Fraunces", "Fraunces", "Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500"],
     ["Besley", "Besley", "Besley:ital,wght@0,400;0,600;1,400;1,500"],
     ["Young Serif", "Young Serif", "Young+Serif"],
+    ["§handwritten"],
+    ["Caveat", "Caveat", "Caveat:wght@400;500", 1],
+    ["Kalam", "Kalam", "Kalam", 1],
+    ["Patrick Hand", "Patrick Hand", "Patrick+Hand", 1],
+    ["Shadows Into Light", "Shadows Into Light", "Shadows+Into+Light", 1],
+    ["§pencil"],
+    ["Reenie Beanie", "Reenie Beanie", "Reenie+Beanie", 1],
+    ["Nothing You Could Do", "Nothing You Could Do", "Nothing+You+Could+Do", 1],
+    ["Waiting for the Sunrise", "Waiting for the Sunrise", "Waiting+for+the+Sunrise", 1],
+    ["§old print"],
+    ["IM Fell English", "IM Fell English", "IM+Fell+English:ital@0;1"],
+    ["IM Fell DW Pica", "IM Fell DW Pica", "IM+Fell+DW+Pica:ital@0;1"],
+    ["Sorts Mill Goudy", "Sorts Mill Goudy", "Sorts+Mill+Goudy:ital@0;1"],
+    ["Goudy Bookletter", "Goudy Bookletter 1911", "Goudy+Bookletter+1911", 1],
+    ["Old Standard", "Old Standard TT", "Old+Standard+TT:ital,wght@0,400;0,700;1,400"],
   ];
   // titles only (the cover name and each piece's title); [name, family, spec, always upright?]
   const TITLES = [
     ["same as text", null],
-    // handwritten
+    ["§handwritten"],
     ["Caveat", "Caveat", "Caveat:wght@500", 1],
     ["Kalam", "Kalam", "Kalam", 1],
     ["Patrick Hand", "Patrick Hand", "Patrick+Hand", 1],
     ["Shadows Into Light", "Shadows Into Light", "Shadows+Into+Light", 1],
     ["Nanum Pen", "Nanum Pen Script", "Nanum+Pen+Script", 1],
-    // pencil
+    ["§pencil"],
     ["Reenie Beanie", "Reenie Beanie", "Reenie+Beanie", 1],
     ["Waiting for the Sunrise", "Waiting for the Sunrise", "Waiting+for+the+Sunrise", 1],
     ["Nothing You Could Do", "Nothing You Could Do", "Nothing+You+Could+Do", 1],
     ["Cedarville Cursive", "Cedarville Cursive", "Cedarville+Cursive", 1],
     ["La Belle Aurore", "La Belle Aurore", "La+Belle+Aurore", 1],
     ["Homemade Apple", "Homemade Apple", "Homemade+Apple", 1],
-    // old print
+    ["§old print"],
     ["IM Fell English", "IM Fell English", "IM+Fell+English:ital@0;1"],
     ["IM Fell DW Pica", "IM Fell DW Pica", "IM+Fell+DW+Pica:ital@0;1"],
     ["IM Fell Double Pica", "IM Fell Double Pica", "IM+Fell+Double+Pica:ital@0;1"],
@@ -83,7 +99,7 @@
   const isChloris = /^\/chloris/.test(location.pathname);
   const isHost = document.documentElement.hasAttribute("data-pv-host");   // the /phone page itself
   const ROWS = [["links", "pv:link2", LINKS], ["accent", "pv:accent2", ACCENTS]];
-  if (isChloris || isHost) ROWS.push(["text", "pv:type2", TYPES], ["titles", "pv:title2", TITLES], ["italics", "pv:slant", SLANTS]);
+  if (isChloris || isHost) ROWS.push(["text", "pv:type3", TYPES], ["titles", "pv:title3", TITLES], ["italics", "pv:slant", SLANTS]);
   const loaded = {};
   function font(spec) {
     if (!spec || loaded[spec]) return; loaded[spec] = 1;
@@ -111,7 +127,7 @@
     if (!a[1]) ["--accent", "--margin", "--wash"].forEach((v) => s.removeProperty(v));
     else { s.setProperty("--accent", a[1]); s.setProperty("--margin", a[2]); s.setProperty("--wash", a[3]); }
     if (!isChloris) return;
-    const ty = TYPES[get("pv:type2", TYPES.length)], ti = TITLES[get("pv:title2", TITLES.length)], up = SLANTS[get("pv:slant", SLANTS.length)][1];
+    const ty = TYPES[get("pv:type3", TYPES.length)], ti = TITLES[get("pv:title3", TITLES.length)], up = SLANTS[get("pv:slant", SLANTS.length)][1];
     font(ty[2]); font(ti[2]);
     let st = document.getElementById("pv-type");
     if (!st) { st = document.createElement("style"); st.id = "pv-type"; document.head.appendChild(st); }
@@ -141,6 +157,7 @@
     const r = document.createElement("div");
     r.style.cssText = "display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:6px 0";
     r.innerHTML = `<span style="width:52px;color:#777">${label}</span>` + list.map((it, i) => {
+      if (it[0][0] === "§") return `<span style="flex-basis:100%;height:0"></span><span style="color:#999;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin:4px 4px 0 56px">${it[0].slice(1)}</span>`;
       const sw = label === "links" || label === "accent";
       const c = !sw ? null : it[1] && it[1] !== "currentColor" ? it[1] : (label === "links" && it[2]) || null;
       if (!sw && it[2]) font(it[2]);
