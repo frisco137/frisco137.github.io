@@ -404,7 +404,7 @@
       coda.appendChild(m2);
     } else coda.innerHTML = '<span class="fleuron" aria-hidden="true"></span>';
     text.parentNode.insertBefore(coda, text.nextSibling);
-    if (me) { var lab = label(me); coda.parentNode.insertBefore(lab, coda.nextSibling); pressOnReach(me, lab); bookmark(me, text); }
+    if (me) { pressOnReach(me, coda); bookmark(me, text); }
 
     // footnotes: tap a number to unfold the note as a slip of paper under its paragraph;
     // the notes also stay at the end, as written, each with a way back
@@ -429,28 +429,8 @@
     after(art, false);
   }
 
-  // ---------- the herbarium label, at the end of a piece ----------
-  function label(pc) {
-    var l = h("aside", "hlabel");
-    l.setAttribute("aria-label", "herbarium label");
-    l.innerHTML =
-      '<div class="lh"><span class="herb">herb. chloris</span><span class="fam">' + pc.fam + "</span></div>" +
-      '<p class="sp">' + pc.sp + "</p>" +
-      '<p class="cn">' + pc.cn + "</p>" +
-      '<p class="m">pressed in <i>' + pc.short + "</i></p>" +
-      '<p class="m">coll. srijan &middot; ' + pc.date + "</p>" +
-      '<p class="m ex">ex icone Le&nbsp;Moyne de&nbsp;Morgues (attrib.), <span class="nw">c. 1560&ndash;75</span></p>';
-    var was = pressed()[pc.slug];
-    if (was) l.appendChild(stamp(was, false));
-    return l;
-  }
-  function stamp(date, fresh) {
-    var s = h("div", "stamp" + (fresh ? " fresh" : ""), "<span>pressed</span><b>" + date + "</b>");
-    s.setAttribute("title", "kept in this browser only");
-    return s;
-  }
-  // reaching the label presses the piece's flower into the reader's herbarium (on the contents page)
-  function pressOnReach(pc, lab) {
+  // reaching the end of a piece marks it finished, so the ribbon stops offering a place in it
+  function pressOnReach(pc, end) {
     if (pressed()[pc.slug] || !("IntersectionObserver" in window)) return;
     var io = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return;
@@ -458,9 +438,8 @@
       var all = pressed(), d = today(); all[pc.slug] = d; store("pressed", JSON.stringify(all));
       store("mark:" + pc.slug, null);
       var r = doc.querySelector(".ribbon"); if (r) r.classList.add("gone");
-      lab.appendChild(stamp(d, true));
     }, { threshold: 0.9 });
-    io.observe(lab);
+    io.observe(end);
   }
 
   // ---------- the ribbon: where a reader left off, kept in their browser ----------
