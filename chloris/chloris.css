@@ -515,13 +515,4 @@ html:not(.tiles) .text > .marked::before {
 .herb-c .sheet.pressed:hover .nm { color: var(--accent); }
 @media (min-width: 720px) { .herb-c .sheets { grid-template-columns: repeat(3, 108px); gap: 18px; } }
 
-/* ---------- the colophon page ---------- */
-.colophon-page main.book { max-width: calc(29rem + var(--pl) + var(--pr)) !important; }
-.colophon-page .device { display: flex; justify-content: center; padding: 40px 0 6px; }
-.colophon-page h1 { margin: 0 0 1.2em; text-align: center; font-family: "IM Fell English", Georgia, serif; font-style: italic; font-weight: 400; font-size: 40px; line-height: 44px; filter: url(#ink); }
-.colophon-page .col p { margin: 0 0 1em; font-size: 0.86em; line-height: 1.6; color: var(--soft); text-wrap: pretty; hyphens: auto; -webkit-hyphens: auto; }
-.colophon-page .col p i { color: var(--ink); }
-.colophon-page .col .end { text-align: center; color: var(--accent); margin: 1.6em 0 0.4em; letter-spacing: 0.3em; }
-.colophon-page .back { display: block; margin: 1.4em 0 56px; font-size: 0.8em; font-variant-caps: all-small-caps; letter-spacing: 0.12em; }
-.colophon-page .back a, .landing .colophon a { color: var(--link); border-bottom: 1px solid var(--link-line); }
 .hlabel .nw { white-space: nowrap; }
