@@ -445,7 +445,7 @@
     return l;
   }
   function stamp(date, fresh) {
-    var s = h("div", "stamp" + (fresh ? " fresh" : ""), "<span>in your herbarium</span><b>" + date + "</b>");
+    var s = h("div", "stamp" + (fresh ? " fresh" : ""), "<span>pressed</span><b>" + date + "</b>");
     s.setAttribute("title", "kept in this browser only");
     return s;
   }
@@ -554,7 +554,7 @@
       t.appendChild(img(FL + c.file, ww, hh));
     });
     doc.querySelectorAll(".toc a").forEach(function (a) { a.href = withKey(a.getAttribute("href")); });
-    herbarium();
+    // (the reader's herbarium section was removed 2026-12-13; herbarium() is kept but not called)
   }
 
   // ---------- tiles: choose the passages for a teaser ----------
