@@ -13,12 +13,49 @@
   var base = here.replace(/chloris\.js$/, "");          // "" on the index, "../" in a piece
   var FL = base + "flowers/";
 
-  // The pieces, oldest first (the order of the contents page)
+  // The pieces, oldest first. Each piece's flower gets a herbarium label at the end of the piece:
+  // the name as the V&A gives it ("cf." where the plate shows only the genus for certain), the
+  // family, and the piece's date in the old herbarium way (day, month in capital roman numerals, year).
   var PIECES = [
-    { slug: "raise-your-myths", short: "raise your myths", n: "i" },
-    { slug: "cracked-kettles", short: "cracked kettles", n: "ii" },
-    { slug: "crickets-have-arthritis", short: "crickets have arthritis", n: "iii" }
+    { slug: "raise-your-myths", short: "raise your myths", n: "i", flower: "opium-poppy",
+      sp: "<i>Papaver somniferum</i> L.", fam: "Papaveraceae", cn: "opium poppy", date: "28.VI.2025" },
+    { slug: "cracked-kettles", short: "cracked kettles", n: "ii", flower: "german-iris",
+      sp: "<i>Iris germanica</i> L.", fam: "Iridaceae", cn: "german iris", date: "25.VIII.2026" },
+    { slug: "crickets-have-arthritis", short: "crickets have arthritis", n: "iii", flower: "daffodils",
+      sp: "<i>Narcissus</i> cf. <i>pseudonarcissus</i> L.", fam: "Amaryllidaceae", cn: "daffodil", date: "17.X.2026" }
   ];
+
+  // ---------- a reader's things, kept in their own browser and nowhere else ----------
+  function load(k) { try { return localStorage.getItem("chloris:" + k); } catch (e) { return null; } }
+  function store(k, v) { try { if (v == null) localStorage.removeItem("chloris:" + k); else localStorage.setItem("chloris:" + k, v); } catch (e) {} }
+  function pressed() { try { return JSON.parse(load("pressed") || "{}"); } catch (e) { return {}; } }
+  var ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+  function today() { var d = new Date(); return d.getDate() + "." + ROMAN[d.getMonth()] + "." + d.getFullYear(); }
+
+  // ---------- the seal: the writing arrives encrypted; the key comes in the link, #k=... ----------
+  // (tools/seal.mjs makes the sealed pages.) The key is remembered, and carried on links inside
+  // the book, so a reader who came in by the link can open every piece.
+  var linkKey = (/(?:^#|&)k=([A-Za-z0-9_-]{22})(?=&|$)/.exec(location.hash) || [])[1];
+  if (linkKey) store("key", linkKey);
+  var KEY = linkKey || load("key");
+  function withKey(href) { return KEY ? href + "#k=" + KEY : href; }
+  function bytes(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function unseal() {
+    var seal = doc.querySelector("script.seal");
+    if (!seal) return Promise.resolve();
+    var locked = function () { root.classList.add("locked"); throw "locked"; };
+    if (!KEY || !window.crypto || !crypto.subtle) return Promise.resolve().then(locked);
+    var all = bytes(seal.textContent.replace(/\s+/g, ""));
+    var raw = bytes(KEY.replace(/-/g, "+").replace(/_/g, "/") + "==");
+    return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"])
+      .then(function (k) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: all.subarray(0, 12) }, k, all.subarray(12)); })
+      .then(function (buf) {
+        seal.insertAdjacentHTML("beforebegin", new TextDecoder().decode(buf));
+        doc.querySelectorAll("script.seal, .jargon, .locked, article noscript").forEach(function (e) { e.remove(); });
+        // the address bar holds the key too, so a link copied from it opens for a friend
+        if (!location.hash) history.replaceState(null, "", location.pathname + location.search + "#k=" + KEY);
+      }, locked);
+  }
 
   // The ink filter the research page uses on the name: a pressed, uneven edge
   var svg = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-2%" y="-10%" width="104%" height="120%">' +
@@ -311,8 +348,8 @@
     var a = h("nav", "after"), q = tiles ? "?tiles" : "";
     var prev = PIECES[i - 1], next = PIECES[i + 1];
     a.innerHTML = '<a href="' + base + (tiles ? "tiles/" : "") + '">&larr; contents</a>' +
-      (next ? '<a class="next" href="' + base + next.slug + "/" + q + '"><i>' + next.short + "</i> &rarr;</a>"
-            : prev ? '<a class="next" href="' + base + PIECES[0].slug + "/" + q + '">from the start &rarr;</a>' : "");
+      (next ? '<a class="next" href="' + withKey(base + next.slug + "/" + q) + '"><i>' + next.short + "</i> &rarr;</a>"
+            : prev ? '<a class="next" href="' + withKey(base + PIECES[0].slug + "/" + q) + '">from the start &rarr;</a>' : "");
     book.parentNode.insertBefore(a, book.nextSibling);
   }
 
@@ -326,7 +363,9 @@
     var wide = hd.clientWidth > 480, colW = hd.clientWidth;
     var LHc = parseFloat(getComputedStyle(text).lineHeight) || 29;
     var R = rnd(no.length * 977 + short.length * 131);
-
+    var me = PIECES.filter(function (x) { return x.short === short; })[0];
+    // number the written blocks before any flowers go in between them (for the bookmark)
+    Array.prototype.forEach.call(text.children, function (b, i) { b.dataset.bi = i; });
 
     // the opening: the piece's flower, set above the title
     var h1 = hd.querySelector("h1"), len = h1.textContent.length;
@@ -365,6 +404,7 @@
       coda.appendChild(m2);
     } else coda.innerHTML = '<span class="fleuron" aria-hidden="true"></span>';
     text.parentNode.insertBefore(coda, text.nextSibling);
+    if (me) { var lab = label(me); coda.parentNode.insertBefore(lab, coda.nextSibling); pressOnReach(me, lab); bookmark(me, text); }
 
     // footnotes: tap a number to unfold the note as a slip of paper under its paragraph;
     // the notes also stay at the end, as written, each with a way back
@@ -387,6 +427,107 @@
       });
     });
     after(art, false);
+  }
+
+  // ---------- the herbarium label, at the end of a piece ----------
+  function label(pc) {
+    var l = h("aside", "hlabel");
+    l.setAttribute("aria-label", "herbarium label");
+    l.innerHTML =
+      '<div class="lh"><span class="herb">herb. chloris</span><span class="fam">' + pc.fam + "</span></div>" +
+      '<p class="sp">' + pc.sp + "</p>" +
+      '<p class="cn">' + pc.cn + "</p>" +
+      '<p class="m">pressed in <i>' + pc.short + "</i></p>" +
+      '<p class="m">coll. srijan &middot; ' + pc.date + "</p>" +
+      '<p class="m ex">ex icone Le&nbsp;Moyne de&nbsp;Morgues (attrib.), <span class="nw">c. 1560&ndash;75</span></p>';
+    var was = pressed()[pc.slug];
+    if (was) l.appendChild(stamp(was, false));
+    return l;
+  }
+  function stamp(date, fresh) {
+    var s = h("div", "stamp" + (fresh ? " fresh" : ""), "<span>in your herbarium</span><b>" + date + "</b>");
+    s.setAttribute("title", "kept in this browser only");
+    return s;
+  }
+  // reaching the label presses the piece's flower into the reader's herbarium (on the contents page)
+  function pressOnReach(pc, lab) {
+    if (pressed()[pc.slug] || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      var all = pressed(), d = today(); all[pc.slug] = d; store("pressed", JSON.stringify(all));
+      store("mark:" + pc.slug, null);
+      var r = doc.querySelector(".ribbon"); if (r) r.classList.add("gone");
+      lab.appendChild(stamp(d, true));
+    }, { threshold: 0.9 });
+    io.observe(lab);
+  }
+
+  // ---------- the ribbon: where a reader left off, kept in their browser ----------
+  function bookmark(pc, text) {
+    var K = "mark:" + pc.slug, saved = +load(K) || 0;
+    var blocks = Array.prototype.slice.call(text.querySelectorAll(":scope > [data-bi]"));
+    var target = saved >= 2 && !pressed()[pc.slug] && blocks[saved];
+    var holding = !!target, rib = null;
+    if (target) {
+      target.classList.add("marked");
+      rib = h("button", "ribbon", "<span>where you left off</span>");
+      rib.type = "button";
+      rib.setAttribute("aria-label", "go to where you left off");
+      rib.addEventListener("click", function () {
+        holding = false; rib.classList.add("gone");
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      doc.body.appendChild(rib);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { rib.classList.add("in"); }); });
+      setTimeout(function () { rib.classList.add("quiet"); }, 5000);
+    }
+    var t = 0;
+    window.addEventListener("scroll", function () {
+      if (t) return;
+      t = setTimeout(function () {
+        t = 0;
+        if (pressed()[pc.slug]) return;
+        var top = null;
+        for (var i = 0; i < blocks.length; i++) if (blocks[i].getBoundingClientRect().bottom > 90) { top = blocks[i]; break; }
+        if (!top) return;
+        var at = +top.dataset.bi;
+        if (holding) {                                   // the ribbon is offered: keep it until the reader reaches it
+          if (at < saved) return;
+          holding = false; if (rib) rib.classList.add("gone");
+        }
+        if (at >= 2) store(K, at);
+      }, 400);
+    }, { passive: true });
+  }
+
+  // ---------- the reader's herbarium, under the contents ----------
+  function herbarium() {
+    var toc = doc.querySelector(".toc"); if (!toc) return;
+    var got = pressed(), sec = h("section", "herb-c"), n = 0;
+    sec.setAttribute("aria-label", "your herbarium");
+    sec.innerHTML = '<h2>your herbarium</h2><p class="hint">finish a piece and its flower is pressed here. it is kept in this browser and nowhere else.</p>';
+    var row = h("div", "sheets");
+    PIECES.slice().reverse().forEach(function (pc) {
+      var a = h("a", "sheet " + (got[pc.slug] ? "pressed" : "empty"));
+      a.href = withKey(base + pc.slug + "/");
+      var im = h("div", "im");
+      if (got[pc.slug]) {
+        n++;
+        var p = MAN[pc.flower + ".webp"], hh = 84, ww = p ? p.w / p.h * hh : 60;
+        if (ww > 70) { ww = 70; hh = p ? p.h / p.w * ww : 84; }
+        var i = img(FL + "thumb/" + pc.flower + ".webp", ww, hh); i.dataset.still = "1";
+        i.style.transform = "rotate(" + (pc.n.length % 2 ? -2.5 : 2) + "deg)";
+        im.appendChild(i);
+      }
+      a.appendChild(im);
+      a.appendChild(h("span", "nm", got[pc.slug] ? pc.cn : "not yet pressed"));
+      if (got[pc.slug]) a.appendChild(h("span", "dt", got[pc.slug]));
+      row.appendChild(a);
+    });
+    sec.appendChild(row);
+    sec.classList.toggle("none", !n);
+    toc.parentNode.insertBefore(sec, toc.nextSibling);
   }
 
   // ---------- the landing page: a few flowers, the title, the contents ----------
@@ -412,6 +553,8 @@
       var hh = 62, ww = c.w / c.h * hh; if (ww > 58) { ww = 58; hh = c.h / c.w * ww; }
       t.appendChild(img(FL + c.file, ww, hh));
     });
+    doc.querySelectorAll(".toc a").forEach(function (a) { a.href = withKey(a.getAttribute("href")); });
+    herbarium();
   }
 
   // ---------- tiles: choose the passages for a teaser ----------
@@ -625,6 +768,10 @@
     : Promise.resolve();
   var man = fetch(FL + "manifest.json").then(function (r) { return r.json(); })
     .then(function (m) { m.forEach(function (e) { MAN[e.file] = e; }); }, function () {});
-  var go = function () { Promise.all([fonts, man]).then(start, start); };
+  // a sealed page is opened first; without the key it stays shut and shows how to get in
+  var go = function () {
+    Promise.all([fonts, man]).catch(function () {}).then(unseal)
+      .then(start, function (e) { if (e !== "locked") start(); else doc.body.insertAdjacentHTML("afterbegin", svg); });
+  };
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", go); else go();
 })();

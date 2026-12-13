@@ -431,3 +431,97 @@ body.spread .tilesbar { width: 680px; }
 .herbarium .grid figcaption { font-size: 10.4px; line-height: 12px; font-style: italic; color: var(--soft); margin-top: 5px; white-space: nowrap; }
 .herbarium .credit { position: absolute; left: 44px; right: 36px; bottom: 46px; margin: 0; font-size: 11px; line-height: 15px; color: var(--muted); text-align: center; font-style: italic; }
 .herbarium .credit span { display: block; margin-top: 8px; font-style: normal; font-variant-caps: all-small-caps; letter-spacing: 0.14em; font-size: 10.5px; }
+
+/* ---------- the seal ---------- */
+/* what a crawler takes away instead of the text; readers never see it (chloris.js also removes it) */
+.jargon { display: none !important; }
+div.locked { display: none; }
+html.locked div.locked { display: block; margin: calc(var(--lh) * 1.5) 0 calc(var(--lh) * 3); font-style: italic; color: var(--soft); }
+html.locked div.locked p { margin: 0 0 0.6em; }
+html.locked div.locked a { color: var(--link); border-bottom: 1px solid var(--link-line); font-style: normal; font-variant-caps: all-small-caps; letter-spacing: 0.12em; }
+.piece noscript p { font-style: italic; color: var(--soft); }
+
+/* ---------- the herbarium label, at the end of a piece ---------- */
+.hlabel {
+  position: relative; width: 21em; max-width: 100%; margin: 0 0 calc(var(--lh) * 2) auto; padding: 9px 13px 10px;
+  background: #fefefd; transform: rotate(-0.5deg);
+  box-shadow: 0 0 0 1px rgba(36, 56, 106, 0.28), 0 0 0 3px #fefefd, 0 0 0 4px rgba(36, 56, 106, 0.16), 0 6px 14px -9px rgba(40, 40, 50, 0.45);
+  font-size: 0.66em; line-height: 1.45; color: var(--soft); text-indent: 0;
+}
+.hlabel p { margin: 0; }
+.hlabel .lh { display: flex; flex-wrap: wrap; gap: 0 1em; justify-content: space-between; align-items: baseline; padding-bottom: 4px; margin-bottom: 5px; border-bottom: 1px solid var(--margin); font-variant-caps: all-small-caps; letter-spacing: 0.16em; color: var(--muted); }
+.hlabel .lh .fam { letter-spacing: 0.08em; }
+.hlabel .sp { font-size: 1.28em; line-height: 1.3; color: var(--ink); }
+.hlabel .cn { font-variant-caps: all-small-caps; letter-spacing: 0.12em; margin-bottom: 4px; }
+.hlabel .m i { color: var(--ink); }
+.hlabel .ex { margin-top: 3px; font-style: italic; color: var(--muted); }
+/* the reader's accession stamp, inked over the corner of the label */
+.hlabel .stamp {
+  position: absolute; left: -12px; bottom: -24px; padding: 3px 8px 2px; text-align: center;
+  border: 1.6px solid rgba(36, 56, 106, 0.8); border-radius: 3px; color: rgba(36, 56, 106, 0.85);
+  transform: rotate(-6deg); mix-blend-mode: multiply; filter: url(#ink); background: transparent;
+  font-variant-caps: all-small-caps; letter-spacing: 0.14em; line-height: 1.25; font-size: 0.95em;
+}
+.hlabel .stamp span { display: block; }
+.hlabel .stamp b { display: block; font-weight: 600; letter-spacing: 0.08em; }
+.hlabel .stamp.fresh { animation: thunk 0.42s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+@keyframes thunk { 0% { opacity: 0; transform: rotate(-6deg) scale(1.5); } 60% { opacity: 1; } 100% { opacity: 1; transform: rotate(-6deg) scale(1); } }
+
+/* ---------- the ribbon: where you left off ---------- */
+.ribbon {
+  position: fixed; top: 0; right: max(14px, calc(50vw - 18rem - 34px)); z-index: 20;
+  width: 20px; height: 74px; padding: 0; border: 0; background: transparent; cursor: pointer; font: inherit;
+  transform: translateY(-100%); transition: transform 0.5s cubic-bezier(0.25, 1.2, 0.4, 1);
+}
+.ribbon::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, #1d2e58, #2f4884 46%, #22376a 60%, #1b2b52);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+}
+.ribbon.in { transform: translateY(0); }
+.ribbon.gone { transform: translateY(-100%); pointer-events: none; }
+/* a word beside it at first, then just the ribbon */
+.ribbon span {
+  position: absolute; right: 28px; top: 40px; white-space: nowrap; pointer-events: none;
+  font-size: 13px; line-height: 18px; font-style: italic; color: var(--soft);
+  background: rgba(254, 254, 253, 0.92); padding: 2px 8px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(36, 56, 106, 0.12);
+  opacity: 0; transition: opacity 0.6s ease;
+}
+.ribbon.in span { opacity: 1; transition-delay: 0.5s; }
+.ribbon.in.quiet span, .ribbon.gone span { opacity: 0; transition-delay: 0s; }
+/* the paragraph the ribbon lies in: its tail shows in the margin */
+html:not(.tiles) .text > .marked { position: relative; }
+html:not(.tiles) .text > .marked::before {
+  content: ""; position: absolute; left: calc(-1 * var(--pl) + 6px); top: 0.25em; width: 7px; height: calc(var(--lh) * 1.6);
+  background: linear-gradient(90deg, #1d2e58, #2f4884 50%, #1b2b52);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
+}
+
+/* ---------- the reader's herbarium, under the contents ---------- */
+.herb-c { margin: 3.2em 0 0; }
+.herb-c h2 { margin: 0; font-size: 0.72em; line-height: 1.4; font-weight: 400; font-variant-caps: all-small-caps; letter-spacing: 0.26em; color: var(--ink); }
+.herb-c .hint { margin: 4px 0 14px; font-size: 0.68em; line-height: 1.5; font-style: italic; color: var(--muted); }
+.herb-c .sheets { display: grid; grid-template-columns: repeat(3, minmax(0, 96px)); gap: 12px; }
+.herb-c .sheet {
+  display: flex; flex-direction: column; align-items: center; padding: 10px 6px 8px; aspect-ratio: 3 / 4.1;
+  background: #fefefd; box-shadow: 0 0 0 1px rgba(36, 56, 106, 0.14), 0 5px 12px -9px rgba(40, 40, 50, 0.5);
+}
+.herb-c .sheet .im { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.herb-c .sheet img { mix-blend-mode: multiply; filter: saturate(0.82); }
+.herb-c .sheet .nm { font-size: 0.66em; line-height: 1.3; font-style: italic; color: var(--soft); text-align: center; }
+.herb-c .sheet .dt { font-size: 0.58em; line-height: 1.3; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.12em; }
+.herb-c .sheet.empty { background: transparent; box-shadow: none; outline: 1px dashed var(--faint); outline-offset: -1px; }
+.herb-c .sheet.empty .nm { color: var(--faint); }
+.herb-c .sheet.pressed:hover .nm { color: var(--accent); }
+@media (min-width: 720px) { .herb-c .sheets { grid-template-columns: repeat(3, 108px); gap: 18px; } }
+
+/* ---------- the colophon page ---------- */
+.colophon-page main.book { max-width: calc(29rem + var(--pl) + var(--pr)) !important; }
+.colophon-page .device { display: flex; justify-content: center; padding: 40px 0 6px; }
+.colophon-page h1 { margin: 0 0 1.2em; text-align: center; font-family: "IM Fell English", Georgia, serif; font-style: italic; font-weight: 400; font-size: 40px; line-height: 44px; filter: url(#ink); }
+.colophon-page .col p { margin: 0 0 1em; font-size: 0.86em; line-height: 1.6; color: var(--soft); text-wrap: pretty; hyphens: auto; -webkit-hyphens: auto; }
+.colophon-page .col p i { color: var(--ink); }
+.colophon-page .col .end { text-align: center; color: var(--accent); margin: 1.6em 0 0.4em; letter-spacing: 0.3em; }
+.colophon-page .back { display: block; margin: 1.4em 0 56px; font-size: 0.8em; font-variant-caps: all-small-caps; letter-spacing: 0.12em; }
+.colophon-page .back a, .landing .colophon a { color: var(--link); border-bottom: 1px solid var(--link-line); }
+.hlabel .nw { white-space: nowrap; }
