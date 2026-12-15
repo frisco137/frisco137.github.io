@@ -39,11 +39,11 @@
     /* Real paper: the tooth of the sheet Le Moyne painted on, high-passed so
        no stains remain, as two tiles of different sizes so the repeat never
        lines up. The tiles are neutral (no warm cast), on plain white. The texture scrolls
-       with the page, under the ink. */
+       with the page, under the ink, washed back to about half its grain. */
     background-color: #ffffff;
-    background-image: url("images/paper-neutral-a.webp"), url("images/paper-neutral-b.webp");
-    background-size: 256px 256px, 200px 200px;
-    background-blend-mode: multiply;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), url("images/paper-neutral-a.webp"), url("images/paper-neutral-b.webp");
+    background-size: auto, 256px 256px, 200px 200px;
+    background-blend-mode: normal, multiply, multiply;
     -webkit-text-size-adjust: 100%;
   }
   body {

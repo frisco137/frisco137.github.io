@@ -116,6 +116,22 @@
   // flip FONT_ROWS to bring them back for another round
   const FONT_ROWS = false;
   if (FONT_ROWS && (isChloris || isHost)) ROWS.push(["text", "pv:type3", TYPES], ["titles", "pv:title3", TITLES], ["essay body", "pv:essay", ESSAYS], ["italics", "pv:slant", SLANTS]);
+
+  // before/after switches for the "printed book" pass (2026-12-15): index 0 is the new look,
+  // "before" restores the old rule. Items: [name, null, null, null, css]
+  const OLD_DROP = "html:not(.tiles) .prose .text > p:first-child::first-letter { font-family: \"Fraunces\", Georgia, serif !important; font-style: italic !important; font-weight: 500 !important; font-size: calc(var(--lh) * 2.05) !important; line-height: calc(var(--lh) * 1.62) !important; padding: 5px 7px 0 0 !important; margin-left: -2px !important; color: var(--accent) !important; }";
+  const FEATS = [
+    ["contents", "pv:f-toc", [["IM Fell titles (new)"], ["bold (before)", null, null, null,
+      ".toc .t { font-family: \"Fraunces\", Georgia, serif !important; font-style: normal !important; font-weight: 600 !important; font-size: 1.02em !important; line-height: 1.32 !important; letter-spacing: 0.003em !important; -webkit-text-stroke: 0 !important; }"]]],
+    ["dates", "pv:f-date", [["plain (new)"], ["spaced caps (before)", null, null, null,
+      ".toc .d { margin-top: 5px !important; font-size: 0.7em !important; font-variant-caps: all-small-caps !important; letter-spacing: 0.14em !important; } .piece .opening .when { font-size: 13px !important; font-variant-caps: all-small-caps !important; letter-spacing: 0.12em !important; }"]]],
+    ["bio", "pv:f-bio", [["upright, ink (new)"], ["grey italic (before)", null, null, null,
+      ".landing .cover-c .motto { font-style: italic !important; color: var(--soft) !important; }"]]],
+    ["first letter", "pv:f-drop", [["IM Fell, ink (new)"], ["none", null, null, null,
+      "html:not(.tiles) .prose .text > p:first-child::first-letter { float: none !important; font: inherit !important; padding: 0 !important; margin: 0 !important; color: inherit !important; }"],
+      ["navy italic (before)", null, null, null, OLD_DROP]]],
+  ];
+  if (isChloris || isHost) ROWS.push(...FEATS);
   const loaded = {};
   function font(spec) {
     if (!spec || loaded[spec]) return; loaded[spec] = 1;
@@ -142,6 +158,11 @@
     const a = ACCENTS[get("pv:accent2", ACCENTS.length)];
     if (!a[1]) ["--accent", "--margin", "--wash"].forEach((v) => s.removeProperty(v));
     else { s.setProperty("--accent", a[1]); s.setProperty("--margin", a[2]); s.setProperty("--wash", a[3]); }
+    if (isChloris) {
+      let fs_ = document.getElementById("pv-feat");
+      if (!fs_) { fs_ = document.createElement("style"); fs_.id = "pv-feat"; document.head.appendChild(fs_); }
+      fs_.textContent = FEATS.map(([, k, list]) => list[get(k, list.length)][4] || "").join("\n");
+    }
     if (!isChloris || !FONT_ROWS) return;
     const ty = TYPES[get("pv:type3", TYPES.length)], ti = TITLES[get("pv:title3", TITLES.length)], up = SLANTS[get("pv:slant", SLANTS.length)][1], es = ESSAYS[get("pv:essay", ESSAYS.length)];
     font(es[2]);
@@ -174,7 +195,7 @@
   for (const [label, key, list] of ROWS) {
     const r = document.createElement("div");
     r.style.cssText = "display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:6px 0";
-    r.innerHTML = `<span style="width:52px;color:#777;line-height:1.1">${label}</span>` + list.map((it, i) => {
+    r.innerHTML = `<span style="width:72px;color:#777;line-height:1.1">${label}</span>` + list.map((it, i) => {
       if (it[0][0] === "§") return `<span style="flex-basis:100%;height:0"></span><span style="color:#999;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin:4px 4px 0 56px">${it[0].slice(1)}</span>`;
       const sw = label === "links" || label === "accent";
       const c = !sw ? null : it[1] && it[1] !== "currentColor" ? it[1] : (label === "links" && it[2]) || null;

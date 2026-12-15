@@ -61,12 +61,12 @@
   --z: 1;
 }
 * { box-sizing: border-box; }
-/* the paper: the "lightest neutral" paper (preview option 6), washed back to about half its grain */
+/* the paper: the "lightest neutral" paper (preview option 6), at full grain */
 html {
   background-color: #ffffff;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), url("../images/paper-neutral-a.webp"), url("../images/paper-neutral-b.webp");
-  background-size: auto, 256px 256px, 200px 200px;
-  background-blend-mode: normal, multiply, multiply;
+  background-image: url("../images/paper-neutral-a.webp"), url("../images/paper-neutral-b.webp");
+  background-size: 256px 256px, 200px 200px;
+  background-blend-mode: multiply;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -274,7 +274,7 @@ html:not(.tiles) main.book {
   .piece .opening h1.mid { font-size: 28px; line-height: 33px; }
   .piece .opening h1.long { font-size: 24px; line-height: 29px; }
 }
-.piece .opening .when { margin: 10px 0 0; font-size: 13px; line-height: 18px; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.12em; }
+.piece .opening .when { margin: 10px 0 0; font-size: 14px; line-height: 18px; color: var(--muted); }
 .piece .opening .when .no { color: var(--accent); font-style: italic; font-variant-caps: normal; letter-spacing: 0.04em; margin-right: 0.5em; }
 .piece .opening .rule { width: 46px; margin: 22px 0 0; border-top: 1px solid var(--margin); }
 @media (min-width: 720px) {
@@ -286,7 +286,7 @@ html:not(.tiles) main.book {
 html:not(.tiles) .text p { margin: 0; hyphens: auto; -webkit-hyphens: auto; }
 html:not(.tiles) .prose .text p { text-indent: 1.4em; }
 html:not(.tiles) .prose .text > p:first-child { text-indent: 0; }
-html:not(.tiles) .prose .text > p:first-child::first-letter { float: left; font-style: italic; font-weight: 500; font-size: calc(var(--lh) * 2.05); line-height: calc(var(--lh) * 1.62); padding: 5px 7px 0 0; margin-left: -2px; color: var(--accent); }
+html:not(.tiles) .prose .text > p:first-child::first-letter { float: left; font-family: "IM Fell English", Georgia, serif; font-style: normal; font-weight: 400; font-size: calc(var(--lh) * 2.3); line-height: calc(var(--lh) * 1.7); padding: 4px 6px 0 0; margin-left: -1px; color: var(--ink); }
 html:not(.tiles) .text p.alone { text-indent: 0; }
 html:not(.tiles) .text blockquote { margin: 0 0 0 1.2em; font-size: 0.88em; color: var(--soft); position: relative; }
 html:not(.tiles) .text blockquote::before { content: "\201C"; position: absolute; left: -0.6em; top: -1px; color: var(--accent); font-size: 1.5em; }
@@ -341,7 +341,7 @@ html:not(.tiles) .landing main.book { max-width: calc(31rem + var(--pl) + var(--
 .landing .cover-c h1 { margin: 0; font-style: italic; font-weight: 500; font-size: 72px; line-height: 74px; letter-spacing: -0.01em; filter: url(#ink); }
 .landing .cover-c .sub { margin: 6px 0 0; font-size: 12.5px; line-height: 18px; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.3em; }
 /* the bio: two paragraphs, set flush left (long lines read badly centred) under the centred name */
-.landing .cover-c .motto { margin: 30px auto 0; max-width: 25em; text-align: left; font-style: italic; font-size: 0.95em; line-height: 1.55; color: var(--soft); }
+.landing .cover-c .motto { margin: 30px auto 0; max-width: 25em; text-align: left; font-size: 0.95em; line-height: 1.55; color: var(--ink); }
 .landing .cover-c .motto p { margin: 0; text-wrap: pretty; hyphens: auto; }
 .landing .cover-c .motto p + p { margin-top: 0.9em; }
 @media (min-width: 720px) {
@@ -354,8 +354,9 @@ html:not(.tiles) .landing main.book { max-width: calc(31rem + var(--pl) + var(--
 .toc li { display: flex; gap: 0.7em; margin: 0 0 1.7em; }
 .toc a { display: block; flex: 1; }
 .toc .no { flex: none; width: 1.5em; color: var(--accent); font-style: italic; font-size: 0.9em; line-height: 1.5; }
-.toc .t { display: block; font-weight: 600; font-size: 1.02em; line-height: 1.32; letter-spacing: 0.003em; transition: color 0.15s ease; }
-.toc .d { display: block; margin-top: 5px; font-size: 0.7em; line-height: 1.4; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.14em; }
+.toc .t { display: block; font-family: "IM Fell English", Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.22em; line-height: 1.25; transition: color 0.15s ease; }
+@media (max-width: 719px) { .toc .t { -webkit-text-stroke: 0.3px currentColor; } }
+.toc .d { display: block; margin-top: 4px; font-size: 0.78em; line-height: 1.4; color: var(--muted); }
 .toc a:hover .t { color: var(--accent); }
 .landing .colophon { max-width: 26em; margin: 3em 0 0; padding-bottom: 48px; font-size: 0.68em; line-height: 1.55; color: var(--muted); font-style: italic; }
 

@@ -38,7 +38,15 @@ http.createServer((req, res) => {
   }
   let file = path.join(root, url);
   if (!file.startsWith(root)) { res.writeHead(403).end(); return; }
-  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
+  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) {
+    // like GitHub Pages: /chloris -> /chloris/, so the page's relative links (chloris.css) resolve
+    if (!url.endsWith("/")) {
+      const q = req.url.indexOf("?");
+      res.writeHead(301, { Location: req.url.split("?")[0] + "/" + (q >= 0 ? req.url.slice(q) : "") }).end();
+      return;
+    }
+    file = path.join(file, "index.html");
+  }
   fs.readFile(file, (err, data) => {
     if (err) { res.writeHead(404, { "Content-Type": "text/plain" }).end("404 " + url); return; }
     const ext = path.extname(file).toLowerCase();
