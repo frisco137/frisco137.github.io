@@ -263,12 +263,12 @@
 </header>
 
 <section class="intro">
-  <p class="lead">I study prior-fitted networks and tabular foundation models, transformers trained
-  to return a Bayesian posterior in a single forward pass, and ask whether they really do.</p>
+  <p class="lead">I study whether neural networks trained to imitate Bayesian inference actually perform it.
+  My focus is on prior-fitted networks and the tabular foundation models built on them.</p>
 
-  <p>I derive conditions that any posterior must satisfy, test released models against them, and
-  look inside the networks to see what they compute instead. I also work on training dynamics, in
-  particular grokking. I am a third-year undergraduate, working with
+  <p>I test released models against conditions that any Bayesian posterior mean must satisfy, and use
+  interpretability methods to find out what they represent internally. I also work on training
+  dynamics, in particular grokking. I am a third-year undergraduate, advised by
   <a href="https://psquare-lab.github.io/">Prof. Parikshit Pareek</a>.</p>
 </section>
 
@@ -280,25 +280,28 @@
     <li class="paper">
       <span class="title">Prior-Fitted Networks Know When a Dataset Is <span class="nobr">Out-of-Prior</span></span>
       <span class="meta"><span class="me">Srijan Tiwari</span>, Tanishq Ahuja, Parikshit Pareek</span>
-      <span class="where"><i class="venue">AAAI-27 Student Abstract Program, accepted</i></span>
-      <p class="finding">A training-free score on a network&rsquo;s own hidden states detects datasets
-      outside its training prior, with AUROC 0.88&ndash;1.00.</p>
+      <span class="where"><i class="venue">AAAI-27 Student Abstract Program</i></span>
+      <p class="finding">A score computed from a network&rsquo;s own hidden states, with no extra training,
+      detects datasets that fall outside its training prior. On synthetic regression it reaches an
+      AUROC of 0.88&ndash;1.00 across three models.</p>
     </li>
 
     <li class="paper">
       <span class="title">Mechanistic Evidence for Spectral Structures in Prior-Data Fitted Networks</span>
       <span class="meta">Kaustubh Sharma*, <span class="me">Srijan Tiwari</span>*, Ojasva Nema, Parikshit Pareek &middot; <a class="sc" href="https://arxiv.org/abs/2601.21731">arxiv</a></span>
       <span class="where"><i class="venue">ICML 2026 Mechanistic Interpretability Workshop; under review at ICLR 2027</i></span>
-      <p class="finding">Prior-fitted networks encode the spectral content of their context, use it
-      causally, and can be decoded into stationary kernels.</p>
+      <p class="finding">Seven prior-fitted networks, four of them released tabular models, encode the
+      frequency content of their context in a form that a linear probe can read. Interventions show that
+      it drives their predictions, and it can be decoded into an explicit kernel.</p>
     </li>
 
     <li class="paper">
       <span class="title">Are Tabular Foundation Models Bayesian In-Context Learners?</span>
       <span class="meta"><span class="me">Srijan Tiwari</span>, Parikshit Pareek</span>
       <span class="where"><i class="venue">manuscript, 2026</i></span>
-      <p class="finding">Released TabPFN and TabICL models fail a necessary condition for being a
-      Bayesian posterior mean, while their predictive intervals stay well calibrated.</p>
+      <p class="finding">TabPFN and TabICL fail a condition that every Bayesian posterior mean must
+      satisfy, even though their predictive intervals are well calibrated. In networks trained from
+      scratch, we trace the failure to how attention uses the labels.</p>
     </li>
   </ul>
 
@@ -308,8 +311,9 @@
       <span class="title">Radial Suppression Accelerates Algorithmic Generalization: A Geometric Analysis of Delayed Generalization</span>
       <span class="meta"><span class="me">Srijan Tiwari</span>, Aditya Chauhan*, Manjot Singh* &middot; <a class="sc" href="https://arxiv.org/abs/2606.32000">arxiv</a></span>
       <span class="where"><i class="venue">ICML 2026 Workshop on High-dimensional Learning Dynamics</i></span>
-      <p class="finding">The delay before grokking comes from radial inflation of hidden
-      representations; suppressing it speeds grokking up by as much as 6&times;.</p>
+      <p class="finding">On modular arithmetic, delayed generalization is linked to the radial growth of
+      hidden representations. A penalty that limits this growth speeds up grokking by up to 6&times;
+      over strong weight decay.</p>
     </li>
   </ul>
   <p class="footnote">* Equal contribution.</p>
