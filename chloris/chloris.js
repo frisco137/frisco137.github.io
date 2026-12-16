@@ -2,6 +2,7 @@
 //   /chloris/<piece>/                 reading: one continuous notebook sheet (the public page)
 //   /chloris/<piece>/?tiles           a picker: tap passages (or select words) for an Instagram teaser
 //   /chloris/<piece>/?tiles#p=...     the teaser as 4:5 tiles: a title tile and the chosen passages
+//   a piece's data-tiles="1:borage,8:dog-rose" chooses the flower on a tile (tile number : name in flowers/)
 //   (#p=all gives the whole piece as tiles; /chloris/tiles/ is the book-style index, for posts)
 // Pressed flowers soak into the paper as they come into view.
 (function () {
@@ -86,7 +87,10 @@
   function rnd(seed) { var s = seed >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 
   // ---------- zoom: one page width fills a phone; two pages make a spread on a laptop ----------
+  // ?tiles&solo=N shows tile N alone, filling the window (tools/export-tiles.mjs shoots each at 1080 x 1350)
+  var SOLO = +((/[?&]solo=(\d+)/.exec(location.search) || [])[1] || 0);
   function fit() {
+    if (SOLO) { root.style.setProperty("--z", (root.clientWidth / PW).toFixed(5)); doc.body.classList.remove("spread"); return; }
     var vw = root.clientWidth, vh = window.innerHeight, spread = vw >= 900, z;
     if (spread) z = Math.min(1.38, (vw - 120) / (2 * PW), (vh - 40) / PH);
     else z = Math.min(1.45, (vw - 18) / PW);
@@ -109,8 +113,14 @@
   }
 
   // ---------- a piece ----------
+  // The flowers chosen by name for a piece's tiles, by tile number: data-tiles="1:borage,8:dog-rose".
+  // They live in the page, not in the address, so a tiles link never has to change.
+  var CHOSEN = {};
   function buildPiece(art, picks) {
-    var short = art.dataset.short, no = art.dataset.n, flower = art.dataset.flower;
+    if (picks) (art.dataset.tiles || "").split(",").forEach(function (x) {
+      var m = /^(\d+):([a-z-]+)$/.exec(x.trim()); if (m) CHOSEN[m[1]] = m[2];
+    });
+    var short = art.dataset.short, no = art.dataset.n, flower = CHOSEN[1] || art.dataset.flower;
     var cuts = (art.dataset.cuts || "").split(",").filter(Boolean);
     var verse = art.classList.contains("verse");
     var R = rnd(no.length * 977 + short.length * 131);
@@ -118,7 +128,7 @@
     return Promise.all([loadSize(FL + flower + ".webp")].concat(cuts.map(function (c) { return loadSize(FL + "cut-" + c + ".webp"); })))
       .then(function (sizes) {
         var plate = sizes[0], cutSizes = sizes.slice(1).filter(Boolean);
-        opening(art, short, no, plate);
+        opening(art, short, no, plate, !!picks);
         textPages(art, short, verse, cutSizes, R, picks);
         sides();
         after(art, true);
@@ -134,7 +144,7 @@
     p.appendChild(r);
   }
 
-  function opening(art, short, no, plate) {
+  function opening(art, short, no, plate, post) {
     var p = page("opening");
     runHead(p, "&numero;&#8239;" + no);
     var hd = art.querySelector(".opening");
@@ -145,7 +155,22 @@
     var when = hd.querySelector(".when").cloneNode(true);
     t.appendChild(h1); t.appendChild(when);
     p.appendChild(t);
-    var rule = h("div", "rule"); p.appendChild(rule);
+    if (post) when.remove();                 // no date on the picked tiles
+    if (post && len > 110 && plate) {
+      // a very long title on a picked tile: its opening words (data-lead) large, the rest smaller
+      // under them, and a tall stem the height of the page on the right
+      p.classList.add("poster");
+      var lead = art.dataset.lead, full = h1.textContent;
+      if (lead && full.indexOf(lead) === 0) {
+        h1.textContent = "";
+        h1.appendChild(h("span", "lead", lead)); h1.appendChild(doc.createTextNode(full.slice(lead.length)));
+      }
+      var s3 = Math.min((PH - 28 - 22) / plate.h, 150 / plate.w), pp = h("div", "op-plate"), m3 = h("div", "mount");
+      t.style.right = Math.round(plate.w * s3 - 6) + "px";      // a little into the picture: its stem leans away from the words
+      m3.appendChild(img(plate.src, plate.w * s3, plate.h * s3, "plate"));
+      pp.appendChild(m3); p.appendChild(pp);
+      return;
+    }
     var side = len > 45 && plate;
     if (side) {
       // a long title: the plate stands in a column on the right, rising from the foot of
@@ -153,8 +178,6 @@
       p.classList.add("side");
       var colW = Math.min(150, Math.max(112, plate.w / plate.h * 300));
       t.style.right = (colW + 6) + "px";
-      var tH2 = t.offsetHeight;
-      rule.style.bottom = (40 + tH2 + 14) + "px";
       var bh = PH - 36 - 34, s2 = Math.min(colW / plate.w, bh / plate.h), w2 = plate.w * s2, h2 = plate.h * s2;
       var col = h("div", "op-plate"); col.style.cssText = "left:auto;right:12px;top:auto;bottom:34px;width:" + colW + "px;height:" + bh + "px;align-items:flex-end";
       var m2 = h("div", "mount"); m2.style.transform = "rotate(0.8deg)";
@@ -163,7 +186,6 @@
       return;
     }
     var tH = t.offsetHeight;                 // title block height, measured on the page
-    rule.style.bottom = (40 + tH + 14) + "px";
     if (plate) {
       var top = 36, bottom = 40 + tH + 30, boxW = PW - 40 - 16, boxH = PH - top - bottom;
       var s = Math.min(boxW / plate.w, boxH / plate.h), w = plate.w * s, ht = plate.h * s;
@@ -176,7 +198,9 @@
 
   function textPages(art, short, verse, cutSizes, R, picks) {
     var src = art.querySelector(".text");
-    var blocks = picks || Array.prototype.slice.call(src.children);
+    var groups = picks, grouped = !!groups;          // grouped: each selection on its own tile(s)
+    var blocks = grouped ? [] : Array.prototype.slice.call(src.children);
+    var cap = BODY, fillUses = [], lastFill = -1;
     var notes = {};
     art.querySelectorAll(".footnotes .note").forEach(function (n) { notes["#" + n.id] = n; });
     var fnH2 = art.querySelector(".footnotes h2"), fnAside = art.querySelector(".footnotes .fn-aside");
@@ -185,6 +209,8 @@
     var kind = verse ? "verse" : "prose";
 
     function newPage() {
+      if (grouped && flow) fill();
+      cap = BODY;
       p = page("text ruled " + kind);
       runHead(p, short);
       var body = h("div", "body"); flow = h("div", "flow " + kind); nbox = h("div", "notes");
@@ -193,7 +219,7 @@
       // footnotes that did not fit under their paragraph go at the foot of the next page
       if (pending.length) { addNotes(pending); pending = []; }
       // a pressed flower on every third text page, in the outer corner
-      if (cutSizes.length && count % 3 === 2) {
+      if (!grouped && cutSizes.length && count % 3 === 2) {
         var c = cutSizes[cutIx++ % cutSizes.length];
         var hh = 88 + Math.round(R() * 22), ww = c.w / c.h * hh;
         if (ww > 92) { ww = 92; hh = c.h / c.w * ww; }
@@ -203,7 +229,7 @@
       }
     }
     function used() { return flow.offsetHeight + (nbox.childElementCount ? nbox.offsetHeight + 6 : 0); }
-    function fits() { return used() <= BODY + 0.5; }
+    function fits() { return used() <= cap + 0.5; }
     function realBlocks() { return Array.prototype.filter.call(flow.children, function (e) { return !e.classList.contains("orn"); }).length; }
     function refs(node) { return Array.prototype.map.call(node.querySelectorAll("a.fnref"), function (a) { return a.getAttribute("href"); }); }
     function addNotes(list) {
@@ -265,6 +291,10 @@
         else hi = mid - 1;
       }
       if (best < 0) return null;
+      // a selection split over two tiles breaks after a sentence if one ends late enough on the first
+      if (grouped) for (var k = best; k > 0 && k >= Math.floor(best * 0.7); k--) {
+        if (/[.!?…]["”’)]*\s*$/.test(partOf(b, pts[k], true).textContent)) { best = k; break; }
+      }
       // keep at least two lines over the page too: measure what would run over
       var probe = function (k) { var r = partOf(b, pts[k], false); r.classList.add("cont"); flow.appendChild(r); var hh = r.offsetHeight; r.remove(); return hh; };
       while (best > 0 && probe(best) < 2 * LH) best--;
@@ -317,8 +347,84 @@
       newPage(); place(b);
     }
 
+    // the white left on a tile: one of the piece's flowers, as large as the space allows,
+    // turning through them so neighbouring tiles differ
+    // the flowers for the white: the piece's own cuttings first, then the rest of the album,
+    // and none twice until every one has been used
+    var pool = null;
+    function fillPool() {
+      if (pool) return pool;
+      // a cutting whose petals run off its picture is left out, or its whole version used instead ("tile" in the manifest)
+      var entry = function (f, own) {
+        var t = MAN[f].tile, e = MAN[t || f];
+        return e && { src: FL + e.file, w: e.w, h: e.h, name: f.replace(/^cut-|\.webp$/g, ""), own: own };
+      };
+      var have = cutSizes.map(function (c) { return c.src.split("/").pop(); });
+      var rest = Object.keys(MAN).filter(function (f) { return MAN[f].kind === "cutting" && have.indexOf(f) < 0; });
+      return (pool = have.filter(function (f) { return MAN[f]; }).map(function (f) { return entry(f, true); })
+        .concat(rest.map(function (f) { return entry(f, false); })).filter(Boolean)
+        // and any other picture a tile asks for by name (the tall ones "lying-" on their side, for a low, wide gap)
+        .concat(Object.keys(CHOSEN).filter(function (t) { return t > 1 && !MAN["cut-" + CHOSEN[t] + ".webp"] && MAN[CHOSEN[t] + ".webp"]; })
+          .map(function (t) { return entry(CHOSEN[t] + ".webp", false); })));
+    }
+    function fill() {
+      var room = BODY - used(), all = fillPool();
+      if (room < 46 || !all.length) return;
+      var isCut = function (c, name) { return c.name === name; };
+      var want = CHOSEN[pages.length];
+      var kept = function (c) { return Object.keys(CHOSEN).some(function (t) { return isCut(c, CHOSEN[t]); }); };   // promised to a tile by name
+      if (all.every(function (c, k) { return fillUses[k] || kept(c); })) fillUses = [];    // all used once: start again
+      var W = 284 * 0.8, H = Math.min(room - 14, 230), best = null;
+      all.forEach(function (c, k) {
+        if (want && all.some(function (d) { return isCut(d, want); }) ? !isCut(c, want) : fillUses[k] || k === lastFill || kept(c)) return;
+        var sc = Math.min((c.w > c.h * 1.5 && isCut(c, want) ? 262 : W) / c.w, H / c.h), a = c.w * sc * c.h * sc * (c.own ? 1.6 : 1);
+        if (Math.max(c.w, c.h) * sc < (isCut(c, want) ? 60 : 100)) return;                     // too small to read as a flower: a speck, not a cutting
+        if (!best || a > best.a) best = { k: k, c: c, sc: sc, a: a };
+      });
+      if (!best) return;
+      lastFill = best.k; fillUses[best.k] = 1;
+      var f = h("div", "fill"); f.style.height = room + "px";
+      var m = h("div", "mount"); // a low gap only ever holds a picture asked for by name: a fixed tilt, so that adding one leaves the other tiles' tilts alone
+      m.style.transform = "rotate(" + (room < 90 ? -1 : (R() - 0.5) * 5).toFixed(1) + "deg)";
+      m.appendChild(img(best.c.src, best.c.w * best.sc, best.c.h * best.sc));
+      f.appendChild(m); flow.appendChild(f);
+    }
+    // how tall a selection runs on an empty tile
+    function measure(g, snug) {
+      p.classList.toggle("snug", !!snug);
+      var probe = h("div", "flow " + kind);
+      g.forEach(function (b) { probe.appendChild(b.cloneNode(true)); });
+      flow.parentNode.insertBefore(probe, flow);
+      var hh = probe.offsetHeight;
+      probe.remove();
+      p.classList.remove("snug");
+      return hh;
+    }
+
     newPage();
-    blocks.forEach(function (b) { if (b.nodeType === 1) place(b); });
+    if (grouped) groups.forEach(function (g, gi) {
+      if (gi > 0) newPage();
+      g = g.slice();
+      // the first paragraph on a tile starts flush (the very first one gets the initial)
+      if (g[0].tagName === "P") { if (firstBlock && !g[0].classList.contains("xs")) { g[0].classList.add("first"); if (/^\s*[gpqy]/.test(g[0].textContent)) g[0].classList.add("tail"); } else g[0].classList.add("cont"); }
+      var hh = measure(g, false);
+      if (hh > BODY) {
+        if (measure(g, true) <= BODY) p.classList.add("snug");                 // a touch smaller fits it on one tile
+        else cap = Math.min(BODY, Math.ceil(hh / 2 / LH) * LH + LH);           // else split it evenly over two
+      }
+      g.forEach(function (b) { if (b.nodeType === 1) place(b); });
+    });
+    else blocks.forEach(function (b) { if (b.nodeType === 1) place(b); });
+    if (grouped) {
+      if (pending.length) {                  // footnotes still waiting: here if they fit, else a tile of their own
+        var left0 = pending; pending = [];
+        var got0 = addNotes(left0);
+        if (!fits()) { dropNotes(got0); pending = left0; newPage(); }
+      }
+      fill();
+      pages.forEach(function (pg, i) { if (i > 0) { var fo = h("div", "folio", String(i + 1)); fo.setAttribute("aria-hidden", "true"); pg.appendChild(fo); } });
+      return;
+    }
     // notes still waiting at the very end: on this page if they fit, else a page of their own
     if (pending.length) {
       var left = pending; pending = [];
@@ -547,63 +653,88 @@
     }
     rg.setEnd(b, b.childNodes.length); return rg;
   }
+  // The spec: selections separated by ";" (each one becomes its own tile, or two if it must),
+  // the parts of a selection by ",". A part is a block index, or index:start-end for some of
+  // its words, optionally followed by +text, a few literal characters to put in front of it
+  // (the author's own, e.g. "...... "). Returns a list of selections, each a list of elements.
   function picksFrom(art, spec) {
-    var blocks = Array.prototype.slice.call(art.querySelector(".text").children), out = [], prev = null;
-    spec.split(",").map(function (x) {
-      var m = /^(\d+)(?::(\d+)-(\d+))?$/.exec(x);
-      return m && { i: +m[1], s: m[2] != null ? +m[2] : null, e: m[3] != null ? +m[3] : null };
-    }).filter(Boolean).sort(function (a, b) { return a.i - b.i || (a.s || 0) - (b.s || 0); }).forEach(function (it) {
-      var b = blocks[it.i]; if (!b) return;
-      var whole = it.s == null, el;
-      if (whole) el = b.cloneNode(true);
-      else {
-        el = b.cloneNode(false); el.appendChild(rangeAt(b, it.s, it.e).cloneContents());
-        var lines = el.querySelectorAll(".l"), head = lines[0] || el, tail = lines[lines.length - 1] || el;
-        if (it.s > 0) { el.classList.add("cont", "xs"); head.insertBefore(doc.createTextNode("\u2026"), head.firstChild); }
-        if (it.e < b.textContent.length) tail.appendChild(doc.createTextNode("\u2026"));
-      }
-      // a row of dots where the teaser skips over text
-      if (prev && !(prev.whole && whole && it.i === prev.i + 1)) out.push(h("div", "gap", "&middot; &middot; &middot;"));
-      out.push(el); prev = { i: it.i, whole: whole };
-    });
-    return out;
+    var blocks = Array.prototype.slice.call(art.querySelector(".text").children);
+    var endsSentence = function (s) { return /[.!?\u2026]["\u201d\u2019)]*\s*$/.test(s); };
+    return spec.split(";").map(function (group) {
+      var out = [], prev = null;
+      group.split(",").map(function (x) {
+        var m = /^(\d+)(?::(\d+)-(\d+))?(?:\+(.*))?$/.exec(x);
+        return m && { i: +m[1], s: m[2] != null ? +m[2] : null, e: m[3] != null ? +m[3] : null, lead: m[4] || "" };
+      }).filter(Boolean).forEach(function (it) {
+        var b = blocks[it.i]; if (!b) return;
+        var full = b.textContent, s = it.s == null ? 0 : it.s, e = it.e == null ? full.length : it.e, el;
+        if (s === 0 && e >= full.length) el = b.cloneNode(true);
+        else {
+          el = b.cloneNode(false); el.appendChild(rangeAt(b, s, e).cloneContents());
+          var lines = el.querySelectorAll(".l"), head = lines[0] || el, tail = lines[lines.length - 1] || el;
+          // mark a cut with "\u2026" only where it falls inside a sentence
+          if (s > 0) { el.classList.add("cont", "xs"); if (!endsSentence(full.slice(0, s))) head.insertBefore(doc.createTextNode("\u2026"), head.firstChild); }
+          if (e < full.length && !endsSentence(full.slice(s, e))) tail.appendChild(doc.createTextNode("\u2026"));
+        }
+        if (it.lead) { var hd = el.querySelector(".l") || el; hd.insertBefore(doc.createTextNode(it.lead), hd.firstChild); }
+        // a row of dots where a selection skips over text
+        if (prev && !(it.i === prev.i && s <= prev.e + 1) && !(it.i === prev.i + 1 && prev.e >= blocks[prev.i].textContent.length && s === 0))
+          out.push(h("div", "gap", "&middot; &middot; &middot;"));
+        out.push(el); prev = { i: it.i, e: e };
+      });
+      return out;
+    }).filter(function (g) { return g.length; });
   }
   function picker(art) {
     root.classList.add("picking");
     var text = art.querySelector(".text"), blocks = Array.prototype.slice.call(text.children);
     blocks.forEach(function (b, i) { b.dataset.i = i; });
-    var sel = {}, ex = [];
+    // each tap on a passage, or each run of selected words (across paragraphs too), is one
+    // selection, and each selection becomes its own tile (two if it must)
+    var groups = [];                                          // { at: [block, offset], parts: ["i" | "i:s-e"], blocks: [i] }
     var bar = h("div", "pickbar",
       '<span class="msg"></span><span class="btns"><button type="button" class="add">add selected words</button>' +
       '<button type="button" class="all">whole piece</button><button type="button" class="go">make tiles &rarr;</button></span>');
     doc.body.appendChild(bar);
     var msg = bar.querySelector(".msg"), go = bar.querySelector(".go");
+    function marks() {
+      blocks.forEach(function (b) { b.classList.remove("picked", "part"); });
+      groups.forEach(function (g) { g.parts.forEach(function (pt) { blocks[parseInt(pt, 10)].classList.add(/:/.test(pt) ? "part" : "picked"); }); });
+    }
     function upd(note) {
-      var n = Object.keys(sel).length + ex.length;
-      msg.textContent = note || (n ? "title + " + n + (n > 1 ? " passages" : " passage") : "tap passages, or select words and add them");
+      var n = groups.length;
+      msg.textContent = note || (n ? "title + " + n + (n > 1 ? " tiles (or more, if one runs long)" : " tile") : "tap passages, or select words and add them; each is one tile");
       go.disabled = !n;
     }
     text.addEventListener("click", function (e) {
       if (String(getSelection())) return;                     // selecting words, not tapping
       var b = e.target.closest(".text > *"); if (!b) return;
       e.preventDefault();
-      var i = b.dataset.i;
-      if (sel[i]) { delete sel[i]; b.classList.remove("picked"); } else { sel[i] = 1; b.classList.add("picked"); }
-      upd();
+      var i = +b.dataset.i, had = groups.filter(function (g) { return g.blocks.indexOf(i) >= 0; });
+      if (had.length) groups = groups.filter(function (g) { return had.indexOf(g) < 0; });   // tapping a chosen passage lets it go
+      else groups.push({ at: [i, 0], parts: [String(i)], blocks: [i] });
+      marks(); upd();
     });
     bar.querySelector(".add").addEventListener("click", function () {
       var s = getSelection(); if (!s.rangeCount || s.isCollapsed) return upd("select some words first");
       var r = s.getRangeAt(0), el = function (n) { return (n.nodeType === 1 ? n : n.parentNode).closest(".text > *"); };
-      var b = el(r.startContainer);
-      if (!b || b !== el(r.endContainer)) return upd("select words within one paragraph");
-      var off = function (node, o) { var q = doc.createRange(); q.setStart(b, 0); q.setEnd(node, o); return q.toString().length; };
-      ex.push([+b.dataset.i, off(r.startContainer, r.startOffset), off(r.endContainer, r.endOffset)]);
-      b.classList.add("part"); s.removeAllRanges(); upd();
+      var b1 = el(r.startContainer), b2 = el(r.endContainer);
+      if (!b1 || !b2) return upd("select words inside the piece");
+      var off = function (b, node, o) { var q = doc.createRange(); q.setStart(b, 0); q.setEnd(node, o); return q.toString().length; };
+      var i1 = +b1.dataset.i, i2 = +b2.dataset.i, s1 = off(b1, r.startContainer, r.startOffset), e2 = off(b2, r.endContainer, r.endOffset);
+      var part = function (i, s, e) { var L = blocks[i].textContent.length; return s <= 0 && e >= L ? String(i) : i + ":" + s + "-" + e; };
+      var parts = [], bl = [];
+      for (var i = i1; i <= i2; i++) {
+        parts.push(part(i, i === i1 ? s1 : 0, i === i2 ? e2 : blocks[i].textContent.length)); bl.push(i);
+      }
+      groups.push({ at: [i1, s1], parts: parts, blocks: bl });
+      s.removeAllRanges(); marks(); upd();
     });
     function open(spec) { location.hash = "p=" + spec; }        // the hashchange reloads into tiles
     bar.querySelector(".all").addEventListener("click", function () { open("all"); });
     go.addEventListener("click", function () {
-      open(Object.keys(sel).concat(ex.map(function (x) { return x[0] + ":" + x[1] + "-" + x[2]; })).join(","));
+      var gs = groups.slice().sort(function (a, b) { return a.at[0] - b.at[0] || a.at[1] - b.at[1]; });
+      open(gs.map(function (g) { return g.parts.join(","); }).join(";"));
     });
     upd();
   }
@@ -733,8 +864,11 @@
       tiles(); pages = Array.prototype.slice.call(book.querySelectorAll(".page")); sides();
       job = buildIndex().then(paged);
     } else if (art && wantTiles && spec) {                    // a teaser, as tiles
-      tiles(); tilesBar();
-      job = buildPiece(art, spec === "all" ? null : picksFrom(art, decodeURIComponent(spec))).then(paged);
+      tiles(); if (SOLO) root.classList.add("solo"); else tilesBar();
+      job = buildPiece(art, spec === "all" ? null : picksFrom(art, decodeURIComponent(spec))).then(paged).then(function () {
+        doc.documentElement.dataset.pages = pages.length;
+        if (SOLO) { pages.forEach(function (pg, i) { pg.classList.toggle("shown", i === SOLO - 1); }); root.classList.add("soloed"); }
+      });
     } else if (art && wantTiles) {                            // choosing the passages
       picker(art); return;
     } else if (art) buildRead(art);                           // reading

@@ -371,6 +371,7 @@
     },
     {
         "file":  "cut-red-admiral.webp",
+        "tile":  "whole-red-admiral.webp",
         "grow":  "cut-red-admiral-grow.png",
         "kind":  "cutting",
         "common_name":  "Red admiral butterfly",
@@ -387,7 +388,25 @@
         "commons_file":  "File:Jacques Le Moyne de Morgues. Daffodils and a Red Admiral Butterfly.jpg"
     },
     {
+        "file":  "cut-red-admiral-underside.webp",
+        "grow":  "cut-red-admiral-underside-grow.png",
+        "kind":  "cutting",
+        "common_name":  "Red admiral butterfly",
+        "subject":  "red admiral butterfly, wings open, seen from underneath",
+        "w":  900,
+        "h":  600,
+        "stem_edge":  "none",
+        "colours":  [
+                        "#2f2e21",
+                        "#57523d",
+                        "#8a7c61"
+                    ],
+        "vam_url":  "https://collections.vam.ac.uk/item/O25821/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Sweet Violet and Red Admiral Butterfly.jpg"
+    },
+    {
         "file":  "cut-columbine.webp",
+        "tile":  "none",
         "grow":  "cut-columbine-grow.png",
         "kind":  "cutting",
         "common_name":  "Double columbine",
@@ -405,6 +424,7 @@
     },
     {
         "file":  "cut-iris.webp",
+        "tile":  "none",
         "grow":  "cut-iris-grow.png",
         "kind":  "cutting",
         "common_name":  "German iris",
@@ -422,6 +442,7 @@
     },
     {
         "file":  "cut-dog-rose.webp",
+        "tile":  "whole-dog-rose.webp",
         "grow":  "cut-dog-rose-grow.png",
         "kind":  "cutting",
         "common_name":  "Dog rose",
@@ -439,6 +460,7 @@
     },
     {
         "file":  "cut-cyclamen.webp",
+        "tile":  "none",
         "grow":  "cut-cyclamen-grow.png",
         "kind":  "cutting",
         "common_name":  "Cyclamen",
@@ -456,6 +478,7 @@
     },
     {
         "file":  "cut-daffodil.webp",
+        "tile":  "none",
         "grow":  "cut-daffodil-grow.png",
         "kind":  "cutting",
         "common_name":  "Daffodil",
@@ -507,6 +530,7 @@
     },
     {
         "file":  "cut-periwinkle.webp",
+        "tile":  "whole-periwinkle.webp",
         "grow":  "cut-periwinkle-grow.png",
         "kind":  "cutting",
         "common_name":  "Periwinkle",
@@ -524,6 +548,7 @@
     },
     {
         "file":  "cut-lily-sprig.webp",
+        "tile":  "none",
         "grow":  "cut-lily-sprig-grow.png",
         "kind":  "cutting",
         "common_name":  "Lily of the valley",
@@ -558,6 +583,7 @@
     },
     {
         "file":  "cut-rose-leaves-caterpillar.webp",
+        "tile":  "none",
         "grow":  "cut-rose-leaves-caterpillar-grow.png",
         "kind":  "cutting",
         "common_name":  "Lackey moth caterpillar on dog rose leaves",
@@ -572,5 +598,161 @@
                     ],
         "vam_url":  "https://collections.vam.ac.uk/item/O25909/",
         "commons_file":  "File:Jacques Le Moyne de Morgues. Two dog roses on a stem and a lackey moth caterpillar.jpg"
+    },
+    {
+        "file":  "whole-red-admiral.webp",
+        "grow":  "whole-red-admiral-grow.png",
+        "kind":  "whole",
+        "common_name":  "Red admiral butterfly",
+        "subject":  "Red admiral butterfly, with all of its shadow (for tiles)",
+        "w":  837,
+        "h":  600,
+        "stem_edge":  "none",
+        "vam_url":  "https://collections.vam.ac.uk/item/O25821/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Daffodils and a Red Admiral Butterfly.jpg"
+    },
+    {
+        "file":  "whole-periwinkle.webp",
+        "grow":  "whole-periwinkle-grow.png",
+        "kind":  "whole",
+        "common_name":  "Periwinkle",
+        "subject":  "Periwinkle, one flower, all petals (for tiles)",
+        "w":  456,
+        "h":  600,
+        "stem_edge":  "none",
+        "vam_url":  "https://collections.vam.ac.uk/item/O25831/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Periwinkle.jpg"
+    },
+    {
+        "file":  "whole-dog-rose.webp",
+        "grow":  "whole-dog-rose-grow.png",
+        "kind":  "whole",
+        "common_name":  "Dog rose",
+        "subject":  "Dog rose, one flower, no stem (for tiles)",
+        "w":  649,
+        "h":  600,
+        "stem_edge":  "none",
+        "vam_url":  "https://collections.vam.ac.uk/item/O25909/",
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Two dog roses on a stem and a lackey moth caterpillar.jpg"
+    },
+    {
+        "file":  "forget-me-not.webp",
+        "grow":  "forget-me-not-grow.png",
+        "kind":  "whole",
+        "common_name":  "Field forget-me-not",
+        "subject":  "Field forget-me-not, whole plant or stem (for tiles)",
+        "w":  869,
+        "h":  1200,
+        "commons_file":  "File:Myosotis arvensis — Flora Batava — Volume v5.jpg"
+    },
+    {
+        "file":  "harebell.webp",
+        "grow":  "harebell-grow.png",
+        "kind":  "whole",
+        "common_name":  "Harebell",
+        "subject":  "Harebell, whole plant or stem (for tiles)",
+        "w":  466,
+        "h":  1200,
+        "commons_file":  "File:Campanula rotundifolia — Flora Batava — Volume v4.jpg"
+    },
+    {
+        "file":  "stitchwort.webp",
+        "grow":  "stitchwort-grow.png",
+        "kind":  "whole",
+        "common_name":  "Stitchwort",
+        "subject":  "Stitchwort, whole plant or stem (for tiles)",
+        "w":  1176,
+        "h":  1200,
+        "commons_file":  "File:Stellaria graminea — Flora Batava — Volume v1.jpg"
+    },
+    {
+        "file":  "vetch.webp",
+        "grow":  "vetch-grow.png",
+        "kind":  "whole",
+        "common_name":  "Vetch",
+        "subject":  "Vetch, whole plant or stem (for tiles)",
+        "w":  979,
+        "h":  1200,
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Vetch and Black-veined White Butterfly.jpg"
+    },
+    {
+        "file":  "milkwort.webp",
+        "grow":  "milkwort-grow.png",
+        "kind":  "whole",
+        "common_name":  "Milkwort",
+        "subject":  "Milkwort, whole plant or stem (for tiles)",
+        "w":  866,
+        "h":  1200,
+        "commons_file":  "File:Polygala vulgaris — Flora Batava — Volume v3.jpg"
+    },
+    {
+        "file":  "lying-marsh-bedstraw.webp",
+        "grow":  "lying-marsh-bedstraw-grow.png",
+        "kind":  "whole",
+        "common_name":  "Marsh bedstraw",
+        "subject":  "Marsh bedstraw, whole plant or stem, laid on its side (for tiles)",
+        "w":  1200,
+        "h":  484,
+        "commons_file":  "File:Galium palustre — Flora Batava — Volume v5.jpg"
+    },
+    {
+        "file":  "lying-bugloss.webp",
+        "grow":  "lying-bugloss-grow.png",
+        "kind":  "whole",
+        "common_name":  "Bugloss",
+        "subject":  "Bugloss, whole plant or stem, laid on its side (for tiles)",
+        "w":  1200,
+        "h":  678,
+        "commons_file":  "File:Bugloss and Painted Lady Butterfly.jpg"
+    },
+    {
+        "file":  "lying-cow-wheat.webp",
+        "grow":  "lying-cow-wheat-grow.png",
+        "kind":  "whole",
+        "common_name":  "Cow wheat",
+        "subject":  "Cow wheat, whole plant or stem, laid on its side (for tiles)",
+        "w":  1200,
+        "h":  658,
+        "commons_file":  "File:Jacques Le Moyne de Morgues. Cow-wheat.jpg"
+    },
+    {
+        "file":  "lying-bent-grass.webp",
+        "grow":  "lying-bent-grass-grow.png",
+        "kind":  "whole",
+        "common_name":  "Bent grass",
+        "subject":  "Bent grass, whole plant or stem, laid on its side (for tiles)",
+        "w":  1200,
+        "h":  321,
+        "commons_file":  "File:Agrostis vulgaris — Flora Batava — Volume v6.jpg"
+    },
+    {
+        "file":  "lying-quaking-grass.webp",
+        "grow":  "lying-quaking-grass-grow.png",
+        "kind":  "whole",
+        "common_name":  "Quaking grass",
+        "subject":  "Quaking grass, whole plant or stem, laid on its side (for tiles)",
+        "w":  1200,
+        "h":  623,
+        "commons_file":  "File:Briza media — Flora Batava — Volume v4.jpg"
+    },
+    {
+        "file":  "lying-golden-oat.webp",
+        "grow":  "lying-golden-oat-grow.png",
+        "kind":  "whole",
+        "common_name":  "Golden oat",
+        "subject":  "Golden oat, whole plant or stem, laid on its side (for tiles)",
+        "w":  1200,
+        "h":  608,
+        "commons_file":  "File:Avena flavescens — Flora Batava — Volume v3.jpg"
+    },
+    {
+        "file":  "lying-wavy-hair-grass.webp",
+        "grow":  "lying-wavy-hair-grass-grow.png",
+        "kind":  "whole",
+        "common_name":  "Wavy hair grass",
+        "subject":  "Wavy hair grass, whole plant or stem, laid on its side (for tiles)",
+        "w":  1200,
+        "h":  612,
+        "commons_file":  "File:Aira flexuosa — Flora Batava — Volume v3.jpg"
     }
 ]
