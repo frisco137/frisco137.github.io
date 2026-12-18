@@ -5,48 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noai, noimageai">
 <title>Not here</title>
-<!-- GitHub Pages serves this one page for every missing address on the site.
-     Under /chloris/ it dresses as Chloris; anywhere else it stays plain. -->
-<script>
-  if (/^\/chloris(\/|$)/.test(location.pathname)) {
-    document.documentElement.className = "ch";
-    document.write('<link rel="stylesheet" href="/chloris/chloris.css"><link rel="icon" href="/chloris/favicon.svg">');
-    document.title = "Not here · Chloris";
-  }
-</script>
 <style>
   @font-face { font-family: "EB Garamond"; src: url("/fonts/eb-garamond/eb-garamond-roman.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
-  html:not(.ch) {
+  html {
     background-color: #fff; background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), url("/images/paper-neutral-a.webp"), url("/images/paper-neutral-b.webp"); background-size: auto, 256px 256px, 200px 200px; background-blend-mode: normal, multiply, multiply;
     font: 21px/1.5 "EB Garamond", Garamond, "Times New Roman", serif; color: #1a1a1d;
   }
-  html:not(.ch) body { margin: 0; }
-  html:not(.ch) .r { max-width: 36rem; margin: 18vh auto 0; padding: 0 24px; }
-  html:not(.ch) .r p { margin: 0 0 0.5em; }
-  html:not(.ch) .r a { color: #1b2a4a; text-decoration-color: rgba(27, 42, 74, 0.45); text-underline-offset: 3px; }
-  html:not(.ch) .nf { display: none; }
-  html.ch .r { display: none; }
-  html.ch .nf { max-width: calc(27rem + var(--pl) + var(--pr)) !important; text-align: center; padding-top: 12vh !important; }
-  html.ch .nf .dev { display: flex; justify-content: center; margin-bottom: 18px; }
-  html.ch .nf .ov { margin: 0; font-family: "IM Fell English", Georgia, serif; font-style: italic; font-size: 30px; line-height: 36px; color: var(--ink); }
-  html.ch .nf .tr { margin: 8px 0 0; font-size: 0.8em; line-height: 1.5; font-style: italic; color: var(--soft); }
-  html.ch .nf .tr span { display: block; margin-top: 2px; font-style: normal; font-size: 0.85em; color: var(--muted); font-variant-caps: all-small-caps; letter-spacing: 0.14em; }
-  html.ch .nf .msg { margin: 2.2em auto 0; max-width: 21em; text-wrap: balance; font-size: 0.86em; line-height: 1.6; color: var(--soft); }
-  html.ch .nf .back { margin: 1.8em 0 0; font-size: 0.8em; font-variant-caps: all-small-caps; letter-spacing: 0.12em; }
-  html.ch .nf .back a { color: var(--link); border-bottom: 1px solid var(--link-line); }
+  body { margin: 0; }
+  .r { max-width: 36rem; margin: 18vh auto 0; padding: 0 24px; }
+  .r p { margin: 0 0 0.5em; }
+  .r a { color: #1b2a4a; text-decoration-color: rgba(27, 42, 74, 0.45); text-underline-offset: 3px; }
 </style>
 </head>
 <body>
 <main class="r">
   <p>Nothing here.</p>
   <p><a href="/">Srijan Tiwari</a></p>
-</main>
-<main class="book nf">
-  <div class="dev" aria-hidden="true"><img class="flower stem-right" src="/chloris/flowers/cut-rose-leaves-caterpillar.webp" width="77" height="90" alt=""></div>
-  <p class="ov" lang="la">Chloris eram, quae Flora vocor.</p>
-  <p class="tr">I, who am called Flora, was Chloris.<span>Ovid, Fasti v.195</span></p>
-  <p class="msg">nothing grows at this address. the page may have changed its name, as she did, or the caterpillar got to it.</p>
-  <p class="back"><a href="/chloris/">&larr; contents</a></p>
 </main>
 </body>
 </html>
