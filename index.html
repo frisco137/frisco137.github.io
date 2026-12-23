@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Srijan Tiwari</title>
-<meta name="description" content="Srijan Tiwari, undergraduate researcher at IIT Roorkee working on prior-fitted networks, tabular foundation models and Bayesian in-context learning.">
+<meta name="description" content="Srijan Tiwari, undergraduate researcher at IIT Roorkee. What neural networks compute and how they learn it: prior-fitted networks, tabular foundation models and grokking.">
 <meta property="og:title" content="Srijan Tiwari">
-<meta property="og:description" content="Prior-fitted networks, tabular foundation models and Bayesian in-context learning.">
+<meta property="og:description" content="What neural networks compute and how they learn it: prior-fitted networks, tabular foundation models and grokking.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cg fill='%23dcaaa0'%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='9'/%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='9' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='9' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='9' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-9' rx='5.5' ry='9' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='4' fill='%23c4a15a'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cg fill='%236f86b5'%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(0)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(45)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(90)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(135)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(180)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(225)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(270)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(315)'/%3E%3C/g%3E%3Ccircle r='5' fill='%23453f6e'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/eb-garamond/eb-garamond-roman.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   /* EB Garamond, SIL Open Font License (fonts/eb-garamond/OFL.txt) */
@@ -134,9 +134,8 @@
 
   p { margin: 0 0 1rem; }
   /* Intro: one lead sentence a step up, the detail a step down, the ask in ink */
-  .lead { font-size: 1.13em; line-height: 1.42; margin-bottom: 1.1rem; }
-  .intro p:not(.lead):not(.note) { color: var(--soft); }
-  .note { font-style: italic; color: var(--ink); }
+  .lead { font-size: 1.13em; line-height: 1.42; margin-bottom: 1.1rem; text-wrap: pretty; }
+  .intro p:not(.lead) { color: var(--soft); text-wrap: pretty; }
 
   h2 {
     font-size: 1em;
@@ -165,10 +164,10 @@
   .nobr { white-space: nowrap; }
   .paper .meta { display: block; font-size: 0.84em; color: var(--muted); margin: 0.2rem 0 0; }
   .paper .meta .me { color: var(--soft); }
-  .paper .where { display: block; font-size: 0.84em; color: var(--muted); margin: 0 0 0.35rem; }
+  .paper .where { display: block; font-size: 0.84em; line-height: 1.4; color: var(--muted); margin: 0 0 0.35rem; }
   .paper .venue { color: var(--ink); }
-  .paper .meta a { margin-left: 0.15rem; }
-  .paper .finding { margin: 0; font-size: 0.92em; color: var(--soft); }
+  .paper .where .sep { margin: 0 0.3em; }
+  .paper .finding { margin: 0; font-size: 0.92em; color: var(--soft); text-wrap: pretty; }
   .footnote { font-size: 0.78em; color: var(--muted); margin-top: -1rem; }
 
   .plain { list-style: none; margin: 0; padding: 0; font-size: 0.92em; color: var(--soft); }
@@ -189,10 +188,31 @@
     header { height: 10.6rem; padding-bottom: 0; }
     .specimen.headpiece { width: min(18rem, calc(100% - 26.5rem)); }
   }
+  /* Shoulder notes, as in an old scholarly book: section names and where each
+     paper stands are set in a narrow column at the left, and the text keeps a
+     bookish measure (about 65 to 75 characters) beside them. Reading down the left
+     gives the record, reading down the right gives the work. */
+  @media (min-width: 900px) {
+    main { max-width: 54rem; --note: 10.6rem; --gap: 2.4rem; }
+    .noted { position: relative; padding-left: calc(var(--note) + var(--gap)); margin-top: 3.6rem; }
+    .noted h3 { margin-bottom: 1.5rem; }
+    .papers { margin-bottom: 3rem; }
+    .noted h2 { position: absolute; left: 0; top: 0; width: var(--note); margin: 0; }
+    .paper { display: grid; grid-template-columns: var(--note) minmax(0, 1fr); column-gap: var(--gap);
+             margin-left: calc(-1 * (var(--note) + var(--gap))); }
+    .paper > * { grid-column: 2; }
+    .paper .title { align-self: baseline; }
+    .paper .where { grid-column: 1; grid-row: 1 / span 3; align-self: baseline; margin: 0; }
+    .paper .where > * { display: block; }
+    .paper .where .sep { display: none; }
+    .paper .where a { display: inline-block; margin-top: 0.15rem; }
+    .paper .meta { margin-bottom: 0.4rem; }
+    footer { padding-left: calc(var(--note) + var(--gap)); }
+  }
   /* Wide screens: a wider centred column, and the whole plate again as a
      tailpiece at the end, in the left margin. Both scroll with the text. */
-  @media (min-width: 1100px) {
-    .page { position: relative; --col: clamp(50rem, 60vw, 66rem); }   /* main's width; its side padding is 1.6rem */
+  @media (min-width: 1200px) {
+    .page { position: relative; --col: clamp(54rem, 60vw, 60rem); }   /* main's width; its side padding is 1.6rem */
     .plate { display: block; }
     .plate .specimen { position: absolute; }
     .plate img { display: block; width: 100%; height: auto; }
@@ -255,7 +275,7 @@
   <p class="affil sc">Electrical Engineering &middot; IIT&nbsp;Roorkee</p>
   <ul class="links sc">
     <li><a id="email" href="#">email</a><noscript> srijan_t [at] ee.iitr.ac.in</noscript></li>
-    <!-- <li><a href="cv.pdf">cv</a></li>  restore once cv.pdf is added -->
+    <li><a href="cv.pdf">cv</a></li>
     <li><a href="https://scholar.google.com/citations?user=JLKuOywAAAAJ">scholar</a></li>
     <li><a href="https://github.com/frisco137">github</a></li>
     <li><a href="https://linkedin.com/in/srijan137">linkedin</a></li>
@@ -263,16 +283,22 @@
 </header>
 
 <section class="intro">
-  <p class="lead">I study whether neural networks trained to imitate Bayesian inference actually perform it.
-  My focus is on prior-fitted networks and the tabular foundation models built on them.</p>
+  <p class="lead">I study what neural networks actually compute, and how they come to learn it.
+  My main question is whether networks trained to do Bayesian inference really do it.</p>
 
-  <p>I test released models against conditions that any Bayesian posterior mean must satisfy, and use
-  interpretability methods to find out what they represent internally. I also work on training
-  dynamics, in particular grokking. I am a third-year undergraduate, advised by
-  <a href="https://psquare-lab.github.io/">Prof. Parikshit Pareek</a>.</p>
+  <p>Prior-fitted networks, the kind behind TabPFN and TabICL, are trained to approximate a Bayesian
+  prediction in a single forward pass. They predict well, but good predictions do not settle whether
+  the inference behind them is Bayesian. So I check them against what a true posterior must satisfy,
+  and look inside to see what they have learned to represent.</p>
+
+  <p>The other half is how a network gets there. Some memorize their training data and generalize only
+  much later, and I wanted to know what holds them back.</p>
+
+  <p>I am a <span class="nobr">third-year</span> undergraduate, advised by
+  <a href="https://psquare-lab.github.io/">Prof.&nbsp;Parikshit Pareek</a>.</p>
 </section>
 
-<section>
+<section class="noted">
   <h2>Research</h2>
 
   <h3>Prior-fitted networks and Bayesian inference</h3>
@@ -281,27 +307,30 @@
       <span class="title">Prior-Fitted Networks Know When a Dataset Is <span class="nobr">Out-of-Prior</span></span>
       <span class="meta"><span class="me">Srijan Tiwari</span>, Tanishq Ahuja, Parikshit Pareek</span>
       <span class="where"><i class="venue">AAAI-27 Student Abstract Program</i></span>
-      <p class="finding">A score computed from a network&rsquo;s own hidden states, with no extra training,
-      detects datasets that fall outside its training prior. On synthetic regression it reaches an
-      AUROC of 0.88&ndash;1.00 across three models.</p>
+      <p class="finding">A prior-fitted network is reliable only on data that resemble its training
+      prior, and users cannot inspect that prior. We show that the network&rsquo;s own hidden states
+      reveal when a whole dataset falls outside it. On synthetic regression, a distance score that
+      needs no extra training reaches an AUROC of 0.88&ndash;1.00 across three models.</p>
     </li>
 
     <li class="paper">
-      <span class="title">Mechanistic Evidence for Spectral Structures in Prior-Data Fitted Networks</span>
-      <span class="meta">Kaustubh Sharma*, <span class="me">Srijan Tiwari</span>*, Ojasva Nema, Parikshit Pareek &middot; <a class="sc" href="https://arxiv.org/abs/2601.21731">arxiv</a></span>
-      <span class="where"><i class="venue">ICML 2026 Mechanistic Interpretability Workshop; under review at ICLR 2027</i></span>
-      <p class="finding">Seven prior-fitted networks, four of them released tabular models, encode the
-      frequency content of their context in a form that a linear probe can read. Interventions show that
-      it drives their predictions, and it can be decoded into an explicit kernel.</p>
+      <span class="title">Mechanistic Evidence for Spectral Structures in <span class="nobr">Prior-Data</span> Fitted Networks</span>
+      <span class="meta">Kaustubh Sharma*, <span class="me">Srijan Tiwari</span>*, Ojasva Nema, Parikshit Pareek</span>
+      <span class="where"><i class="venue">ICML 2026 Mechanistic Interpretability Workshop</i><span class="sep">&middot;</span><i>Under review at ICLR&nbsp;2027</i><span class="sep">&middot;</span><a class="sc" href="https://arxiv.org/abs/2601.21731">arxiv</a></span>
+      <p class="finding">We ask whether prior-fitted networks represent the frequency content of their
+      data, which is what fixes a stationary kernel. In seven networks, four of them released tabular
+      models, a linear probe reads it from the hidden states. In the four we intervened on, patching
+      shows that predictions depend on it. From one, we also decode an explicit kernel.</p>
     </li>
 
     <li class="paper">
       <span class="title">Are Tabular Foundation Models Bayesian In-Context Learners?</span>
       <span class="meta"><span class="me">Srijan Tiwari</span>, Parikshit Pareek</span>
-      <span class="where"><i class="venue">manuscript, 2026</i></span>
-      <p class="finding">TabPFN and TabICL fail a condition that every Bayesian posterior mean must
-      satisfy, even though their predictive intervals are well calibrated. In networks trained from
-      scratch, we trace the failure to how attention uses the labels.</p>
+      <span class="where"><i class="venue">Manuscript, 2026</i></span>
+      <p class="finding">Under Gaussian noise, the way a posterior mean responds to changes in the labels must be
+      symmetric and positive semidefinite, whatever the prior. Released TabPFN and TabICL models fail
+      this test even where their predictive intervals are well calibrated. Small networks that we train
+      on a known prior can nearly pass it.</p>
     </li>
   </ul>
 
@@ -309,22 +338,23 @@
   <ul class="papers">
     <li class="paper">
       <span class="title">Radial Suppression Accelerates Algorithmic Generalization: A Geometric Analysis of Delayed Generalization</span>
-      <span class="meta"><span class="me">Srijan Tiwari</span>, Aditya Chauhan*, Manjot Singh* &middot; <a class="sc" href="https://arxiv.org/abs/2606.32000">arxiv</a></span>
-      <span class="where"><i class="venue">ICML 2026 Workshop on High-dimensional Learning Dynamics</i></span>
-      <p class="finding">On modular arithmetic, delayed generalization is linked to the radial growth of
-      hidden representations. A penalty that limits this growth speeds up grokking by up to 6&times;
-      over strong weight decay.</p>
+      <span class="meta"><span class="me">Srijan Tiwari</span>, Aditya Chauhan*, Manjot Singh*</span>
+      <span class="where"><i class="venue">ICML 2026 Workshop on High-dimensional Learning Dynamics</i><span class="sep">&middot;</span><a class="sc" href="https://arxiv.org/abs/2606.32000">arxiv</a></span>
+      <p class="finding">On modular arithmetic, we link the delay before grokking to outward growth of
+      the hidden representations. A small penalty that keeps their norm near a fixed radius made an MLP
+      grok in less than half the epochs that strong weight decay needed, with a smaller gain for a
+      Transformer.</p>
     </li>
   </ul>
   <p class="footnote">* Equal contribution.</p>
 </section>
 
-<section>
+<section class="noted">
   <h2>Elsewhere</h2>
   <ul class="plain">
-    <li>Member, Data Science Group, IIT Roorkee.</li>
-    <li>Editor, <i>Geek Gazette</i> and <i>Watch Out!</i>, student publications of IIT Roorkee.</li>
-    <li>Volunteer teacher, science and mathematics for grades 6&ndash;8, The Potter&rsquo;s Clay School, Roorkee.</li>
+    <li>Editor at <i>Geek Gazette</i> and <i>Watch Out!</i>, student publications of IIT Roorkee.</li>
+    <li>Volunteer teacher of science and mathematics, grades 6&ndash;8, at The Potter&rsquo;s Clay School, Roorkee.</li>
+    <li>Member of the Data Science Group, IIT Roorkee.</li>
   </ul>
 </section>
 
