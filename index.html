@@ -10,6 +10,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cg fill='%236a6da6'%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(0)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(45)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(90)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(135)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(180)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(225)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(270)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(315)'/%3E%3C/g%3E%3Ccircle r='5' fill='%23453f6e'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/eb-garamond/eb-garamond-roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   /* EB Garamond, SIL Open Font License (fonts/eb-garamond/OFL.txt) */
   @font-face {
@@ -256,10 +257,15 @@
     header { padding-bottom: 1rem; }
     h1 { font-size: 3.2rem; }
     .affil { font-size: 1em; }
-    .links { flex-direction: column; gap: 0.15rem; margin-top: 0.9rem; }
-    .links li { line-height: 1.45; }
+    .links { flex-direction: column; gap: 0; margin-top: 0.6rem; }
+    /* Fingers: each link fills its whole row, wider than the word itself */
+    .links a { display: block; width: 7.5rem; padding: 0.35rem 0; line-height: 1.45; }
     .specimen.headpiece { height: 11.6rem; right: 0.6rem; }
     .lead { font-size: 1.06em; }
+  }
+  /* Fingers: a taller target around links in running text, with nothing moved */
+  @media (max-width: 600px), (pointer: coarse) {
+    .intro a, .plain a, .paper .where a { position: relative; padding-block: 0.6rem; }
   }
   @media (max-width: 360px) { .affil { font-size: 0.88em; letter-spacing: 0.03em; } }
   @media print {
@@ -310,19 +316,17 @@
 </header>
 
 <section class="intro">
-  <p class="lead">I study what neural networks actually compute, and how they come to learn it.
-  My main question is whether networks trained to do Bayesian inference really do it.</p>
+  <p class="lead">I am a <span class="nobr">third-year</span> undergraduate, advised by
+  <a href="https://psquare-lab.github.io/">Prof.&nbsp;Parikshit Pareek</a>.
+  <span class="own-line">I&nbsp;study what neural networks actually compute, and how they come to learn it.</span></p>
 
-  <p>Prior-fitted networks, the kind behind TabPFN and TabICL, are trained to approximate a Bayesian
-  prediction in a single forward pass. They predict well, but good predictions do not settle whether
-  the inference behind them is Bayesian. So I check them against what a true posterior must satisfy,
-  and look inside to see what they have learned to represent.</p>
+  <p>Prior-fitted networks, the kind behind TabPFN and TabICL, are trained to approximate Bayesian
+  inference, and they predict well. But do they really do it? We find that a network can predict
+  almost as well as the exact Bayesian answer, and still respond differently from it when one training
+  label changes. I want to know what these networks compute instead.</p>
 
-  <p>The other half is how a network gets there. Some memorize their training data and generalize only
-  much later, and I wanted to know what holds them back.</p>
-
-  <p>I am a <span class="nobr">third-year</span> undergraduate, advised by
-  <a href="https://psquare-lab.github.io/">Prof.&nbsp;Parikshit Pareek</a>.</p>
+  <p>I also study how networks learn. Some memorize their training data and generalize only much
+  later. What holds them back?</p>
 </section>
 
 <section class="noted">
@@ -357,7 +361,7 @@
       <p class="finding">Under Gaussian noise, the way a posterior mean responds to changes in the labels must be
       symmetric and positive semidefinite, whatever the prior. Released TabPFN and TabICL models fail
       this test even where their predictive intervals are well calibrated. Small networks that we train
-      on a known prior can nearly pass it.</p>
+      on a known prior can nearly&nbsp;pass&nbsp;it.</p>
     </li>
   </ul>
 
