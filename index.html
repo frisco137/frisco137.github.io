@@ -193,7 +193,7 @@
   .footnote { font-size: 0.78em; color: var(--muted); margin-top: -2.9rem; }
 
   .plain { list-style: none; margin: 0; padding: 0; font-size: 0.92em; color: var(--soft); }
-  .plain li { margin: 0 0 0.35rem; }
+  .plain li { margin: 0 0 0.35rem; text-wrap: pretty; }
 
   footer {
     margin-top: 4rem;
@@ -209,12 +209,12 @@
     main { max-width: 46rem; }
     header { height: 12rem; padding-bottom: 0; }
   }
-  /* Shoulder notes, as in an old scholarly book: section names and where each
-     paper stands are set in a narrow column at the left, and the text keeps a
-     bookish measure (about 65 to 75 characters) beside them. Reading down the left
-     gives the record, reading down the right gives the work. */
+  /* Shoulder notes, as in an old scholarly book: where each paper stands is set
+     in a narrow column at the right, flush with the end of the header rule. The
+     headings, the intro and the papers all start on one left edge. */
   @media (min-width: 900px) {
     main { max-width: 54rem; --note: 10.6rem; --gap: 2.4rem; }
+    .own-line { display: block; }
     /* Letterhead: the two blooms stand in the note column, and the name starts
        on the same edge as the papers. The intro runs the full width below. */
     header { height: auto; margin-bottom: 2.1rem; padding: 0 0 0.75rem calc(var(--note) + var(--gap)); border-bottom-color: rgba(18, 18, 20, 0.5); }
@@ -223,20 +223,17 @@
     .affil { font-size: 1.1em; line-height: 1.35; letter-spacing: 0.085em; color: var(--ink); }
     .links { column-gap: 1.45rem; margin-top: 0.95rem; font-size: 1.1em; }
     .links a { text-underline-offset: 0.22em; }
-    .noted { position: relative; padding-left: calc(var(--note) + var(--gap)); margin-top: 3.6rem; }
-    .noted h2, .noted h3 { margin-left: calc(-1 * (var(--note) + var(--gap))); }
+    .noted { margin-top: 3.6rem; }
     .noted h2 { margin-top: 0; }
-    .noted h2:has(+ .plain) { position: absolute; left: 0; top: -0.22em; margin: 0; }
-    .paper { display: grid; grid-template-columns: var(--note) minmax(0, 1fr); column-gap: var(--gap);
-             margin-left: calc(-1 * (var(--note) + var(--gap))); }
-    .paper > * { grid-column: 2; }
+    .noted h2:has(+ .plain) { margin-bottom: 1.1rem; }
+    .paper { display: grid; grid-template-columns: minmax(0, 1fr) 12.1rem; column-gap: 1.4rem; }
+    .paper > * { grid-column: 1; }
     .paper .title { align-self: baseline; }
-    .paper .where { grid-column: 1; grid-row: 1 / span 3; align-self: baseline; margin: 0; }
-    .paper .where > * { display: block; }
+    .paper .where { grid-column: 2; grid-row: 1 / span 3; align-self: baseline; margin: 0; text-align: right; }
+    .paper .where > * { display: block; text-wrap: balance; }
     .paper .where .sep { display: none; }
     .paper .where a { display: inline-block; margin-top: 0.15rem; }
     .paper .meta { margin-bottom: 0.3rem; }
-    footer { padding-left: calc(var(--note) + var(--gap)); }
   }
   /* Wide screens: a wider centred column, and the whole plate again as a
      tailpiece at the end, in the left margin. Both scroll with the text. */
@@ -346,7 +343,7 @@
     <li class="paper">
       <span class="title">Mechanistic Evidence for Spectral Structures in <span class="nobr">Prior-Data</span> Fitted Networks</span>
       <span class="meta">Kaustubh Sharma*, <span class="me">Srijan Tiwari</span>*, Ojasva Nema, Parikshit Pareek</span>
-      <span class="where"><i class="venue">ICML 2026 Mechanistic Interpretability Workshop</i><span class="sep">&middot;</span><i>Under review at ICLR&nbsp;2027</i><span class="sep">&middot;</span><a class="sc" href="https://arxiv.org/abs/2601.21731">arxiv</a></span>
+      <span class="where"><i class="venue">ICML 2026 Mechanistic Interpretability Workshop</i><span class="sep">&middot;</span><a class="sc" href="https://arxiv.org/abs/2601.21731">arxiv</a></span>
       <p class="finding">We ask whether prior-fitted networks represent the frequency content of their
       data, which is what fixes a stationary kernel. In seven networks, four of them released tabular
       models, a linear probe reads it from the hidden states. In the four we intervened on, patching
