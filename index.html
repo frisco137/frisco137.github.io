@@ -8,7 +8,7 @@
 <meta property="og:title" content="Srijan Tiwari">
 <meta property="og:description" content="What neural networks compute and how they learn it: prior-fitted networks, tabular foundation models and grokking.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cg fill='%236f86b5'%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(0)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(45)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(90)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(135)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(180)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(225)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(270)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(315)'/%3E%3C/g%3E%3Ccircle r='5' fill='%23453f6e'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cg fill='%236a6da6'%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(0)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(45)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(90)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(135)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(180)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(225)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(270)'/%3E%3Cpath d='M0-4L-5.2-16.5L-2-14.6L0-18.5L2-14.6L5.2-16.5Z' transform='rotate(315)'/%3E%3C/g%3E%3Ccircle r='5' fill='%23453f6e'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/eb-garamond/eb-garamond-roman.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   /* EB Garamond, SIL Open Font License (fonts/eb-garamond/OFL.txt) */
@@ -23,11 +23,24 @@
     font-weight: 400 600; font-style: italic; font-display: swap;
   }
 
+  /* Newsreader, SIL Open Font License (fonts/newsreader/OFL.txt): the reading text.
+     Scaled to sit level with Garamond, which sets the name and the small capitals. */
+  @font-face {
+    font-family: "Newsreader";
+    src: url("fonts/newsreader/newsreader-roman.woff2") format("woff2");
+    font-weight: 400 600; font-style: normal; font-display: swap; size-adjust: 93%;
+  }
+  @font-face {
+    font-family: "Newsreader";
+    src: url("fonts/newsreader/newsreader-italic.woff2") format("woff2");
+    font-weight: 400 600; font-style: italic; font-display: swap; size-adjust: 93%;
+  }
+
   :root {
     --paper: #fcfcfb;                 /* lightest neutral white */
-    --ink: #1a1a1d;                   /* printing ink: near-black, neutral */
-    --soft: #4e4e55;
-    --muted: #7a7a82;
+    --ink: #121214;                   /* printing ink: near-black, neutral */
+    --soft: #26262b;
+    --muted: #55555d;
     --rule: #cbcdd2;
     --accent: #24386a;                /* vintage navy */
     --link: #1b2a4a;                  /* links: midnight navy, with a line in the same ink */
@@ -49,8 +62,9 @@
   body {
     margin: 0;
     color: var(--ink);
-    font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+    font-family: "Newsreader", "EB Garamond", Garamond, "Times New Roman", serif;
     font-size: 1.42rem;               /* ~21px */
+    font-weight: 490;                 /* a little heavier than regular, so it reads clearly on screens */
     line-height: 1.5;
     font-variant-numeric: oldstyle-nums proportional-nums;
     font-kerning: normal;
@@ -75,9 +89,10 @@
   a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   a:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
 
-  .sc { font-variant-caps: all-small-caps; letter-spacing: 0.05em; }
+  h1, h2, .sc { font-family: "EB Garamond", Garamond, "Times New Roman", serif; }
+  .sc { font-weight: 500; font-variant-caps: all-small-caps; letter-spacing: 0.05em; }
 
-  /* Plate: one botanical watercolour (Le Moyne's cornflower). The images
+  /* Plate: one botanical watercolour (Le Moyne's field scabious). The images
      have a white ground; multiply lays the paint onto our paper. On wide
      screens the whole plate is also the tailpiece (.plate, below). */
   .plate { display: none; mix-blend-mode: multiply; }
@@ -90,18 +105,17 @@
   }
 
   /* Header, as on letter paper: a hairline rule closes the name block across
-     the full width, and the top of the plate stands on it at the right, with
-     the lone bloom from the foot of the plate moved up beside the others
-     (images/plate-cornflower-head.webp), its stems running into the rule. */
+     the full width, and two blooms from the plate stand on it at the right.
+     The box shows the right side of the plate, the clip leaves out the bloom
+     next to them, and the stems run down to the rule without fading. */
   header { position: relative; margin-bottom: 2rem; padding-bottom: 1.4rem; border-bottom: 1px solid var(--rule); }
   .specimen.headpiece {
-    position: absolute; right: 0; bottom: 0; width: 18rem;
-    aspect-ratio: 1161 / 789; overflow: hidden;
+    position: absolute; right: 1.2rem; bottom: 0; height: 14rem;
+    aspect-ratio: 334 / 600; overflow: hidden;
     mix-blend-mode: multiply; pointer-events: none; user-select: none;
-    -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
-            mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
+    clip-path: polygon(33% 0, 100% 0, 100% 100%, 0 100%, 0 39%, 33% 39%);
   }
-  .headpiece img { display: block; width: 100%; height: auto; }
+  .headpiece img { position: absolute; top: 0; right: 0; width: calc(100% * 782 / 334); max-width: none; height: auto; }
 
   /* Growth: water runs up from the roots through the paint, along the
      stems first, then soaks into leaves and petals (see the script at the
@@ -115,14 +129,14 @@
      filter (see the svg at the top of <body>) that gives it a pressed,
      slightly uneven edge and a few starved specks, like the dept. posters. */
   h1 {
-    font-size: 3.2rem;
+    font-size: 4.1rem;
     font-weight: 520;
     filter: url(#ink);
     line-height: 1;
     letter-spacing: -0.005em;
     margin: 0 0 0.55rem;
   }
-  .affil { margin: 0; color: var(--soft); }
+  .affil { margin: 0; font-size: 1.08em; color: var(--soft); }
   .links {
     display: flex;
     flex-wrap: wrap;
@@ -130,45 +144,53 @@
     margin: 1rem 0 0;
     padding: 0;
     list-style: none;
+    font-size: 1.08em;
   }
+  .links a { font-weight: 600; text-decoration-color: rgba(27, 42, 74, 0.6); }
+  .links a:hover { text-decoration-color: var(--accent); }
 
   p { margin: 0 0 1rem; }
   /* Intro: one lead sentence a step up, the detail a step down, the ask in ink */
-  .lead { font-size: 1.13em; line-height: 1.42; margin-bottom: 1.1rem; text-wrap: pretty; }
+  .lead { font-size: 1.13em; line-height: 1.42; margin-bottom: 1.1rem; text-wrap: balance; }
   .intro p:not(.lead) { color: var(--soft); text-wrap: pretty; }
 
+  /* Three clear steps: the section, its parts in italic under it, the papers */
   h2 {
-    font-size: 1em;
-    font-weight: 500;
-    font-variant-caps: all-small-caps;
-    letter-spacing: 0.12em;
+    font-size: 1.75em;
+    font-weight: 520;
+    line-height: 1.1;
     color: var(--ink);
-    margin: 3.4rem 0 1.5rem;
+    margin: 3.4rem 0 0.7rem;
   }
   h3 {
-    font-size: 0.92em;
-    font-weight: 400;
+    font-size: 1.08em;
+    font-weight: 460;
     font-style: italic;
-    color: var(--muted);
-    margin: 0 0 1rem;
+    line-height: 1.3;
+    color: var(--soft);
+    margin: 0 0 1.7rem;
+    text-wrap: balance;
   }
 
   /* Papers */
-  .papers { list-style: none; margin: 0 0 2.4rem; padding: 0; }
+  .papers { list-style: none; margin: 0 0 4.7rem; padding: 0; }
   /* Each paper reads title -> where it stands -> what it found. Authors stay
      quiet; the venue and status are the one thing in the meta line set in ink. */
-  .paper { margin: 0 0 2rem; }
+  /* No boxes are drawn. Each paper is set tight and stands well clear of the
+     next one, so it reads as one block. */
+  .paper { margin: 0 0 3.2rem; }
+  .paper:last-child { margin-bottom: 0; }
   /* Titles are the skeleton of the page: the heaviest text after the name, so
      the eye can run down them and find its way. */
-  .paper .title { display: block; font-size: 1.06em; line-height: 1.28; font-weight: 600; letter-spacing: 0.003em; text-wrap: balance; }
+  .paper .title { display: block; font-size: 1.1em; line-height: 1.28; font-weight: 600; letter-spacing: 0.003em; text-wrap: balance; }
   .nobr { white-space: nowrap; }
-  .paper .meta { display: block; font-size: 0.84em; color: var(--muted); margin: 0.2rem 0 0; }
+  .paper .meta { display: block; font-size: 0.84em; line-height: 1.35; color: var(--muted); margin: 0.15rem 0 0; }
   .paper .meta .me { color: var(--soft); }
   .paper .where { display: block; font-size: 0.84em; line-height: 1.4; color: var(--muted); margin: 0 0 0.35rem; }
   .paper .venue { color: var(--ink); }
   .paper .where .sep { margin: 0 0.3em; }
-  .paper .finding { margin: 0; font-size: 0.92em; color: var(--soft); text-wrap: pretty; }
-  .footnote { font-size: 0.78em; color: var(--muted); margin-top: -1rem; }
+  .paper .finding { margin: 0; font-size: 0.92em; line-height: 1.42; color: var(--soft); text-wrap: pretty; }
+  .footnote { font-size: 0.78em; color: var(--muted); margin-top: -2.9rem; }
 
   .plain { list-style: none; margin: 0; padding: 0; font-size: 0.92em; color: var(--soft); }
   .plain li { margin: 0 0 0.35rem; }
@@ -185,8 +207,7 @@
   /* Tablets and up: the name block and the blooms side by side above the rule */
   @media (min-width: 601px) {
     main { max-width: 46rem; }
-    header { height: 10.6rem; padding-bottom: 0; }
-    .specimen.headpiece { width: min(18rem, calc(100% - 26.5rem)); }
+    header { height: 12rem; padding-bottom: 0; }
   }
   /* Shoulder notes, as in an old scholarly book: section names and where each
      paper stands are set in a narrow column at the left, and the text keeps a
@@ -194,10 +215,18 @@
      gives the record, reading down the right gives the work. */
   @media (min-width: 900px) {
     main { max-width: 54rem; --note: 10.6rem; --gap: 2.4rem; }
+    /* Letterhead: the two blooms stand in the note column, and the name starts
+       on the same edge as the papers. The intro runs the full width below. */
+    header { height: auto; margin-bottom: 2.1rem; padding: 0 0 0.75rem calc(var(--note) + var(--gap)); border-bottom-color: rgba(18, 18, 20, 0.5); }
+    .specimen.headpiece { right: auto; left: calc(var(--note) - 13.6rem * 334 / 600); height: 13.6rem; }
+    h1 { font-size: 4.7rem; margin-bottom: 0.65rem; }
+    .affil { font-size: 1.1em; line-height: 1.35; letter-spacing: 0.085em; color: var(--ink); }
+    .links { column-gap: 1.45rem; margin-top: 0.95rem; font-size: 1.1em; }
+    .links a { text-underline-offset: 0.22em; }
     .noted { position: relative; padding-left: calc(var(--note) + var(--gap)); margin-top: 3.6rem; }
-    .noted h3 { margin-bottom: 1.5rem; }
-    .papers { margin-bottom: 3rem; }
-    .noted h2 { position: absolute; left: 0; top: 0; width: var(--note); margin: 0; }
+    .noted h2, .noted h3 { margin-left: calc(-1 * (var(--note) + var(--gap))); }
+    .noted h2 { margin-top: 0; }
+    .noted h2:has(+ .plain) { position: absolute; left: 0; top: -0.22em; margin: 0; }
     .paper { display: grid; grid-template-columns: var(--note) minmax(0, 1fr); column-gap: var(--gap);
              margin-left: calc(-1 * (var(--note) + var(--gap))); }
     .paper > * { grid-column: 2; }
@@ -206,7 +235,7 @@
     .paper .where > * { display: block; }
     .paper .where .sep { display: none; }
     .paper .where a { display: inline-block; margin-top: 0.15rem; }
-    .paper .meta { margin-bottom: 0.4rem; }
+    .paper .meta { margin-bottom: 0.3rem; }
     footer { padding-left: calc(var(--note) + var(--gap)); }
   }
   /* Wide screens: a wider centred column, and the whole plate again as a
@@ -218,7 +247,7 @@
     .plate img { display: block; width: 100%; height: auto; }
 
     /* tailpiece: the whole plate in the left margin beside the last section */
-    .specimen.tail { bottom: 0; right: calc(50% + var(--col) / 2 + 2rem); width: min(22rem, calc(50% - var(--col) / 2 - 4.5rem)); }
+    .specimen.tail { bottom: 0; right: calc(50% + var(--col) / 2 + 2rem); width: min(16.7rem, calc((50% - var(--col) / 2 - 4.5rem) * 0.76)); }
 
     main { max-width: var(--col); padding-top: 6rem; }
   }
@@ -228,10 +257,11 @@
     html { font-size: 14px; }
     main { padding-top: 2.4rem; }
     header { padding-bottom: 1rem; }
-    h1 { font-size: 2.6rem; }
+    h1 { font-size: 3.2rem; }
+    .affil { font-size: 1em; }
     .links { flex-direction: column; gap: 0.15rem; margin-top: 0.9rem; }
     .links li { line-height: 1.45; }
-    .specimen.headpiece { width: min(12.5rem, calc(100% - 7.5rem)); }
+    .specimen.headpiece { height: 11.6rem; right: 0.6rem; }
     .lead { font-size: 1.06em; }
   }
   @media (max-width: 360px) { .affil { font-size: 0.88em; letter-spacing: 0.03em; } }
@@ -265,12 +295,12 @@
 </svg>
 <div class="page">
 <aside class="plate" aria-hidden="true">
-  <div class="specimen tail"><img src="images/plate-cornflower.webp" alt="" width="1031" height="1600"></div>
+  <div class="specimen tail"><img src="images/plate-scabious.webp" alt="" width="782" height="1600"></div>
 </aside>
 <main>
 
 <header>
-  <div class="specimen headpiece" data-dur="2000" aria-hidden="true"><img src="images/plate-cornflower-head.webp" alt="" width="1161" height="789"></div>
+  <div class="specimen headpiece" data-dur="2000" aria-hidden="true"><img src="images/plate-scabious.webp" alt="" width="782" height="1600"></div>
   <h1>Srijan Tiwari</h1>
   <p class="affil sc">Electrical Engineering &middot; IIT&nbsp;Roorkee</p>
   <ul class="links sc">
@@ -352,6 +382,7 @@
 <section class="noted">
   <h2>Elsewhere</h2>
   <ul class="plain">
+    <li>Organizer of <a href="https://fumes-iitr.github.io/">FuMES</a>, a peer-run student group at IIT Roorkee on foundation models for engineering and science.</li>
     <li>Editor at <i>Geek Gazette</i> and <i>Watch Out!</i>, student publications of IIT Roorkee.</li>
     <li>Volunteer teacher of science and mathematics, grades 6&ndash;8, at The Potter&rsquo;s Clay School, Roorkee.</li>
     <li>Member of the Data Science Group, IIT Roorkee.</li>
@@ -360,7 +391,7 @@
 
 <footer>
   <span class="sc">last updated december 2026</span>
-  <span class="credit"><i>Cornflower</i>, watercolour by Jacques Le Moyne de Morgues, c.&nbsp;1575. V&amp;A, London.</span>
+  <span class="credit"><i>Field scabious</i>, watercolour by Jacques Le Moyne de Morgues, c.&nbsp;1575. V&amp;A, London.</span>
 </footer>
 
 </main>
